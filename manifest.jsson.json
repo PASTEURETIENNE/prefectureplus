@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>PréfecturePlus – Préfecture de Guéckédou</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#0f6b4a">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--tx:#1b2a24;--mut:#62736b;--pri:#0f6b4a;--pri2:#0b523a;--on:#fff;--bd:#dde3de;--warn:#b45309;--bad:#b42318;--ok:#0f6b4a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:var(--card);border-bottom:3px solid var(--pri);position:sticky;top:0;z-index:20}
+.brand{font-weight:700;display:flex;gap:10px;align-items:center;cursor:pointer}
+.brand img{height:42px;width:auto;object-fit:contain}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--pri);color:var(--on)}
+.btn:hover{background:var(--pri2)}
+.btn.alt{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.lg{padding:14px 28px;font-size:18px}
+.hero{position:relative;padding:72px 20px 64px;text-align:center;border-radius:18px;margin-bottom:18px;overflow:hidden;color:#fff;background:#0b523a center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,35,24,.72),rgba(6,35,24,.88))}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:42px;line-height:1.2;margin:0 0 12px;text-shadow:0 2px 6px rgba(0,0,0,.45);letter-spacing:1px}
+.hero p{max-width:640px;margin:0 auto 24px;color:#e8efea;font-size:17px}
+.hero .logos{display:flex;justify-content:center;gap:18px;margin-bottom:16px}
+.hero .logos img{height:64px;width:auto;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{color:var(--mut);font-size:13px}
+.form{max-width:620px;margin:24px auto}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx)}
+.msg{padding:10px 12px;border-radius:10px;margin:12px 0;font-size:14px}
+.msg.err{background:#fee;color:var(--bad)}
+.msg.ok{background:#e6f4ee;color:var(--ok)}
+.msg.warn{background:#fff3e0;color:var(--warn)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.t-active{color:var(--ok)}.t-pending{color:var(--warn)}.t-suspended{color:var(--bad)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+h2{margin:24px 0 10px;font-size:18px}
+.muted{color:var(--mut);font-size:14px}
+.link{color:var(--pri);cursor:pointer;font-weight:600;background:none;border:0;font:inherit;padding:0}
+footer{padding:20px 16px;text-align:center;color:var(--mut);font-size:13px}
+.menu-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.menu-grid .card{cursor:pointer;text-align:left;border:1px solid var(--bd);background:var(--card)}
+.menu-grid .card:hover{border-color:var(--pri);box-shadow:0 2px 10px rgba(15,107,74,.12)}
+.sg-band{background:linear-gradient(90deg,#0f6b4a,#0b523a);color:#fff;border-radius:14px;padding:20px 24px;margin:18px 0;text-align:center}
+.sg-band .sg-name{font-size:30px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.sg-band .sg-fn{font-size:15px;opacity:.92;margin-top:4px}
+.doc-header{display:none;border-bottom:3px double var(--pri);padding-bottom:10px;margin-bottom:16px;text-align:center;position:relative;min-height:70px}
+.doc-header .rep{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.doc-header .devise{font-size:11px;font-style:italic;margin:2px 0 6px}
+.doc-header .titre{font-size:15px;font-weight:800;color:var(--pri);text-transform:uppercase}
+.doc-header .sous{font-size:12px;color:var(--mut)}
+.doc-footer{display:none;border-top:1px solid var(--pri);margin-top:24px;padding-top:8px;text-align:center;font-size:11px;color:var(--mut)}
+.fiche-portrait{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:24px;position:relative}
+.fiche-portrait .fp-head{display:flex;gap:18px;align-items:flex-start;border-bottom:2px solid var(--pri);padding-bottom:14px;margin-bottom:14px}
+.fiche-portrait .fp-photo{width:130px;height:158px;object-fit:cover;border:1px solid var(--bd);border-radius:8px;background:#eef2ef;flex-shrink:0}
+.fiche-portrait .fp-id{flex:1}
+.fiche-portrait .fp-id h2{margin:0 0 6px;font-size:20px}
+.fiche-portrait .fp-id .fp-sub{color:var(--mut);font-size:14px;margin-bottom:4px}
+.fiche-portrait .fp-blocks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fiche-portrait .fp-block{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:#fafbfa}
+.fiche-portrait .fp-block h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;color:var(--pri);letter-spacing:.4px}
+.fiche-portrait .fp-block p{margin:2px 0;font-size:13px}
+@media (max-width:640px){.fiche-portrait .fp-blocks{grid-template-columns:1fr}.hero h1{font-size:28px}}
+.badge-pvc{width:85.6mm;height:54mm;border:1px solid var(--pri);border-radius:3mm;background:#fff;overflow:hidden;margin:16px auto;position:relative;font-size:8.5pt;color:#1b2a24;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.badge-pvc .bwm{position:absolute;inset:0;background-position:center;background-repeat:no-repeat;background-size:60%;opacity:.08;z-index:0}
+.badge-pvc .bhead{position:relative;z-index:1;background:var(--pri);color:#fff;padding:3px 6px;text-align:center;font-weight:700;font-size:6.5pt;text-transform:uppercase;letter-spacing:.3px;line-height:1.15}
+.badge-pvc .bbody{position:relative;z-index:1;display:flex;gap:6px;padding:5px 6px 2px}
+.badge-pvc .bphoto{width:22mm;height:27mm;object-fit:cover;border:1px solid var(--bd);border-radius:2mm;background:#eef2ef;flex-shrink:0}
+.badge-pvc .binfo{flex:1;font-size:7pt;line-height:1.35}
+.badge-pvc .binfo b{color:var(--pri)}
+.badge-pvc .bqr{position:absolute;right:5px;bottom:16px;z-index:2}
+.badge-pvc .bqr svg,.badge-pvc .bqr img{width:15mm;height:15mm}
+.badge-pvc .bfoot{position:absolute;left:0;right:0;bottom:0;z-index:1;background:#f1f5f2;border-top:1px solid var(--bd);padding:2px 4px;font-size:5.5pt;text-align:center;color:var(--mut)}
+.attestation{max-width:780px;margin:20px auto;background:#fff;border:2px solid var(--pri);border-radius:12px;padding:32px 36px;position:relative;overflow:hidden}
+.attestation .att-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;color:#0f6b4a;opacity:.06;transform:rotate(-28deg);letter-spacing:6px;pointer-events:none}
+.attestation .att-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--pri);padding-bottom:10px;margin-bottom:18px}
+.attestation .att-logo img{height:58px}
+.attestation .att-photo{width:96px;height:116px;object-fit:cover;border:1px solid var(--bd);border-radius:8px}
+.attestation h1{position:relative;z-index:1;font-size:34px;text-align:center;letter-spacing:2px;color:var(--pri);margin:10px 0 18px;text-transform:uppercase}
+.attestation .att-body{position:relative;z-index:1;font-size:15px;line-height:1.8;text-align:center}
+.attestation .att-sign{position:relative;z-index:1;display:flex;justify-content:space-between;margin-top:40px;font-size:13px}
+.attestation .att-sign div{text-align:center;width:45%}
+.attestation .att-qr{position:relative;z-index:1;text-align:center;margin-top:12px}
+.attestation .att-qr svg,.attestation .att-qr img{width:84px;height:84px}
+.watermark{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#0f6b4a;transform:rotate(-30deg);letter-spacing:8px;text-align:center}
+.scan-helper{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.scan-helper .scan-img{border:1px solid var(--bd);border-radius:10px;background:#fafbfa;padding:10px;text-align:center}
+.scan-helper .scan-img img{max-width:100%;max-height:280px;border-radius:8px}
+.scan-helper .scan-guide{font-size:13px;background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;color:#7a5a00}
+.scan-helper .scan-guide b{color:#5a4000}
+@media (max-width:800px){.scan-helper{grid-template-columns:1fr}}
+@media print{
+  header.top,footer,#nav,.no-print{display:none!important}
+  body{background:#fff!important}
+  .wrap{max-width:100%!important;padding:0!important}
+  .doc-header{display:block!important}
+  .doc-footer{display:block!important}
+  .watermark{display:flex!important}
+  .card,.fiche-portrait{border:1px solid #ccc!important;box-shadow:none!important}
+  .badge-pvc{box-shadow:none!important;page-break-inside:avoid;margin:0 auto}
+  .attestation{border:2px solid var(--pri)!important;box-shadow:none!important;page-break-inside:avoid}
+  a{text-decoration:none;color:inherit}
+  .print-batch h3{page-break-after:avoid}
+  .print-batch table{page-break-inside:auto}
+  .print-batch tr{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="watermark" id="watermark"></div>
+<header class="top">
+  <div class="brand" data-act="home">
+    <img id="logoApp" alt="Armoiries" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230f6b4a'/><path d='M32 10l6 12 13 2-9.5 9 2.3 13L32 40l-11.8 6 2.3-13-9.5-9 13-2z' fill='%23f6c343'/></svg>">
+    <div>PréfecturePlus<small>Préfecture de Guéckédou</small></div>
+  </div>
+  <div id="nav"></div>
+</header>
+<main class="wrap" id="app"></main>
+<footer>Version 11.1 · Secrétariat général de l’administration · Préfecture de Guéckédou</footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function(){
+if(typeof qrcode==="undefined"){
+  window.qrcode=function(){return{addData:function(){},make:function(){},createSvgTag:function(){return '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" fill="#fff"/><text x="48" y="52" text-anchor="middle" font-size="8" fill="#0b523a">QR hors ligne</text></svg>'}}};
+}
+var SERVICES=["Cabinet du préfet","Secrétariat général","Affaires administratives","Affaires économiques et financières","Collectivités locales","Ressources humaines","État civil et statistiques","Sous-préfecture"];
+var ROLES={admin:"Administrateur général",prefet:"Préfet",tech:"Technicien de gestion du logiciel",chef:"Chef de service",sousprefet:"Sous-préfet",agent:"Agent"};
+var K="pp_users",S="pp_session",KC="pp_courriers",KT="pp_taches",KP="pp_personnel",KA="pp_archives",KLOG="pp_audit",KSET="pp_settings",KPOST="pp_postes",KBIB="pp_biblio",KHIST="pp_histoire",KPROJ="pp_projets",KAPPR="pp_appreciation",KCHRONO="pp_chrono",KPLAN="pp_plan",KACT="pp_activites",KATT="pp_attendues",KANNU="pp_annuaire",KINV="pp_inventaire",KRESET="pp_reset",KPEND="pp_pending";
+var users=[],sess=null,view="home",flash=null,confirmId=null,q="";
+var _cid=null,_cq="",_tid=null,_tq="",_pid=null,_pq="",_aid=null,_aq="",_phid=null,_bibcat=null,_histid=null,_projid=null,_postid=null,_planid=null,_actid=null,_attid=null,_annuid=null,_invid=null;
+var _photoTemp=null,_cniTemp=null;
+function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+users=ld(K)||[];sess=ld(S);
+function save(){sv(K,users)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+async function hash(p){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pp:"+p));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}catch(e){return "plain:"+p}}
+function hashSync(p){return "plain:"+p}
+function me(){return users.find(function(u){return u.id===sess})||null}
+function isAdmin(){var u=me();return u&&(u.role==="admin")}
+function fmt(t){try{return new Date(t).toLocaleDateString("fr-FR")}catch(e){return ""}}
+function fmtDT(t){try{return new Date(t).toLocaleString("fr-FR")}catch(e){return ""}}
+var LBL={active:"Actif",pending:"En attente",suspended:"Suspendu",rejected:"Rejeté"};
+function tag(s){return '<span class="tag t-'+s+'">'+LBL[s]+'</span>'}
+function go(v){view=v;flash=null;confirmId=null;render()}
+function fl(){return flash?'<div class="msg '+flash.t+'">'+esc(flash.m)+'</div>':""}
+
+function getLogs(){return ld(KLOG)||[]}
+function addLog(action,objet){
+  var l=getLogs();var u=me();
+  l.push({date:Date.now(),acteur:u?u.nom:"Système",action:action,objet:objet||""});
+  sv(KLOG,l);
+}
+
+function getServices(){var s=ld(KSET)||{};return s.services||SERVICES.slice()}
+function addService(nom){var s=getSettings();s.services=s.services||SERVICES.slice();if(s.services.indexOf(nom)<0){s.services.push(nom);saveSettings(s)}}
+function getFonctions(){var s=ld(KSET)||{};return s.fonctions||[]}
+function addFonction(nom){var s=getSettings();s.fonctions=s.fonctions||[];if(s.fonctions.indexOf(nom)<0){s.fonctions.push(nom);saveSettings(s)}}
+
+function getSettings(){return ld(KSET)||{}}
+function saveSettings(s){sv(KSET,s);applyWatermark()}
+function applyWatermark(){
+  var s=getSettings();var el=document.getElementById("watermark");
+  if(el)el.textContent=s.watermark||"PRÉFECTURE DE GUÉCKÉDOU";
+  var la=document.getElementById("logoApp");
+  if(la&&s.logoRepublique)la.src=s.logoRepublique;
+}
+function docHeader(){
+  var s=getSettings();
+  if(s.headerImage)return '<div class="doc-header"><img src="'+s.headerImage+'" style="max-width:100%;max-height:110px"></div>';
+  var logo=s.logoMinistere?'<img src="'+s.logoMinistere+'" style="height:58px;position:absolute;left:0;top:0">':"";
+  var logoR=s.logoRepublique?'<img src="'+s.logoRepublique+'" style="height:58px;position:absolute;right:0;top:0">':"";
+  return '<div class="doc-header">'+logo+logoR+
+    '<div class="rep">'+(s.headerRep||"République de Guinée")+'</div>'+
+    '<div class="devise">'+(s.headerDevise||"Travail — Justice — Solidarité")+'</div>'+
+    '<div class="sous">'+(s.headerMinist||"Ministère de l’Administration du Territoire et de la Décentralisation")+'</div>'+
+    '<div class="titre">'+(s.headerPref||"Préfecture de Guéckédou")+'</div>'+
+    '<div class="sous">'+(s.headerSG||"Secrétariat Général de l’Administration")+'</div>'+
+  '</div>';
+}
+function docFooter(){
+  var s=getSettings();
+  if(s.footerImage)return '<div class="doc-footer"><img src="'+s.footerImage+'" style="max-width:100%;max-height:60px"></div>';
+  return '<div class="doc-footer">'+(s.footerText||"Préfecture de Guéckédou — Secrétariat Général de l’Administration — République de Guinée")+'</div>';
+}
+function makeQr(text){
+  try{var qr=qrcode(0,"M");qr.addData(text||"—");qr.make();return qr.createSvgTag({cellSize:3,margin:2,scalable:true})}
+  catch(e){return '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" fill="#fff"/><text x="48" y="52" text-anchor="middle" font-size="8" fill="#0b523a">QR indisponible</text></svg>'}
+}
+function scanHelper(photo){
+  if(!photo)return "";
+  return '<div class="scan-helper">'+
+    '<div class="scan-img"><img src="'+photo+'" alt="Pièce scannée"><br><span class="muted">Pièce scannée</span></div>'+
+    '<div class="scan-guide"><b>Aide à la saisie :</b> reportez sur le formulaire les informations visibles sur la pièce :<br>• Numéro CNI<br>• Date d’émission<br>• Date d’expiration<br>• Sexe<br>• Nationalité<br>• Date et lieu de naissance<br><br><i>L’extraction automatique complète nécessitera un serveur (OCR).</i></div>'+
+  '</div>';
+}/* ===================== ACCUEIL ===================== */
+function home(){
+  var s=getSettings();
+  var bg=s.heroImage?'style="background-image:url(\''+s.heroImage+'\')"':"";
+  var logoM=s.logoMinistere?'<img src="'+s.logoMinistere+'" alt="Ministère">':"";
+  var logoR=s.logoRepublique?'<img src="'+s.logoRepublique+'" alt="République">':"";
+  return '<section class="hero" '+bg+' style="min-height:72vh;display:flex;flex-direction:column;justify-content:center;align-items:center">'+
+    (logoM||logoR?'<div class="logos">'+logoM+logoR+'</div>':"")+
+    '<h1>BIENVENUE À GUÉCKÉDOU</h1>'+
+    '<p>Plateforme de gestion administrative de la Préfecture de Guéckédou — République de Guinée.</p>'+
+    '<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">'+
+    '<button class="btn lg" data-act="register">Créer un compte</button>'+
+    '<button class="btn lg alt" data-act="login" style="background:#fff">Me connecter</button></div></section>';
+}
+
+function loginV(){
+  return '<form class="form card" data-form="login"><h2 style="margin-top:0">Connexion</h2>'+fl()+
+  '<label>Identifiant</label><input name="u" autocomplete="username" required>'+
+  '<label>Mot de passe</label><input name="p" type="password" autocomplete="current-password" required>'+
+  '<p><button class="btn" style="width:100%">Se connecter</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="forgot">Mot de passe oublié ?</button></p>'+
+  '<p class="muted">Pas encore de compte ? <button type="button" class="link" data-act="register">Créer un compte</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="home">Retour à l’accueil</button></p></form>';
+}
+
+/* ===================== SECURITE DES TITRES ===================== */
+function roleSouverainDejaPris(roleKey){return users.some(function(u){return u.role===roleKey})}
+
+function regV(){
+  var svc=getServices();var fnc=getFonctions();var first=users.length===0;
+  var prefPris=roleSouverainDejaPris("prefet");
+  var sgPris=roleSouverainDejaPris("admin");
+  var techPris=roleSouverainDejaPris("tech");
+  return '<form class="form card" data-form="register"><h2 style="margin-top:0">Créer un compte agent</h2>'+
+  (first?'<div class="msg ok">Premier compte : il sera l’<b>Administrateur général</b> et actif immédiatement.</div>':'<p class="muted">Votre dossier sera transmis au Secrétaire Général pour validation sous 72 h.</p>')+fl()+
+  '<h3 style="margin-top:12px">Rôle demandé</h3>'+
+  '<label>Je crée un compte en tant que *</label>'+
+  '<select name="roleSouhaite" id="roleSouhaite" required>'+
+  '<option value="">— Choisir —</option>'+
+  '<option value="prefet"'+(prefPris?" disabled":"")+'>Préfet'+(prefPris?" (déjà pris)":"")+'</option>'+
+  '<option value="admin"'+(sgPris?" disabled":"")+'>Secrétaire Général'+(sgPris?" (déjà pris)":"")+'</option>'+
+  '<option value="tech"'+(techPris?" disabled":"")+'>Technicien de gestion du logiciel'+(techPris?" (déjà pris)":"")+'</option>'+
+  '<option value="autre">Autre responsable</option></select>'+
+  '<div id="usurpMsg"></div>'+
+  '<h3 style="margin-top:12px">Identité</h3>'+
+  '<label>Nom complet *</label><input name="nom" required>'+
+  '<label>Numéro CNI / Pièce d’identité *</label><input name="cni" required>'+
+  '<label>Sexe *</label><select name="sexe" required><option value="">— Choisir —</option><option>Masculin</option><option>Féminin</option></select>'+
+  '<label>Nationalité *</label><input name="nationalite" value="Guinéenne" required>'+
+  '<label>Date de naissance *</label><input name="dateNaissance" type="date" required>'+
+  '<label>Lieu de naissance *</label><input name="lieuNaissance" required>'+
+  '<label>Date d’émission de la pièce</label><input name="cniEmission" type="date">'+
+  '<label>Date d’expiration de la pièce</label><input name="cniExpiration" type="date">'+
+  '<label>Nom du père (filiation)</label><input name="pere">'+
+  '<label>Nom de la mère (filiation)</label><input name="mere">'+
+  '<label>Situation familiale</label><select name="situation"><option value="">— Choisir —</option><option value="celibataire">Célibataire</option><option value="marie">Marié(e)</option><option value="veuf">Veuf/Veuve</option><option value="divorce">Divorcé(e)</option></select>'+
+  '<label>Résidence / Adresse</label><input name="residence">'+
+  '<h3 style="margin-top:12px">Poste</h3>'+
+  '<label>Service *</label><select name="service" id="regService">'+svc.map(function(s){return '<option>'+esc(s)+'</option>'}).join("")+'<option value="__autre__">+ Autre service…</option></select>'+
+  '<input name="serviceAutre" id="regServiceAutre" placeholder="Saisir le nouveau service" style="display:none;margin-top:6px">'+
+  '<label>Fonction *</label><select name="fonction" id="regFonction">'+fnc.map(function(f){return '<option>'+esc(f)+'</option>'}).join("")+'<option value="__autre__">+ Autre fonction…</option></select>'+
+  '<input name="fonctionAutre" id="regFonctionAutre" placeholder="Saisir la nouvelle fonction" style="display:none;margin-top:6px">'+
+  '<label>Grade</label><input name="grade">'+
+  '<label>Responsable hiérarchique direct</label><input name="responsable">'+
+  '<label>Téléphone</label><input name="tel" type="tel">'+
+  '<label>Photo (jpg/png)</label><input id="regPhotoInput" type="file" accept="image/*">'+
+  '<input type="hidden" name="photo" id="regPhotoData">'+
+  '<div id="regPhotoPreview"></div>'+
+  '<label>Identifiant de connexion *</label><input name="u" autocomplete="username" required>'+
+  '<label>Mot de passe (6 caractères minimum) *</label><input name="p" type="password" autocomplete="new-password" minlength="6" required>'+
+  '<label>Confirmer le mot de passe *</label><input name="p2" type="password" autocomplete="new-password" required>'+
+  '<p><button class="btn" style="width:100%">Envoyer la demande d’inscription</button></p>'+
+  '<p class="muted">Déjà inscrit ? <button type="button" class="link" data-act="login">Se connecter</button></p></form>';
+}
+
+function codeConfirmV(pendingId){
+  var p=(ld(KPEND)||[]).find(function(x){return x.id===pendingId});
+  if(!p)return '<p class="muted">Demande introuvable.</p>';
+  return '<form class="form card" data-form="codeconfirm" data-id="'+pendingId+'">'+
+  '<h2 style="margin-top:0">Confirmation de l’inscription</h2>'+
+  '<div class="msg ok">Un code de confirmation à 6 chiffres a été généré. En conditions réelles, il serait envoyé par SMS ou email. Voici votre code : <b>'+esc(p.code)+'</b></div>'+fl()+
+  '<label>Code de confirmation</label><input name="code" maxlength="6" required>'+
+  '<p><button class="btn" style="width:100%">Confirmer</button></p></form>';
+}
+
+function attenteV(){
+  return '<div class="form card"><h2 style="margin-top:0">Demande envoyée</h2>'+
+  '<div class="msg ok">Votre demande de création de compte a bien été envoyée. Elle est en attente de validation par le Secrétaire Général dans un délai de <b>72 heures</b>.</div>'+
+  '<p class="muted">Une fois validé, connectez-vous avec votre identifiant.</p>'+
+  '<p><button class="btn alt" data-act="home">Retour à l’accueil</button></p></div>';
+}
+
+function forgotV(){
+  return '<form class="form card" data-form="forgot"><h2 style="margin-top:0">Mot de passe oublié</h2>'+fl()+
+  '<p class="muted">Saisissez votre identifiant pour recevoir un code de récupération.</p>'+
+  '<label>Identifiant</label><input name="u" required>'+
+  '<p><button class="btn" style="width:100%">Recevoir le code</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="login">Retour à la connexion</button></p></form>';
+}
+
+function forgotCodeV(id){
+  var x=(ld(KRESET)||[]).find(function(z){return z.id===id});
+  if(!x)return '<p class="muted">Demande introuvable.</p>';
+  return '<form class="form card" data-form="forgotcode" data-id="'+id+'">'+
+  '<h2 style="margin-top:0">Code de récupération</h2>'+
+  '<div class="msg ok">En conditions réelles, ce code serait envoyé par SMS ou email. Voici votre code : <b>'+esc(x.code)+'</b></div>'+fl()+
+  '<label>Code reçu</label><input name="code" maxlength="6" required>'+
+  '<label>Nouveau mot de passe (6 caractères minimum)</label><input name="p" type="password" minlength="6" required>'+
+  '<label>Confirmer le mot de passe</label><input name="p2" type="password" required>'+
+  '<p><button class="btn" style="width:100%">Réinitialiser</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="login">Annuler</button></p></form>';
+}/* ===================== COURRIER ===================== */
+function getCourriers(){return ld(KC)||[]}
+function saveCourriers(list){sv(KC,list)}
+function prochainNumero(type){
+  var annee=new Date().getFullYear();
+  var prefix=type==="arrivee"?"ARR":"DEP";
+  var list=getCourriers();
+  var count=list.filter(function(c){return c.type===type&&c.date&&c.date.indexOf(String(annee))===0}).length;
+  return prefix+"-"+annee+"-"+String(count+1).padStart(4,"0");
+}
+function courrierEnRetard(c){if(!c.delai)return false;if(c.statut==="traite"||c.statut==="classe")return false;return new Date(c.delai)<new Date()}
+var LBL_STATUT={en_attente:"En attente",en_cours:"En cours",traite:"Traité",classe:"Classé"};
+var LBL_URGENCE={normale:"Normale",urgente:"Urgente",tres_urgente:"Très urgente"};
+var LBL_TYPE={arrivee:"Arrivée",depart:"Départ"};
+
+function courrierList(){
+  var list=getCourriers();var u=me();
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="chef"&&u.role!=="tech"){list=list.filter(function(c){return c.service===u.service})}
+  var qq=(_cq||"").toLowerCase();
+  if(qq){list=list.filter(function(c){return (c.numero+" "+c.objet+" "+c.expediteur+" "+c.service).toLowerCase().indexOf(qq)>-1})}
+  list=list.slice().sort(function(a,b){return b.cree_le-a.cree_le});
+  var h='<h2>📨 Courrier</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-courrier">+ Nouveau courrier</button>'+
+  '<button class="btn alt" data-act="courrier-export">Exporter CSV</button>'+
+  '<button class="btn alt" data-act="print-courriers">🖨️ Imprimer tout</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<input id="cq" placeholder="Rechercher numéro, objet, expéditeur…" value="'+esc(_cq)+'" style="margin-bottom:10px">';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun courrier enregistré.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>N°</th><th>Type</th><th>Date</th><th>Objet</th><th>Service</th><th>Urgence</th><th>Statut</th><th>Délai</th><th>Actions</th></tr>';
+  list.forEach(function(c){
+    var retard=courrierEnRetard(c);
+    h+='<tr><td><b>'+esc(c.numero)+'</b></td><td>'+LBL_TYPE[c.type]+'</td><td>'+fmt(c.date)+'</td><td>'+esc(c.objet)+'</td><td>'+esc(c.service||"—")+'</td><td>'+LBL_URGENCE[c.urgence]+'</td><td><span class="tag t-'+((c.statut==="traite"||c.statut==="classe")?"active":"pending")+'">'+LBL_STATUT[c.statut]+'</span></td><td>'+(c.delai?fmt(c.delai):"—")+(retard?' <span class="tag t-suspended">Retard</span>':"")+'</td><td><button class="btn alt sm" data-act="courrier-view" data-id="'+c.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function courrierForm(existing){
+  var svc=getServices();
+  var c=existing||{type:"arrivee",date:new Date().toISOString().slice(0,10),expediteur:"",destinataire:"",objet:"",nature:"Note",urgence:"normale",service:svc[0],instructions:"",delai:""};
+  return '<form class="form card" data-form="courrier" data-id="'+(existing?existing.id:"")+'"><h2 style="margin-top:0">'+(existing?"Modifier le courrier "+esc(existing.numero):"Nouveau courrier")+'</h2>'+fl()+
+    '<label>Type</label><select name="type"><option value="arrivee"'+(c.type==="arrivee"?" selected":"")+'>Arrivée</option><option value="depart"'+(c.type==="depart"?" selected":"")+'>Départ</option></select>'+
+    '<label>Date</label><input name="date" type="date" value="'+c.date+'" required>'+
+    '<label>Expéditeur</label><input name="expediteur" value="'+esc(c.expediteur)+'" required>'+
+    '<label>Destinataire</label><input name="destinataire" value="'+esc(c.destinataire)+'">'+
+    '<label>Objet</label><input name="objet" value="'+esc(c.objet)+'" required>'+
+    '<label>Nature</label><select name="nature">'+["Lettre","Note","Rapport","Acte administratif","Autre"].map(function(n){return '<option'+(c.nature===n?" selected":"")+'>'+n+'</option>'}).join("")+'</select>'+
+    '<label>Urgence</label><select name="urgence">'+Object.keys(LBL_URGENCE).map(function(k){return '<option value="'+k+'"'+(c.urgence===k?" selected":"")+'>'+LBL_URGENCE[k]+'</option>'}).join("")+'</select>'+
+    '<label>Service imputé</label><select name="service">'+svc.map(function(s){return '<option'+(c.service===s?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select>'+
+    '<label>Instructions</label><textarea name="instructions" rows="2">'+esc(c.instructions)+'</textarea>'+
+    '<label>Date limite (optionnel)</label><input name="delai" type="date" value="'+esc(c.delai)+'">'+
+    '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+    '<p class="muted"><button type="button" class="link" data-act="courrier-list">Annuler</button></p></form>';
+}
+function courrierDetail(id){
+  var list=getCourriers();var c=list.find(function(x){return x.id===id});
+  if(!c)return '<p class="muted">Courrier introuvable.</p>';
+  var h=docHeader()+'<h2>Courrier '+esc(c.numero)+'</h2>'+fl()+'<div class="card"><p><b>Type :</b> '+LBL_TYPE[c.type]+'<br><b>Date :</b> '+fmt(c.date)+'<br><b>Expéditeur :</b> '+esc(c.expediteur)+'<br><b>Destinataire :</b> '+esc(c.destinataire||"—")+'<br><b>Objet :</b> '+esc(c.objet)+'<br><b>Nature :</b> '+esc(c.nature||"—")+'<br><b>Urgence :</b> '+LBL_URGENCE[c.urgence]+'<br><b>Service :</b> '+esc(c.service||"—")+'<br><b>Instructions :</b> '+esc(c.instructions||"—")+'<br><b>Délai :</b> '+(c.delai?fmt(c.delai):"—")+(courrierEnRetard(c)?' <span class="tag t-suspended">Retard</span>':"")+'</p>';
+  h+='<p><b>Statut actuel :</b> <span class="tag t-'+((c.statut==="traite"||c.statut==="classe")?"active":"pending")+'">'+LBL_STATUT[c.statut]+'</span></p>';
+  h+='<div class="acts">'+Object.keys(LBL_STATUT).map(function(s){return '<button class="btn '+(s===c.statut?"":"alt")+' sm" data-act="courrier-statut" data-id="'+c.id+'" data-statut="'+s+'">'+LBL_STATUT[s]+'</button>'}).join("")+'</div>';
+  h+='<div class="acts no-print" style="margin-top:12px"><button class="btn alt sm" data-act="courrier-edit" data-id="'+c.id+'">Modifier</button><button class="btn alt sm" data-act="send-to" data-type="courrier" data-id="'+c.id+'">📤 Envoyer à…</button><button class="btn alt sm" data-act="print">Imprimer</button>'+(me().role==="admin"?'<button class="btn bad sm" data-act="courrier-del" data-id="'+c.id+'">'+(confirmId===c.id?"Confirmer ?":"Supprimer")+'</button>':"")+'</div></div>';
+  h+=docFooter()+'<h2>Historique</h2><div class="card">';
+  if(!c.historique||c.historique.length===0){h+='<p class="muted">Aucune action enregistrée.</p>'}
+  else{c.historique.slice().reverse().forEach(function(e){h+='<p style="margin:4px 0"><b>'+esc(e.acteur)+'</b> — '+esc(e.action)+' <span class="muted">('+fmtDT(e.date)+')</span></p>'})}
+  h+='</div><p class="no-print"><button class="btn alt" data-act="courrier-list">Retour à la liste</button></p>';
+  return h;
+}
+function printCourriers(){
+  var list=getCourriers();
+  var h='<div class="print-batch">'+docHeader()+'<h2>Liste des courriers ('+list.length+')</h2><p class="muted">Éditée le '+fmtDT(Date.now())+'</p>'+
+  '<table><tr><th>N°</th><th>Type</th><th>Date</th><th>Expéditeur</th><th>Objet</th><th>Service</th><th>Urgence</th><th>Statut</th><th>Délai</th></tr>';
+  list.forEach(function(c){h+='<tr><td>'+esc(c.numero)+'</td><td>'+LBL_TYPE[c.type]+'</td><td>'+fmt(c.date)+'</td><td>'+esc(c.expediteur)+'</td><td>'+esc(c.objet)+'</td><td>'+esc(c.service||"—")+'</td><td>'+LBL_URGENCE[c.urgence]+'</td><td>'+LBL_STATUT[c.statut]+'</td><td>'+(c.delai?fmt(c.delai):"—")+'</td></tr>'});
+  h+='</table>'+docFooter()+'</div>'+
+  '<div class="acts no-print" style="margin-top:16px"><button class="btn" data-act="print">🖨️ Lancer l’impression (PDF possible)</button><button class="btn alt" data-act="courrier-list">Retour</button></div>';
+  return h;
+}
+
+/* ===================== TACHES ===================== */
+function getTaches(){return ld(KT)||[]}
+function saveTaches(list){sv(KT,list)}
+function tacheEnRetard(t){if(!t.echeance)return false;if(t.statut==="terminee")return false;return new Date(t.echeance)<new Date()}
+var LBL_TSTATUT={a_faire:"À faire",en_cours:"En cours",terminee:"Terminée"};
+var LBL_PRIO={basse:"Basse",normale:"Normale",haute:"Haute"};
+function tacheList(){
+  var list=getTaches();var u=me();
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="chef"&&u.role!=="tech"){list=list.filter(function(t){return t.service===u.service})}
+  var qq=(_tq||"").toLowerCase();
+  if(qq){list=list.filter(function(t){return (t.titre+" "+t.responsable+" "+t.priorite+" "+t.statut).toLowerCase().indexOf(qq)>-1})}
+  list=list.slice().sort(function(a,b){return b.cree_le-a.cree_le});
+  var h='<h2>✅ Tâches et instructions</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-tache">+ Nouvelle tâche</button>'+
+  '<button class="btn alt" data-act="tache-export">Exporter CSV</button>'+
+  '<button class="btn alt" data-act="print-taches">🖨️ Imprimer tout</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<input id="tq" placeholder="Rechercher titre, responsable, priorité…" value="'+esc(_tq)+'" style="margin-bottom:10px">';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucune tâche enregistrée.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Titre</th><th>Service</th><th>Responsable</th><th>Échéance</th><th>Priorité</th><th>Statut</th><th>Actions</th></tr>';
+  list.forEach(function(t){
+    var retard=tacheEnRetard(t);
+    h+='<tr><td><b>'+esc(t.titre)+'</b></td><td>'+esc(t.service||"—")+'</td><td>'+esc(t.responsable||"—")+'</td><td>'+(t.echeance?fmt(t.echeance):"—")+(retard?' <span class="tag t-suspended">Retard</span>':"")+'</td><td>'+LBL_PRIO[t.priorite]+'</td><td><span class="tag t-'+(t.statut==="terminee"?"active":"pending")+'">'+LBL_TSTATUT[t.statut]+'</span></td><td><button class="btn alt sm" data-act="tache-view" data-id="'+t.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function tacheForm(existing){
+  var t=existing||{titre:"",description:"",responsable:"",echeance:"",priorite:"normale",service:getServices()[0]};
+  return '<form class="form card" data-form="tache" data-id="'+(existing?existing.id:"")+'"><h2 style="margin-top:0">'+(existing?"Modifier la tâche":"Nouvelle tâche")+'</h2>'+fl()+
+    '<label>Titre</label><input name="titre" value="'+esc(t.titre)+'" required>'+
+    '<label>Description</label><textarea name="description" rows="3">'+esc(t.description)+'</textarea>'+
+    '<label>Service concerné</label><select name="service">'+getServices().map(function(s){return '<option'+(t.service===s?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select>'+
+    '<label>Responsable</label><input name="responsable" value="'+esc(t.responsable)+'" required>'+
+    '<label>Échéance</label><input name="echeance" type="date" value="'+esc(t.echeance)+'">'+
+    '<label>Priorité</label><select name="priorite">'+Object.keys(LBL_PRIO).map(function(k){return '<option value="'+k+'"'+(t.priorite===k?" selected":"")+'>'+LBL_PRIO[k]+'</option>'}).join("")+'</select>'+
+    '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+    '<p class="muted"><button type="button" class="link" data-act="tache-list">Annuler</button></p></form>';
+}
+function tacheDetail(id){
+  var list=getTaches();var t=list.find(function(x){return x.id===id});
+  if(!t)return '<p class="muted">Tâche introuvable.</p>';
+  var h=docHeader()+'<h2>Tâche : '+esc(t.titre)+'</h2>'+fl()+'<div class="card"><p><b>Description :</b> '+esc(t.description||"—")+'<br><b>Service :</b> '+esc(t.service||"—")+'<br><b>Responsable :</b> '+esc(t.responsable)+'<br><b>Échéance :</b> '+(t.echeance?fmt(t.echeance):"—")+(tacheEnRetard(t)?' <span class="tag t-suspended">Retard</span>':"")+'<br><b>Priorité :</b> '+LBL_PRIO[t.priorite]+'</p>';
+  h+='<p><b>Statut :</b> <span class="tag t-'+(t.statut==="terminee"?"active":"pending")+'">'+LBL_TSTATUT[t.statut]+'</span></p>';
+  h+='<div class="acts">'+Object.keys(LBL_TSTATUT).map(function(s){return '<button class="btn '+(s===t.statut?"":"alt")+' sm" data-act="tache-statut" data-id="'+t.id+'" data-statut="'+s+'">'+LBL_TSTATUT[s]+'</button>'}).join("")+'</div>';
+  h+='<div class="acts no-print" style="margin-top:12px"><button class="btn alt sm" data-act="tache-edit" data-id="'+t.id+'">Modifier</button><button class="btn alt sm" data-act="send-to" data-type="tache" data-id="'+t.id+'">📤 Envoyer à…</button><button class="btn alt sm" data-act="print">Imprimer</button>'+(me().role==="admin"?'<button class="btn bad sm" data-act="tache-del" data-id="'+t.id+'">'+(confirmId===t.id?"Confirmer ?":"Supprimer")+'</button>':"")+'</div></div>';
+  h+=docFooter()+'<p class="no-print"><button class="btn alt" data-act="tache-list">Retour à la liste</button></p>';
+  return h;
+}
+function printTaches(){
+  var list=getTaches();
+  var h='<div class="print-batch">'+docHeader()+'<h2>Liste des tâches ('+list.length+')</h2><p class="muted">Éditée le '+fmtDT(Date.now())+'</p>'+
+  '<table><tr><th>Titre</th><th>Service</th><th>Responsable</th><th>Échéance</th><th>Priorité</th><th>Statut</th></tr>';
+  list.forEach(function(t){h+='<tr><td>'+esc(t.titre)+'</td><td>'+esc(t.service||"—")+'</td><td>'+esc(t.responsable)+'</td><td>'+(t.echeance?fmt(t.echeance):"—")+'</td><td>'+LBL_PRIO[t.priorite]+'</td><td>'+LBL_TSTATUT[t.statut]+'</td></tr>'});
+  h+='</table>'+docFooter()+'</div>'+
+  '<div class="acts no-print" style="margin-top:16px"><button class="btn" data-act="print">🖨️ Lancer l’impression (PDF possible)</button><button class="btn alt" data-act="tache-list">Retour</button></div>';
+  return h;
+}
+
+/* ===================== PERSONNEL ===================== */
+function getPersonnel(){return ld(KP)||[]}
+function savePersonnel(list){sv(KP,list)}
+var LBL_PSTATUT={actif:"Actif",conge:"En congé",mute:"Muté",retraite:"Retraité"};
+var LBL_SITUATION={"":"—",celibataire:"Célibataire",marie:"Marié(e)",veuf:"Veuf/Veuve",divorce:"Divorcé(e)"};
+function personnelList(){
+  var list=getPersonnel();var u=me();
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="tech"&&u.role!=="chef"){list=list.filter(function(a){return a.service===u.service})}
+  var qq=(_pq||"").toLowerCase();
+  if(qq){list=list.filter(function(a){return (a.nom+" "+a.matricule+" "+a.cni+" "+a.fonction+" "+a.grade+" "+a.service+" "+a.statut).toLowerCase().indexOf(qq)>-1})}
+  list=list.slice().sort(function(a,b){return (a.nom||"").localeCompare(b.nom||"")});
+  var h='<h2>👥 Personnel</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-agent">+ Nouvel agent</button>'+
+  '<button class="btn alt" data-act="personnel-export">Exporter CSV</button>'+
+  '<button class="btn alt" data-act="print-personnel">🖨️ Imprimer tout</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<input id="pq" placeholder="Rechercher nom, matricule, CNI, service…" value="'+esc(_pq)+'" style="margin-bottom:10px">';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun agent enregistré.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Nom</th><th>Matricule</th><th>CNI</th><th>Fonction</th><th>Service</th><th>Statut</th><th>Actions</th></tr>';
+  list.forEach(function(a){
+    h+='<tr><td><b>'+esc(a.nom)+'</b></td><td>'+esc(a.matricule||"—")+'</td><td>'+esc(a.cni||"—")+'</td><td>'+esc(a.fonction||"—")+'</td><td>'+esc(a.service||"—")+'</td><td><span class="tag t-'+(a.statut==="actif"?"active":"pending")+'">'+(LBL_PSTATUT[a.statut]||a.statut)+'</span></td><td><button class="btn alt sm" data-act="agent-view" data-id="'+a.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function agentForm(existing){
+  var svc=getServices();
+  var a=existing||{nom:"",matricule:"",cni:"",sexe:"",nationalite:"Guinéenne",dateNaissance:"",lieuNaissance:"",cniEmission:"",cniExpiration:"",pere:"",mere:"",situation:"",residence:"",fonction:"",grade:"",service:svc[0],responsable:"",dateArrivee:"",dateDepart:"",noteAffectation:"",diplomes:"",tel:"",urgenceNom:"",urgenceTel:"",photo:"",cniPhoto:"",statut:"actif"};
+  return '<form class="form card" data-form="agent" data-id="'+(existing?existing.id:"")+'"><h2 style="margin-top:0">'+(existing?"Modifier l’agent":"Nouvel agent")+'</h2>'+fl()+
+    '<label>Nom complet *</label><input name="nom" value="'+esc(a.nom)+'" required>'+
+    '<label>Numéro CNI / Pièce d’identité *</label><input name="cni" value="'+esc(a.cni)+'" required>'+
+    '<label>Sexe *</label><select name="sexe" required><option value="">— Choisir —</option><option'+(a.sexe==="Masculin"?" selected":"")+'>Masculin</option><option'+(a.sexe==="Féminin"?" selected":"")+'>Féminin</option></select>'+
+    '<label>Nationalité *</label><input name="nationalite" value="'+esc(a.nationalite)+'" required>'+
+    '<label>Date de naissance *</label><input name="dateNaissance" type="date" value="'+esc(a.dateNaissance)+'" required>'+
+    '<label>Lieu de naissance *</label><input name="lieuNaissance" value="'+esc(a.lieuNaissance)+'" required>'+
+    '<label>Date d’émission de la pièce</label><input name="cniEmission" type="date" value="'+esc(a.cniEmission)+'">'+
+    '<label>Date d’expiration de la pièce</label><input name="cniExpiration" type="date" value="'+esc(a.cniExpiration)+'">'+
+    '<label>Matricule</label><input name="matricule" value="'+esc(a.matricule)+'">'+
+    '<label>Nom du père (filiation)</label><input name="pere" value="'+esc(a.pere)+'">'+
+    '<label>Nom de la mère (filiation)</label><input name="mere" value="'+esc(a.mere)+'">'+
+    '<label>Situation familiale</label><select name="situation">'+Object.keys(LBL_SITUATION).map(function(k){return '<option value="'+k+'"'+(a.situation===k?" selected":"")+'>'+LBL_SITUATION[k]+'</option>'}).join("")+'</select>'+
+    '<label>Résidence / Adresse</label><input name="residence" value="'+esc(a.residence)+'">'+
+    '<label>Fonction *</label><input name="fonction" value="'+esc(a.fonction)+'" required>'+
+    '<label>Grade</label><input name="grade" value="'+esc(a.grade)+'">'+
+    '<label>Service</label><select name="service">'+svc.map(function(s){return '<option'+(a.service===s?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select>'+
+    '<label>Responsable hiérarchique direct *</label><input name="responsable" value="'+esc(a.responsable)+'" required>'+
+    '<label>Date d’arrivée</label><input name="dateArrivee" type="date" value="'+esc(a.dateArrivee)+'">'+
+    '<label>Date de départ (si applicable)</label><input name="dateDepart" type="date" value="'+esc(a.dateDepart)+'">'+
+    '<label>Note d’affectation au poste</label><input name="noteAffectation" value="'+esc(a.noteAffectation)+'">'+
+    '<label>Diplômes</label><textarea name="diplomes" rows="2">'+esc(a.diplomes)+'</textarea>'+
+    '<label>Téléphone *</label><input name="tel" type="tel" value="'+esc(a.tel)+'" required>'+
+    '<label>Personne à contacter en urgence</label><input name="urgenceNom" value="'+esc(a.urgenceNom)+'">'+
+    '<label>Téléphone urgence</label><input name="urgenceTel" type="tel" value="'+esc(a.urgenceTel)+'">'+
+    '<label>Photo</label><input id="photoInput" type="file" accept="image/*">'+
+    '<input type="hidden" name="photo" id="photoData" value="'+esc(a.photo)+'">'+
+    '<div id="photoPreview">'+(_photoTemp||a.photo?'<div style="margin-top:8px"><img src="'+(_photoTemp||a.photo)+'" style="height:96px;border:1px solid var(--bd);border-radius:8px"></div>':"")+'</div>'+
+    '<label>Photo de la pièce d’identité (scan)</label><input id="cniInput" type="file" accept="image/*">'+
+    '<input type="hidden" name="cniPhoto" id="cniPhotoData" value="'+esc(a.cniPhoto)+'">'+
+    '<div id="cniPreview">'+scanHelper(_cniTemp||a.cniPhoto)+'</div>'+
+    '<label>Statut</label><select name="statut">'+Object.keys(LBL_PSTATUT).map(function(k){return '<option value="'+k+'"'+(a.statut===k?" selected":"")+'>'+LBL_PSTATUT[k]+'</option>'}).join("")+'</select>'+
+    '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+    '<p class="muted"><button type="button" class="link" data-act="personnel-list">Annuler</button></p></form>';
+}
+function badgeHtml(a){
+  var s=getSettings();
+  var qrText="PREF-GUECKEDOU | "+a.nom+" | Mat:"+(a.matricule||"—")+" | CNI:"+(a.cni||"—")+" | "+a.fonction+" | "+a.service+" | Tel:"+(a.tel||"—");
+  var wm=s.logoMinistere?'style="background-image:url(\''+s.logoMinistere+'\')"':"";
+  var foot=s.footerText||"Préfecture de Guéckédou — Secrétariat Général";
+  return '<div class="badge-pvc">'+
+  '<div class="bwm" '+wm+'></div>'+
+  '<div class="bhead">République de Guinée · Préfecture de Guéckédou<br>Badge d’agent administratif</div>'+
+  '<div class="bbody">'+
+    (a.photo?'<img class="bphoto" src="'+a.photo+'">':'<div class="bphoto" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:8pt">Photo</div>')+
+    '<div class="binfo"><div><b>Nom :</b> '+esc(a.nom)+'</div>'+
+      '<div><b>Matricule :</b> '+esc(a.matricule||"—")+'</div>'+
+      '<div><b>CNI :</b> '+esc(a.cni||"—")+'</div>'+
+      '<div><b>Fonction :</b> '+esc(a.fonction)+'</div>'+
+      '<div><b>Service :</b> '+esc(a.service)+'</div>'+
+      '<div><b>Resp. hiér. :</b> '+esc(a.responsable||"—")+'</div>'+
+      '<div><b>Contact :</b> '+esc(a.tel||"—")+'</div></div>'+
+  '</div>'+
+  '<div class="bqr">'+makeQr(qrText)+'</div>'+
+  '<div class="bfoot">'+esc(foot)+'</div></div>';
+}
+function agentDetail(id){
+  var list=getPersonnel();var a=list.find(function(x){return x.id===id});
+  if(!a)return '<p class="muted">Agent introuvable.</p>';
+  var h=docHeader()+'<div class="fiche-portrait">'+
+    '<div class="fp-head">'+
+      (a.photo?'<img class="fp-photo" src="'+a.photo+'">':'<div class="fp-photo" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:12px">Photo</div>')+
+      '<div class="fp-id"><h2>'+esc(a.nom)+'</h2>'+
+      '<div class="fp-sub"><b>'+esc(a.fonction)+'</b> — '+esc(a.service)+'</div>'+
+      '<div class="fp-sub">Matricule : '+esc(a.matricule||"—")+' · CNI : '+esc(a.cni||"—")+'</div>'+
+      '<div class="fp-sub">Statut : <span class="tag t-'+(a.statut==="actif"?"active":"pending")+'">'+(LBL_PSTATUT[a.statut]||a.statut)+'</span></div>'+
+      '</div></div>'+
+    '<div class="fp-blocks">'+
+      '<div class="fp-block"><h4>Identité</h4>'+
+        '<p><b>Sexe :</b> '+esc(a.sexe||"—")+'</p>'+
+        '<p><b>Nationalité :</b> '+esc(a.nationalite||"—")+'</p>'+
+        '<p><b>Date de naissance :</b> '+(a.dateNaissance?fmt(a.dateNaissance):"—")+'</p>'+
+        '<p><b>Lieu de naissance :</b> '+esc(a.lieuNaissance||"—")+'</p>'+
+        '<p><b>Filiation :</b> Père : '+esc(a.pere||"—")+' · Mère : '+esc(a.mere||"—")+'</p>'+
+        '<p><b>Situation familiale :</b> '+(LBL_SITUATION[a.situation]||"—")+'</p>'+
+        '<p><b>Résidence :</b> '+esc(a.residence||"—")+'</p></div>'+
+      '<div class="fp-block"><h4>Pièce d’identité</h4>'+
+        '<p><b>Numéro CNI :</b> '+esc(a.cni||"—")+'</p>'+
+        '<p><b>Date d’émission :</b> '+(a.cniEmission?fmt(a.cniEmission):"—")+'</p>'+
+        '<p><b>Date d’expiration :</b> '+(a.cniExpiration?fmt(a.cniExpiration):"—")+'</p>'+
+        (a.cniPhoto?'<p><img src="'+a.cniPhoto+'" style="max-width:100%;border-radius:8px;margin-top:6px"></p>':"")+'</div>'+
+      '<div class="fp-block"><h4>Poste et hiérarchie</h4>'+
+        '<p><b>Fonction :</b> '+esc(a.fonction)+'</p>'+
+        '<p><b>Grade :</b> '+esc(a.grade||"—")+'</p>'+
+        '<p><b>Service :</b> '+esc(a.service||"—")+'</p>'+
+        '<p><b>Responsable hiérarchique direct :</b> '+esc(a.responsable||"—")+'</p>'+
+        '<p><b>Date d’arrivée :</b> '+(a.dateArrivee?fmt(a.dateArrivee):"—")+'</p>'+
+        '<p><b>Date de départ :</b> '+(a.dateDepart?fmt(a.dateDepart):"—")+'</p>'+
+        '<p><b>Note d’affectation :</b> '+esc(a.noteAffectation||"—")+'</p></div>'+
+      '<div class="fp-block"><h4>Formation et contacts</h4>'+
+        '<p><b>Diplômes :</b> '+esc(a.diplomes||"—")+'</p>'+
+        '<p><b>Téléphone :</b> '+esc(a.tel||"—")+'</p>'+
+        '<p><b>Urgence :</b> '+esc(a.urgenceNom||"—")+' ('+esc(a.urgenceTel||"—")+')</p></div>'+
+    '</div></div>'+
+    '<div class="acts no-print" style="margin-top:12px"><button class="btn alt sm" data-act="agent-edit" data-id="'+a.id+'">Modifier</button><button class="btn alt sm" data-act="agent-badge" data-id="'+a.id+'">Voir le badge</button><button class="btn alt sm" data-act="send-to" data-type="agent" data-id="'+a.id+'">📤 Envoyer à…</button><button class="btn alt sm" data-act="print">Imprimer</button>'+(me().role==="admin"?'<button class="btn bad sm" data-act="agent-del" data-id="'+a.id+'">'+(confirmId===a.id?"Confirmer ?":"Supprimer")+'</button>':"")+'</div>'+
+    docFooter()+
+    '<p class="no-print"><button class="btn alt" data-act="personnel-list">Retour à la liste</button></p>';
+  return h;
+}
+function badgeView(id){
+  var list=getPersonnel();var a=list.find(function(x){return x.id===id});
+  if(!a)return '<p class="muted">Agent introuvable.</p>';
+  return '<h2>Badge PVC de personnel</h2>'+fl()+badgeHtml(a)+
+  '<p class="no-print" style="text-align:center"><button class="btn" data-act="print">Imprimer le badge (PVC 85,6 × 54 mm)</button> <button class="btn alt" data-act="agent-view" data-id="'+a.id+'">Retour au dossier</button></p>';
+}
+function printPersonnel(){
+  var list=getPersonnel();
+  var h='<div class="print-batch">'+docHeader()+'<h2>Liste du personnel ('+list.length+')</h2><p class="muted">Éditée le '+fmtDT(Date.now())+'</p>'+
+  '<table><tr><th>Nom</th><th>CNI</th><th>Fonction</th><th>Service</th><th>Téléphone</th><th>Statut</th></tr>';
+  list.forEach(function(a){h+='<tr><td>'+esc(a.nom)+'</td><td>'+esc(a.cni||"—")+'</td><td>'+esc(a.fonction)+'</td><td>'+esc(a.service||"—")+'</td><td>'+esc(a.tel||"—")+'</td><td>'+(LBL_PSTATUT[a.statut]||a.statut)+'</td></tr>'});
+  h+='</table>'+docFooter()+'</div>'+
+  '<div class="acts no-print" style="margin-top:16px"><button class="btn" data-act="print">🖨️ Lancer l’impression (PDF possible)</button><button class="btn alt" data-act="personnel-list">Retour</button></div>';
+  return h;
+}
+
+/* ===================== ENVOI A ===================== */
+function sendToV(type,id){
+  var dest=users.filter(function(u){return u.status==="active"&&u.id!==sess});
+  return '<form class="form card" data-form="sendto" data-type="'+type+'" data-id="'+id+'"><h2 style="margin-top:0">📤 Envoyer à…</h2>'+fl()+
+  '<label>Destinataire</label><select name="dest" required>'+dest.map(function(u){return '<option value="'+u.id+'">'+esc(u.nom)+' — '+(ROLES[u.role]||u.role)+' ('+esc(u.service)+')</option>'}).join("")+'</select>'+
+  '<label>Motif / Instruction</label><textarea name="motif" rows="3" required></textarea>'+
+  '<p><button class="btn" style="width:100%">Envoyer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="back">Annuler</button></p></form>';
+}/* ===================== ARCHIVES ===================== */
+function getArchives(){return ld(KA)||[]}
+function saveArchives(list){sv(KA,list)}
+var LBL_CONF={public:"Public",interne:"Interne",confidentiel:"Confidentiel"};
+function archiveList(){
+  var list=getArchives();var u=me();
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="tech"){list=list.filter(function(a){return a.service===u.service})}
+  var qq=(_aq||"").toLowerCase();
+  if(qq){list=list.filter(function(a){return (a.reference+" "+a.titre+" "+a.type+" "+a.service+" "+a.annee+" "+(a.code||"")).toLowerCase().indexOf(qq)>-1})}
+  list=list.slice().sort(function(a,b){return b.cree_le-a.cree_le});
+  var h='<h2>🗄️ Archives</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-archive">+ Nouveau document</button>'+
+  '<button class="btn alt" data-act="archive-export">Exporter CSV</button>'+
+  '<button class="btn alt" data-act="print-archives">🖨️ Imprimer tout</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<input id="aq" placeholder="Rechercher référence, titre, code…" value="'+esc(_aq)+'" style="margin-bottom:10px">';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun document archivé.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Référence</th><th>Code</th><th>Titre</th><th>Type</th><th>Service</th><th>Année</th><th>Actions</th></tr>';
+  list.forEach(function(a){
+    h+='<tr><td><b>'+esc(a.reference||"—")+'</b></td><td>'+esc(a.code||"—")+'</td><td>'+esc(a.titre)+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.service||"—")+'</td><td>'+esc(a.annee||"—")+'</td><td><button class="btn alt sm" data-act="archive-view" data-id="'+a.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function archiveForm(existing){
+  var svc=getServices();
+  var a=existing||{reference:"",code:"",titre:"",type:"Note",service:svc[0],annee:new Date().getFullYear(),confidentialite:"interne",scan:""};
+  return '<form class="form card" data-form="archive" data-id="'+(existing?existing.id:"")+'"><h2 style="margin-top:0">'+(existing?"Modifier le document":"Nouveau document")+'</h2>'+fl()+
+    '<label>Référence</label><input name="reference" value="'+esc(a.reference)+'" required>'+
+    '<label>Code (pour attestations, actes…)</label><input name="code" value="'+esc(a.code||"")+'">'+
+    '<label>Titre</label><input name="titre" value="'+esc(a.titre)+'" required>'+
+    '<label>Type</label><select name="type">'+["Arrêté","Décision","Note","Rapport","Correspondance","Attestation","Autre"].map(function(n){return '<option'+(a.type===n?" selected":"")+'>'+n+'</option>'}).join("")+'</select>'+
+    '<label>Service</label><select name="service">'+svc.map(function(s){return '<option'+(a.service===s?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select>'+
+    '<label>Année</label><input name="annee" type="number" value="'+esc(a.annee)+'">'+
+    '<label>Confidentialité</label><select name="confidentialite">'+Object.keys(LBL_CONF).map(function(k){return '<option value="'+k+'"'+(a.confidentialite===k?" selected":"")+'>'+LBL_CONF[k]+'</option>'}).join("")+'</select>'+
+    '<label>Scan du document (image)</label><input id="scanInput" type="file" accept="image/*">'+
+    '<input type="hidden" name="scan" id="scanData" value="'+esc(a.scan)+'">'+
+    '<div id="scanPreview">'+(a.scan?'<div style="margin-top:8px"><img src="'+a.scan+'" style="max-width:100%;max-height:220px;border:1px solid var(--bd);border-radius:8px"></div>':"")+'</div>'+
+    '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+    '<p class="muted"><button type="button" class="link" data-act="archive-list">Annuler</button></p></form>';
+}
+function archiveDetail(id){
+  var list=getArchives();var a=list.find(function(x){return x.id===id});
+  if(!a)return '<p class="muted">Document introuvable.</p>';
+  var h=docHeader()+'<h2>Document : '+esc(a.titre)+'</h2>'+fl()+'<div class="card"><p><b>Référence :</b> '+esc(a.reference||"—")+'<br><b>Code :</b> '+esc(a.code||"—")+'<br><b>Type :</b> '+esc(a.type)+'<br><b>Service :</b> '+esc(a.service||"—")+'<br><b>Année :</b> '+esc(a.annee||"—")+'<br><b>Confidentialité :</b> '+LBL_CONF[a.confidentialite]+'</p>'+
+  (a.scan?'<p><img src="'+a.scan+'" style="max-width:100%;max-height:320px;border:1px solid var(--bd);border-radius:8px"></p>':"")+
+  '<div class="acts no-print" style="margin-top:12px"><button class="btn alt sm" data-act="archive-edit" data-id="'+a.id+'">Modifier</button><button class="btn alt sm" data-act="send-to" data-type="archive" data-id="'+a.id+'">📤 Envoyer à…</button><button class="btn alt sm" data-act="print">Imprimer</button>'+(me().role==="admin"?'<button class="btn bad sm" data-act="archive-del" data-id="'+a.id+'">'+(confirmId===a.id?"Confirmer ?":"Supprimer")+'</button>':"")+'</div></div>';
+  h+=docFooter()+'<p class="no-print"><button class="btn alt" data-act="archive-list">Retour à la liste</button></p>';
+  return h;
+}
+function printArchives(){
+  var list=getArchives();
+  var h='<div class="print-batch">'+docHeader()+'<h2>Liste des archives ('+list.length+')</h2><p class="muted">Éditée le '+fmtDT(Date.now())+'</p>'+
+  '<table><tr><th>Référence</th><th>Code</th><th>Titre</th><th>Type</th><th>Service</th><th>Année</th><th>Confidentialité</th></tr>';
+  list.forEach(function(a){h+='<tr><td>'+esc(a.reference||"—")+'</td><td>'+esc(a.code||"—")+'</td><td>'+esc(a.titre)+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.service||"—")+'</td><td>'+esc(a.annee||"—")+'</td><td>'+LBL_CONF[a.confidentialite]+'</td></tr>'});
+  h+='</table>'+docFooter()+'</div>'+
+  '<div class="acts no-print" style="margin-top:16px"><button class="btn" data-act="print">🖨️ Lancer l’impression (PDF possible)</button><button class="btn alt" data-act="archive-list">Retour</button></div>';
+  return h;
+}
+
+/* ===================== PLAN D'ACTION DU MOIS ===================== */
+function getPlan(){return ld(KPLAN)||[]}
+function savePlan(l){sv(KPLAN,l)}
+function planList(){
+  var list=getPlan().slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")});
+  var h='<h2>📅 Plan d’action du mois</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  (isAdmin()?'<button class="btn" data-act="new-plan">+ Ajouter une activité prévue</button>':"")+
+  '<button class="btn alt" data-act="print-plan">🖨️ Imprimer tout</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<p class="muted">'+(isAdmin()?"Vous définissez les activités prévues du mois. Les autres consultent en lecture seule.":"Consultation seule — activités planifiées par le Secrétaire Général.")+'</p>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucune activité planifiée.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Date prévue</th><th>Activité</th><th>Service</th><th>Responsable</th><th>Statut</th></tr>';
+  list.forEach(function(p){
+    h+='<tr><td>'+(p.date?fmt(p.date):"—")+'</td><td><b>'+esc(p.intitule)+'</b><br><span class="muted">'+esc(p.description||"")+'</span></td><td>'+esc(p.service||"—")+'</td><td>'+esc(p.responsable||"—")+'</td><td><span class="tag t-'+(p.statut==="realise"?"active":"pending")+'">'+(p.statut==="realise"?"Réalisé":"Prévu")+'</span></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function planForm(){
+  var svc=getServices();
+  return '<form class="form card" data-form="plan"><h2 style="margin-top:0">Nouvelle activité prévue</h2>'+fl()+
+  '<label>Date prévue</label><input name="date" type="date" required>'+
+  '<label>Intitulé de l’activité</label><input name="intitule" required>'+
+  '<label>Description</label><textarea name="description" rows="2"></textarea>'+
+  '<label>Service concerné</label><select name="service">'+svc.map(function(s){return '<option>'+esc(s)+'</option>'}).join("")+'</select>'+
+  '<label>Responsable</label><input name="responsable">'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="plan-list">Annuler</button></p></form>';
+}
+function printPlan(){
+  var list=getPlan();
+  var h='<div class="print-batch">'+docHeader()+'<h2>Plan d’action ('+list.length+')</h2><p class="muted">Éditée le '+fmtDT(Date.now())+'</p>'+
+  '<table><tr><th>Date prévue</th><th>Activité</th><th>Description</th><th>Service</th><th>Responsable</th><th>Statut</th></tr>';
+  list.forEach(function(p){h+='<tr><td>'+(p.date?fmt(p.date):"—")+'</td><td>'+esc(p.intitule)+'</td><td>'+esc(p.description||"—")+'</td><td>'+esc(p.service||"—")+'</td><td>'+esc(p.responsable||"—")+'</td><td>'+(p.statut==="realise"?"Réalisé":"Prévu")+'</td></tr>'});
+  h+='</table>'+docFooter()+'</div>'+
+  '<div class="acts no-print" style="margin-top:16px"><button class="btn" data-act="print">🖨️ Lancer l’impression (PDF possible)</button><button class="btn alt" data-act="plan-list">Retour</button></div>';
+  return h;
+}
+
+/* ===================== ACTIVITES JOURNALIERES ===================== */
+function getAct(){return ld(KACT)||[]}
+function saveAct(l){sv(KACT,l)}
+var ACT_TYPES=["Réunion","Conférence","Entretien","Mission","Atelier","Visite","Autre"];
+function actList(){
+  var list=getAct();var u=me();
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="tech"){list=list.filter(function(a){return a.service===u.service})}
+  list=list.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")});
+  var h='<h2>📆 Activités journalières — Rapports</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-act">+ Rapporter une activité</button>'+
+  '<button class="btn alt" data-act="print-act">🖨️ Imprimer tout</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucune activité rapportée.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Date</th><th>Type</th><th>Intitulé</th><th>Service</th><th>Participants</th><th>Actions</th></tr>';
+  list.forEach(function(a){
+    h+='<tr><td>'+fmt(a.date)+'</td><td>'+esc(a.type)+'</td><td><b>'+esc(a.intitule)+'</b></td><td>'+esc(a.service||"—")+'</td><td>'+esc(a.participants||"—")+'</td><td><button class="btn alt sm" data-act="act-view" data-id="'+a.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function actForm(){
+  var svc=getServices();
+  return '<form class="form card" data-form="act"><h2 style="margin-top:0">Rapporter une activité réalisée</h2>'+fl()+
+  '<label>Date</label><input name="date" type="date" value="'+new Date().toISOString().slice(0,10)+'" required>'+
+  '<label>Type d’activité</label><select name="type">'+ACT_TYPES.map(function(t){return '<option>'+t+'</option>'}).join("")+'</select>'+
+  '<label>Intitulé</label><input name="intitule" required>'+
+  '<label>Service</label><select name="service">'+svc.map(function(s){return '<option>'+esc(s)+'</option>'}).join("")+'</select>'+
+  '<label>Participants</label><input name="participants" placeholder="Noms ou nombre">'+
+  '<label>Compte rendu</label><textarea name="compte" rows="4"></textarea>'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="act-list">Annuler</button></p></form>';
+}
+function actDetail(id){
+  var a=getAct().find(function(x){return x.id===id});
+  if(!a)return '<p class="muted">Introuvable.</p>';
+  return docHeader()+'<h2>Activité : '+esc(a.intitule)+'</h2>'+fl()+
+  '<div class="card"><p><b>Date :</b> '+fmt(a.date)+'<br><b>Type :</b> '+esc(a.type)+'<br><b>Service :</b> '+esc(a.service||"—")+'<br><b>Participants :</b> '+esc(a.participants||"—")+'<br><b>Compte rendu :</b> '+esc(a.compte||"—")+'</p></div>'+
+  docFooter()+'<p class="no-print"><button class="btn alt" data-act="act-list">Retour</button></p>';
+}
+function printAct(){
+  var list=getAct();
+  var h='<div class="print-batch">'+docHeader()+'<h2>Activités journalières ('+list.length+')</h2><p class="muted">Éditées le '+fmtDT(Date.now())+'</p>'+
+  '<table><tr><th>Date</th><th>Type</th><th>Intitulé</th><th>Service</th><th>Participants</th><th>Compte rendu</th></tr>';
+  list.forEach(function(a){h+='<tr><td>'+fmt(a.date)+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.intitule)+'</td><td>'+esc(a.service||"—")+'</td><td>'+esc(a.participants||"—")+'</td><td>'+esc(a.compte||"—")+'</td></tr>'});
+  h+='</table>'+docFooter()+'</div>'+
+  '<div class="acts no-print" style="margin-top:16px"><button class="btn" data-act="print">🖨️ Lancer l’impression (PDF possible)</button><button class="btn alt" data-act="act-list">Retour</button></div>';
+  return h;
+}
+
+/* ===================== CALENDRIER ===================== */
+function calendrierMois(){
+  var now=new Date();var y=now.getFullYear(),m=now.getMonth();
+  var first=new Date(y,m,1),last=new Date(y,m+1,0);
+  var byDay={};
+  function add(d,txt){if(d.getMonth()===m&&d.getFullYear()===y){var k=d.getDate();byDay[k]=byDay[k]||[];byDay[k].push(txt)}}
+  getPlan().forEach(function(p){if(p.date)add(new Date(p.date),"📅 "+p.intitule)});
+  getAct().forEach(function(a){if(a.date)add(new Date(a.date),"📆 "+a.intitule)});
+  getTaches().forEach(function(t){if(t.echeance)add(new Date(t.echeance),"✅ "+t.titre)});
+  getCourriers().forEach(function(c){if(c.delai)add(new Date(c.delai),"📨 "+c.numero)});
+  var h='<h2>🗓️ Calendrier général — '+first.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</h2>'+fl()+
+  '<p><button class="btn alt" data-act="back">Retour</button></p>'+
+  '<div class="card"><div class="scroll"><table style="min-width:auto"><tr><th>Lun</th><th>Mar</th><th>Mer</th><th>Jeu</th><th>Ven</th><th>Sam</th><th>Dim</th></tr>';
+  var day=1;var wd=(first.getDay()+6)%7;
+  h+='<tr>';for(var i=0;i<wd;i++)h+='<td></td>';
+  while(day<=last.getDate()){
+    var events=byDay[day]||[];
+    h+='<td style="vertical-align:top;min-width:100px">'+day+(events.length?'<br>'+events.map(function(e){return '<span style="font-size:11px">'+esc(e)+'</span>'}).join("<br>"):"")+'</td>';
+    wd++;if(wd%7===0&&day<last.getDate())h+='</tr><tr>';
+    day++;
+  }
+  return h+'</tr></table></div></div>';
+}
+
+/* ===================== ACTIVITES ATTENDUES ===================== */
+function getAtt(){return ld(KATT)||[]}
+function saveAtt(l){sv(KATT,l)}
+function attList(){
+  var list=getAtt();var u=me();
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="tech"){list=list.filter(function(a){return a.service===u.service})}
+  list=list.slice().sort(function(a,b){return (a.delai||"").localeCompare(b.delai||"")});
+  var h='<h2>🎯 Activités attendues par service</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  (isAdmin()?'<button class="btn" data-act="new-att">+ Définir une activité attendue</button>':"")+
+  '<button class="btn alt" data-act="back">Retour</button></div>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucune activité attendue définie.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Service</th><th>Activité attendue</th><th>Délai</th><th>Pondération</th><th>Statut</th><th>Actions</th></tr>';
+  list.forEach(function(a){
+    h+='<tr><td>'+esc(a.service)+'</td><td><b>'+esc(a.intitule)+'</b></td><td>'+(a.delai?fmt(a.delai):"—")+'</td><td>'+esc(a.ponderation||"—")+'</td><td><span class="tag t-'+(a.statut==="livree"?"active":"pending")+'">'+(a.statut==="livree"?"Livrée":"En attente")+'</span></td><td><button class="btn alt sm" data-act="att-view" data-id="'+a.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function attForm(){
+  var svc=getServices();
+  return '<form class="form card" data-form="att"><h2 style="margin-top:0">Activité attendue</h2>'+fl()+
+  '<label>Service</label><select name="service">'+svc.map(function(s){return '<option>'+esc(s)+'</option>'}).join("")+'</select>'+
+  '<label>Intitulé</label><input name="intitule" required>'+
+  '<label>Description / critère</label><textarea name="description" rows="3"></textarea>'+
+  '<label>Délai</label><input name="delai" type="date">'+
+  '<label>Pondération (points)</label><input name="ponderation" type="number" min="0" max="100" value="10">'+
+  '<p><button class="btn" style="width:100%">Définir et envoyer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="att-list">Annuler</button></p></form>';
+}
+function attDetail(id){
+  var a=getAtt().find(function(x){return x.id===id});
+  if(!a)return '<p class="muted">Introuvable.</p>';
+  return docHeader()+'<h2>Activité attendue : '+esc(a.intitule)+'</h2>'+fl()+
+  '<div class="card"><p><b>Service :</b> '+esc(a.service)+'<br><b>Description :</b> '+esc(a.description||"—")+'<br><b>Délai :</b> '+(a.delai?fmt(a.delai):"—")+'<br><b>Pondération :</b> '+esc(a.ponderation||"—")+'</p>'+
+  '<p><b>Statut :</b> <span class="tag t-'+(a.statut==="livree"?"active":"pending")+'">'+(a.statut==="livree"?"Livrée":"En attente")+'</span></p>'+
+  '<div class="acts no-print" style="margin-top:12px">'+(a.statut!=="livree"?'<button class="btn sm" data-act="att-livree" data-id="'+a.id+'">Marquer livrée</button>':"")+'<button class="btn alt sm" data-act="print">Imprimer</button></div></div>'+
+  docFooter()+'<p class="no-print"><button class="btn alt" data-act="att-list">Retour</button></p>';
+}
+
+/* ===================== APPRECIATION MENSUELLE ===================== */
+function getAppr(){return ld(KAPPR)||[]}
+function saveAppr(l){sv(KAPPR,l)}
+function apprCompute(mois,bases){
+  var agents=getPersonnel();var taches=getTaches();var act=getAct();var courriers=getCourriers();var logs=getLogs();var att=getAtt();
+  var res=agents.map(function(a){
+    var tA=taches.filter(function(t){return t.service===a.service});
+    var tDone=tA.filter(function(t){return t.statut==="terminee"}).length;
+    var pT=tA.length?tDone/tA.length:1;
+    var aA=att.filter(function(x){return x.service===a.service});
+    var aL=aA.filter(function(x){return x.statut==="livree"}).length;
+    var pD=aA.length?aL/aA.length:1;
+    var reu=act.filter(function(x){return x.type==="Réunion"&&x.service===a.service}).length;
+    var pR=Math.min(1,reu/2);
+    var cou=courriers.filter(function(c){return c.service===a.service}).length;
+    var pC=Math.min(1,cou/3);
+    var cnx=logs.filter(function(l){return l.acteur===a.nom}).length;
+    var pO=Math.min(1,cnx/10);
+    var base=(bases&&bases[a.id]!==undefined)?bases[a.id]:5;
+    var note=(base)+(pT*4)+(pD*2)+(pR*1.5)+(pC*1.5)+(pO*1);
+    note=Math.min(20,Math.round(note*10)/10);
+    return {nom:a.nom,fonction:a.fonction,service:a.service,note:note,agentId:a.id};
+  });
+  res.sort(function(a,b){return b.note-a.note});
+  return res;
+}
+function apprList(){
+  var u=me();
+  var l=getAppr().slice().sort(function(a,b){return b.date-a.date});
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="tech"){l=l.filter(function(a){return a.top.some(function(t){return t.nom===u.nom})})}
+  var h='<h2>🏆 Appréciation mensuelle</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  (isAdmin()?'<button class="btn" data-act="new-appr">+ Calculer l’appréciation du mois</button>':"")+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<p class="muted">Calcul automatique à partir de critères objectifs.</p>';
+  if(l.length===0)return h+'<div class="card"><p class="muted">Aucune appréciation.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Période</th><th>1er</th><th>2e</th><th>3e</th><th>Actions</th></tr>';
+  l.forEach(function(a){
+    h+='<tr><td>'+esc(a.mois)+'</td><td>'+esc(a.top[0]?a.top[0].nom+" ("+a.top[0].note+"/20)":"—")+'</td><td>'+esc(a.top[1]?a.top[1].nom+" ("+a.top[1].note+"/20)":"—")+'</td><td>'+esc(a.top[2]?a.top[2].nom+" ("+a.top[2].note+"/20)":"—")+'</td><td><button class="btn alt sm" data-act="appr-view" data-id="'+a.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function apprForm(){
+  var agents=getPersonnel();
+  return '<form class="form card" data-form="appr"><h2 style="margin-top:0">Appréciation du mois</h2>'+fl()+
+  '<label>Mois (AAAA-MM)</label><input name="mois" type="month" value="'+new Date().toISOString().slice(0,7)+'" required>'+
+  '<div class="msg warn">Calcul automatique. Note de base (0–10) par agent.</div>'+
+  agents.map(function(a,i){return '<label>'+esc(a.nom)+' — '+esc(a.fonction)+' ('+esc(a.service)+')</label><input name="base_'+i+'" type="number" min="0" max="10" step="0.5" placeholder="Note de base /10">'}).join("")+
+  '<p><button class="btn" style="width:100%">Calculer le classement</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="appr-list">Annuler</button></p></form>';
+}
+function apprDetail(id){
+  var u=me();
+  var a=getAppr().find(function(x){return x.id===id});
+  if(!a)return '<p class="muted">Introuvable.</p>';
+  var top=a.top;
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="tech"){top=top.filter(function(t){return t.nom===u.nom})}
+  var h='<h2>Appréciation — '+esc(a.mois)+'</h2>'+fl()+'<div class="card"><ol>';
+  top.forEach(function(t){h+='<li><b>'+esc(t.nom)+'</b> — '+esc(t.fonction)+' — <b>'+t.note+'/20</b></li>'});
+  h+='</ol></div>';
+  top.forEach(function(t,i){
+    var agent=getPersonnel().find(function(z){return z.id===t.agentId});
+    var code="ATT-"+new Date().getFullYear()+"-"+String(i+1).padStart(4,"0");
+    var qrText="PREF-GUECKEDOU | ATTESTATION | "+code+" | "+t.nom+" | Note "+t.note+"/20";
+    h+='<div class="attestation" id="att-'+i+'"><div class="att-wm">PRÉFECTURE DE GUÉCKÉDOU</div>'+
+    '<div class="att-head"><div class="att-logo">'+docHeader()+'</div><div>'+(agent&&agent.photo?'<img class="att-photo" src="'+agent.photo+'">':"")+'</div></div>'+
+    '<h1>ATTESTATION DE FÉLICITATIONS</h1>'+
+    '<div class="att-body">Décernée à <b>'+esc(t.nom)+'</b><br>'+esc(t.fonction)+' — '+esc(t.service)+'<br>pour sa performance au titre du mois de <b>'+esc(a.mois)+'</b><br>Rang : <b>'+(i+1)+'<sup>er</sup></b> — Note : <b>'+t.note+'/20</b><br>Code : <b>'+code+'</b><br>Fait à Guéckédou, le '+fmt(Date.now())+'</div>'+
+    '<div class="att-qr">'+makeQr(qrText)+'</div>'+
+    '<div class="att-sign"><div><b>Le Secrétaire Général</b><br><br>____________________</div><div><b>Le Préfet</b><br><br>____________________</div></div></div>'+
+    '<p class="no-print" style="text-align:center"><button class="btn alt sm" data-act="print">Imprimer l’attestation</button></p>';
+  });
+  h+='<p class="no-print"><button class="btn alt" data-act="appr-list">Retour</button></p>';
+  return h;
+}
+
+/* ===================== CHRONOLOGIE ===================== */
+function getChrono(){return ld(KCHRONO)||[]}
+function saveChrono(l){sv(KCHRONO,l)}
+function chronoList(){
+  var u=me();var all=getChrono();
+  var list=(u&&u.role==="admin")?all.slice():all.filter(function(x){return x.service===u.service});
+  list.sort(function(a,b){return (b.dateDebut||"").localeCompare(a.dateDebut||"")});
+  var h='<h2>📜 Chronologie administrative</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-chrono">+ Ajouter un responsable</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<p class="muted">'+(u&&u.role==="admin"?"Toutes les chronologies (classées par service).":"Chronologie de votre service.")+'</p>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucune entrée.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Service</th><th>Responsable</th><th>Fonction</th><th>Début</th><th>Fin</th><th>Note</th><th>Actions</th></tr>';
+  list.forEach(function(x){
+    h+='<tr><td>'+esc(x.service)+'</td><td>'+esc(x.nom)+'</td><td>'+esc(x.fonction)+'</td><td>'+esc(x.dateDebut||"—")+'</td><td>'+esc(x.dateFin||"—")+'</td><td>'+esc(x.note||"—")+'</td><td>'+((u&&u.role==="admin")?'<button class="btn bad sm" data-act="chrono-del" data-id="'+x.id+'">Supprimer</button>':"—")+'</td></tr>';
+  });
+  return h+'</table></div>';
+}
+function chronoForm(){
+  var svc=getServices();
+  return '<form class="form card" data-form="chrono"><h2 style="margin-top:0">Ajouter un responsable</h2>'+fl()+
+  '<label>Service</label><select name="service">'+svc.map(function(s){return '<option>'+esc(s)+'</option>'}).join("")+'</select>'+
+  '<label>Nom du responsable</label><input name="nom" required>'+
+  '<label>Fonction</label><input name="fonction" required>'+
+  '<label>Date de début</label><input name="dateDebut" type="date">'+
+  '<label>Date de fin (si applicable)</label><input name="dateFin" type="date">'+
+  '<label>Note / référence</label><input name="note">'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="chrono-list">Annuler</button></p></form>';
+}/* ===================== ANNUAIRE ===================== */
+function getAnnuaire(){return ld(KANNU)||[]}
+function saveAnnuaire(l){sv(KANNU,l)}
+function annuaireList(){
+  var u=me();var all=getAnnuaire();
+  var list=(u&&u.role==="admin")?all.slice():all.filter(function(x){return x.service===u.service});
+  list.sort(function(a,b){return (a.service||"").localeCompare(b.service||"")});
+  var h='<h2>📇 Annuaire des contacts</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-annu">+ Ajouter un contact</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<p class="muted">'+(u&&u.role==="admin"?"Tous les services.":"Contacts de votre service uniquement.")+'</p>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun contact.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Service</th><th>Nom</th><th>Fonction</th><th>Téléphone</th><th>Email</th><th>Statut</th><th>Actions</th></tr>';
+  list.forEach(function(c){
+    var hs=c.horsService;
+    h+='<tr style="'+(hs?'color:var(--bad)':'')+'"><td>'+esc(c.service)+'</td><td><b>'+esc(c.nom)+'</b></td><td>'+esc(c.fonction||"—")+'</td><td>'+esc(c.tel||"—")+'</td><td>'+esc(c.email||"—")+'</td><td><span class="tag '+(hs?'t-suspended':'t-active')+'">'+(hs?"Hors service":"Actif")+'</span></td><td><div class="acts"><button class="btn alt sm" data-act="annu-toggle" data-id="'+c.id+'">'+(hs?"Réactiver":"Hors service")+'</button>'+((u&&u.role==="admin")?'<button class="btn bad sm" data-act="annu-del" data-id="'+c.id+'">Supprimer</button>':"")+'</div></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function annuForm(existing){
+  var svc=getServices();
+  var c=existing||{service:svc[0],nom:"",fonction:"",tel:"",email:"",adresse:"",horsService:false};
+  return '<form class="form card" data-form="annu" data-id="'+(existing?existing.id:"")+'"><h2 style="margin-top:0">'+(existing?"Modifier le contact":"Nouveau contact")+'</h2>'+fl()+
+  '<label>Service *</label><select name="service">'+svc.map(function(s){return '<option'+(c.service===s?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'<option value="__autre__">+ Autre service…</option></select>'+
+  '<input name="serviceAutre" placeholder="Saisir le service" style="margin-top:6px">'+
+  '<label>Prénoms et nom *</label><input name="nom" value="'+esc(c.nom)+'" required>'+
+  '<label>Fonction</label><input name="fonction" value="'+esc(c.fonction)+'">'+
+  '<label>Téléphone</label><input name="tel" type="tel" value="'+esc(c.tel)+'">'+
+  '<label>Email</label><input name="email" type="email" value="'+esc(c.email)+'">'+
+  '<label>Adresse</label><input name="adresse" value="'+esc(c.adresse)+'">'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="annu-list">Annuler</button></p></form>';
+}
+
+/* ===================== BIBLIOTHEQUE ===================== */
+function getBiblio(){return ld(KBIB)||[]}
+function saveBiblio(l){sv(KBIB,l)}
+var BIB_CATS=[
+  {key:"rapport",nom:"Rapport synthèse de la préfecture",img:"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600"},
+  {key:"hierarchie",nom:"Hiérarchie",img:"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600"},
+  {key:"services",nom:"Services spécialisés",img:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600"},
+  {key:"communes",nom:"Communes",img:"https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600"},
+  {key:"societe",nom:"Organisations de la société civile",img:"https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600"},
+  {key:"institutions",nom:"Institutions",img:"https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600"},
+  {key:"securite",nom:"Sécurité",img:"https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600"},
+  {key:"education",nom:"Éducation",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600"},
+  {key:"sante",nom:"Santé",img:"https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=600"},
+  {key:"religieux",nom:"Religieux",img:"https://images.unsplash.com/photo-1548625149-9b1c2c8d5b1c?w=600"},
+  {key:"coutumier",nom:"Coutumier",img:"https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=600"},
+  {key:"juridique",nom:"Documents juridiques et administratifs",img:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600"}
+];
+function biblioList(){
+  var list=getBiblio();
+  var h='<h2>📚 Bibliothèque</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  (isAdmin()?'<button class="btn" data-act="new-bib">+ Ajouter un document</button>':"")+
+  '<button class="btn alt" data-act="back">Retour</button></div>'+
+  '<p class="muted">Vue panoramique des sections.</p><div class="grid">';
+  BIB_CATS.forEach(function(cat){
+    var n=list.filter(function(b){return b.categorie===cat.key}).length;
+    h+='<button class="card" style="text-align:left;background:#0b523a url(\''+cat.img+'\') center/cover no-repeat;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;border:0;position:relative;overflow:hidden" data-act="bib-open" data-cat="'+cat.key+'">'+
+    '<span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,35,24,.3),rgba(6,35,24,.88))"></span>'+
+    '<span style="position:relative;z-index:1"><b>'+esc(cat.nom)+'</b><br><small>'+n+' document(s)</small></span></button>';
+  });
+  return h+'</div>';
+}
+function biblioSection(catKey){
+  var cat=BIB_CATS.find(function(c){return c.key===catKey});
+  var list=getBiblio().filter(function(b){return b.categorie===catKey});
+  var h='<h2>📚 '+esc(cat?cat.nom:catKey)+'</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  (isAdmin()?'<button class="btn" data-act="new-bib-cat" data-cat="'+catKey+'">+ Ajouter un document</button>':"")+
+  '<button class="btn alt" data-act="bib-list">Retour aux sections</button></div>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun document dans cette section.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Titre</th><th>Description</th><th>Contact</th><th>Actions</th></tr>';
+  list.forEach(function(b){
+    h+='<tr><td><b>'+esc(b.titre)+'</b></td><td>'+esc(b.description)+'</td><td>'+esc(b.contact||"—")+'</td><td><button class="btn alt sm" data-act="bib-view" data-id="'+b.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function bibForm(catKey){
+  return '<form class="form card" data-form="bib" data-cat="'+(catKey||"")+'"><h2 style="margin-top:0">Nouveau document</h2>'+fl()+
+  '<label>Titre</label><input name="titre" required>'+
+  '<label>Description / contenu</label><textarea name="description" rows="6" required></textarea>'+
+  '<label>Contact (optionnel)</label><input name="contact">'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="bib-list">Annuler</button></p></form>';
+}
+function bibDetail(id){
+  var b=getBiblio().find(function(x){return x.id===id});
+  if(!b)return '<p class="muted">Introuvable.</p>';
+  var h=docHeader()+'<h2>'+esc(b.titre)+'</h2>'+fl()+
+  '<div class="card"><p>'+esc(b.description).replace(/\n/g,"<br>")+'</p>'+(b.contact?'<p><b>Contact :</b> '+esc(b.contact)+'</p>':"")+'</div>';
+  if(isAdmin()){
+    h+='<div class="acts no-print" style="margin-top:10px"><button class="btn alt sm" data-act="print">Imprimer</button><button class="btn alt sm" data-act="bib-send" data-id="'+b.id+'">📤 Envoyer à…</button></div>';
+  }
+  h+=docFooter()+'<p class="no-print"><button class="btn alt" data-act="bib-list">Retour</button></p>';
+  return h;
+}
+function bibSendV(id){
+  var dest=users.filter(function(u){return u.status==="active"&&u.id!==sess});
+  return '<form class="form card" data-form="bibsend" data-id="'+id+'"><h2 style="margin-top:0">📤 Envoyer le document</h2>'+fl()+
+  '<label>Destinataire</label><select name="dest" required>'+dest.map(function(u){return '<option value="'+u.id+'">'+esc(u.nom)+' — '+(ROLES[u.role]||u.role)+' ('+esc(u.service)+')</option>'}).join("")+'</select>'+
+  '<label>Message</label><textarea name="motif" rows="3" required></textarea>'+
+  '<p><button class="btn" style="width:100%">Envoyer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="bib-list">Annuler</button></p></form>';
+}
+
+/* ===================== NOTRE HISTOIRE ===================== */
+function getHistoire(){return ld(KHIST)||[]}
+function saveHistoire(l){sv(KHIST,l)}
+var HIST_CATS=["Histoire de la ville de Guéckédou","Histoire des sous-préfectures","Groupes ethniques","Sens des noms de famille","Géographie","Climat","Culture","Économie","Politique","Problèmes sociologiques","Problèmes politiques et économiques","Grandes figures publiques"];
+function histoireList(){
+  var list=getHistoire().slice().sort(function(a,b){return (a.categorie||"").localeCompare(b.categorie||"")});
+  var h='<h2>📖 Notre histoire</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  (isAdmin()?'<button class="btn" data-act="new-hist">+ Ajouter un article</button>':"")+
+  '<button class="btn alt" data-act="back">Retour</button></div>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun article enregistré.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Catégorie</th><th>Titre</th><th>Actions</th></tr>';
+  list.forEach(function(x){
+    h+='<tr><td>'+esc(x.categorie)+'</td><td><b>'+esc(x.titre)+'</b></td><td><button class="btn alt sm" data-act="hist-view" data-id="'+x.id+'">Lire</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function histForm(){
+  return '<form class="form card" data-form="hist"><h2 style="margin-top:0">Nouvel article</h2>'+fl()+
+  '<label>Catégorie</label><select name="categorie">'+HIST_CATS.map(function(c){return '<option>'+esc(c)+'</option>'}).join("")+'</select>'+
+  '<label>Titre</label><input name="titre" required>'+
+  '<label>Contenu</label><textarea name="contenu" rows="8" required></textarea>'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="hist-list">Annuler</button></p></form>';
+}
+function histDetail(id){
+  var x=getHistoire().find(function(z){return z.id===id});
+  if(!x)return '<p class="muted">Introuvable.</p>';
+  return docHeader()+'<h2>'+esc(x.titre)+'</h2>'+fl()+'<p class="muted">'+esc(x.categorie)+'</p>'+
+  '<div class="card"><p>'+esc(x.contenu).replace(/\n/g,"<br>")+'</p></div>'+
+  docFooter()+'<p class="no-print"><button class="btn alt" data-act="hist-list">Retour</button></p>';
+}
+
+/* ===================== PROJETS ===================== */
+function getProjets(){return ld(KPROJ)||[]}
+function saveProjets(l){sv(KPROJ,l)}
+var LBL_PROJ={planifie:"Planifié",en_cours:"En cours",acheve:"Achevé"};
+function projetList(){
+  var u=me();var list=getProjets();
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="tech"){list=list.filter(function(p){return p.service===u.service})}
+  list=list.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")});
+  var h='<h2>🏗️ Projets de gouvernance</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-proj">+ Ajouter un projet</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun projet enregistré.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Projet</th><th>Service</th><th>Bailleur</th><th>Localisation</th><th>Montant</th><th>Statut</th><th>Actions</th></tr>';
+  list.forEach(function(p){
+    h+='<tr><td><b>'+esc(p.intitule)+'</b></td><td>'+esc(p.service||"—")+'</td><td>'+esc(p.bailleur||"—")+'</td><td>'+esc(p.localisation||"—")+'</td><td>'+esc(p.montant||"—")+'</td><td><span class="tag t-'+(p.statut==="acheve"?"active":"pending")+'">'+LBL_PROJ[p.statut]+'</span></td><td><button class="btn alt sm" data-act="proj-view" data-id="'+p.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function projForm(){
+  var svc=getServices();var u=me();var defSvc=(u&&u.service)||svc[0];
+  return '<form class="form card" data-form="proj"><h2 style="margin-top:0">Nouveau projet</h2>'+fl()+
+  '<div class="msg warn">Si un projet identique existe déjà (même intitulé + même localisation), la création sera rejetée automatiquement.</div>'+
+  '<label>Intitulé *</label><input name="intitule" required>'+
+  '<label>Service concerné</label><select name="service">'+svc.map(function(s){return '<option'+(s===defSvc?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select>'+
+  '<label>Bailleur</label><input name="bailleur">'+
+  '<label>Localisation</label><input name="localisation">'+
+  '<label>Montant</label><input name="montant">'+
+  '<label>Statut</label><select name="statut"><option value="planifie">Planifié</option><option value="en_cours" selected>En cours</option><option value="acheve">Achevé</option></select>'+
+  '<label>Date de lancement</label><input name="date" type="date">'+
+  '<label>Description</label><textarea name="description" rows="4"></textarea>'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="proj-list">Annuler</button></p></form>';
+}
+function projDetail(id){
+  var p=getProjets().find(function(x){return x.id===id});
+  if(!p)return '<p class="muted">Introuvable.</p>';
+  return docHeader()+'<h2>Projet : '+esc(p.intitule)+'</h2>'+fl()+
+  '<div class="card"><p><b>Service :</b> '+esc(p.service||"—")+'<br><b>Bailleur :</b> '+esc(p.bailleur||"—")+'<br><b>Localisation :</b> '+esc(p.localisation||"—")+'<br><b>Montant :</b> '+esc(p.montant||"—")+'<br><b>Statut :</b> '+LBL_PROJ[p.statut]+'<br><b>Date :</b> '+(p.date?fmt(p.date):"—")+'<br><b>Description :</b> '+esc(p.description||"—")+'</p></div>'+
+  docFooter()+'<p class="no-print"><button class="btn alt" data-act="proj-list">Retour</button></p>';
+}
+
+/* ===================== INVENTAIRE ===================== */
+function getInv(){return ld(KINV)||[]}
+function saveInv(l){sv(KINV,l)}
+var LBL_ETAT={neuf:"Neuf",bon:"Bon",reparer:"À réparer",hors:"Hors service"};
+function invList(){
+  var u=me();var list=getInv();
+  if(u&&u.role!=="admin"&&u.role!=="prefet"&&u.role!=="tech"){list=list.filter(function(m){return m.localisation===u.service})}
+  list=list.slice().sort(function(a,b){return (a.designation||"").localeCompare(b.designation||"")});
+  var h='<h2>📦 Inventaire du matériel</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  '<button class="btn" data-act="new-inv">+ Ajouter un matériel</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun matériel enregistré.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Désignation</th><th>Catégorie</th><th>N° série</th><th>État</th><th>Localisation</th><th>Responsable</th><th>Actions</th></tr>';
+  list.forEach(function(m){
+    h+='<tr><td><b>'+esc(m.designation)+'</b></td><td>'+esc(m.categorie||"—")+'</td><td>'+esc(m.numeroSerie||"—")+'</td><td><span class="tag t-'+(m.etat==="neuf"||m.etat==="bon"?"active":m.etat==="reparer"?"pending":"suspended")+'">'+LBL_ETAT[m.etat]+'</span></td><td>'+esc(m.localisation||"—")+'</td><td>'+esc(m.responsable||"—")+'</td><td><button class="btn alt sm" data-act="inv-view" data-id="'+m.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function invForm(existing){
+  var svc=getServices();
+  var m=existing||{designation:"",categorie:"",numeroSerie:"",etat:"bon",localisation:svc[0],dateAcquisition:"",responsable:"",description:""};
+  return '<form class="form card" data-form="inv" data-id="'+(existing?existing.id:"")+'"><h2 style="margin-top:0">'+(existing?"Modifier le matériel":"Nouveau matériel")+'</h2>'+fl()+
+  '<label>Désignation *</label><input name="designation" value="'+esc(m.designation)+'" required>'+
+  '<label>Catégorie</label><input name="categorie" value="'+esc(m.categorie)+'">'+
+  '<label>Numéro de série</label><input name="numeroSerie" value="'+esc(m.numeroSerie)+'">'+
+  '<label>État</label><select name="etat">'+Object.keys(LBL_ETAT).map(function(k){return '<option value="'+k+'"'+(m.etat===k?" selected":"")+'>'+LBL_ETAT[k]+'</option>'}).join("")+'</select>'+
+  '<label>Localisation / Service</label><select name="localisation">'+svc.map(function(s){return '<option'+(m.localisation===s?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select>'+
+  '<label>Date d’acquisition</label><input name="dateAcquisition" type="date" value="'+esc(m.dateAcquisition)+'">'+
+  '<label>Responsable</label><input name="responsable" value="'+esc(m.responsable)+'">'+
+  '<label>Description</label><textarea name="description" rows="2">'+esc(m.description)+'</textarea>'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="inv-list">Annuler</button></p></form>';
+}
+function invDetail(id){
+  var m=getInv().find(function(x){return x.id===id});
+  if(!m)return '<p class="muted">Introuvable.</p>';
+  return docHeader()+'<h2>Matériel : '+esc(m.designation)+'</h2>'+fl()+
+  '<div class="card"><p><b>Catégorie :</b> '+esc(m.categorie||"—")+'<br><b>N° série :</b> '+esc(m.numeroSerie||"—")+'<br><b>État :</b> '+LBL_ETAT[m.etat]+'<br><b>Localisation :</b> '+esc(m.localisation||"—")+'<br><b>Date d’acquisition :</b> '+(m.dateAcquisition?fmt(m.dateAcquisition):"—")+'<br><b>Responsable :</b> '+esc(m.responsable||"—")+'<br><b>Description :</b> '+esc(m.description||"—")+'</p></div>'+
+  docFooter()+'<p class="no-print"><button class="btn alt" data-act="inv-list">Retour</button></p>';
+}
+
+/* ===================== POSTES ===================== */
+function getPostes(){return ld(KPOST)||[]}
+function savePostes(l){sv(KPOST,l)}
+function posteList(){
+  var list=getPostes().slice().sort(function(a,b){return a.poste.localeCompare(b.poste)});
+  var h='<h2>📋 Description des postes</h2>'+fl()+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+  (isAdmin()?'<button class="btn" data-act="new-poste">+ Ajouter un poste</button>':"")+
+  '<button class="btn alt" data-act="back">Retour</button></div>';
+  if(list.length===0)return h+'<div class="card"><p class="muted">Aucun poste décrit.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Poste</th><th>Description</th><th>Actions</th></tr>';
+  list.forEach(function(p){
+    h+='<tr><td><b>'+esc(p.poste)+'</b></td><td>'+esc(p.description)+'</td><td><button class="btn alt sm" data-act="poste-view" data-id="'+p.id+'">Voir</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function posteForm(){
+  return '<form class="form card" data-form="poste"><h2 style="margin-top:0">Nouveau poste</h2>'+fl()+
+  '<label>Intitulé du poste</label><input name="poste" required>'+
+  '<label>Description sommaire</label><textarea name="description" rows="3" required></textarea>'+
+  '<label>Cahier des charges</label><textarea name="cahier" rows="5" required></textarea>'+
+  '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="poste-list">Annuler</button></p></form>';
+}
+function posteDetail(id){
+  var p=getPostes().find(function(x){return x.id===id});
+  if(!p)return '<p class="muted">Introuvable.</p>';
+  return docHeader()+'<h2>Poste : '+esc(p.poste)+'</h2>'+fl()+
+  '<div class="card"><p><b>Description :</b> '+esc(p.description)+'</p><p><b>Cahier des charges :</b><br>'+esc(p.cahier).replace(/\n/g,"<br>")+'</p></div>'+
+  docFooter()+'<p class="no-print"><button class="btn alt" data-act="poste-list">Retour</button></p>';
+}
+
+/* ===================== TABLEAUX DE BORD ===================== */
+function nav(){var u=me(),n=document.getElementById("nav");if(u){n.innerHTML='<span class="muted">'+esc(u.nom.split(" ")[0])+'</span> <button class="btn alt sm" data-act="logout">Déconnexion</button>'}else{n.innerHTML='<button class="btn alt sm" data-act="login">Connexion</button>'}}
+
+function adminDashV10(u){
+  var pend=ld(KPEND)||[];
+  var cs=getCourriers();var enRetard=cs.filter(courrierEnRetard).length;
+  var ts=getTaches();var tRetard=ts.filter(tacheEnRetard).length;
+  var ps=getPersonnel().length;var as=getArchives().length;
+  var h='<h2>Tableau de bord · Administrateur général</h2>'+fl();
+  if(pend.length){
+    h+='<div style="background:var(--bad);color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">'+
+    '<b>⚠ Demandes d’inscription à valider : '+pend.length+'</b>'+
+    '<button class="btn" style="background:#fff;color:var(--bad)" data-act="scroll-pending">Voir les demandes</button></div>';
+  }
+  h+='<div class="grid"><div class="card stat"><b>'+cs.length+'</b><span>Courriers</span></div><div class="card stat"><b style="color:var(--bad)">'+enRetard+'</b><span>Courriers en retard</span></div><div class="card stat"><b>'+ts.length+'</b><span>Tâches</span></div><div class="card stat"><b style="color:var(--bad)">'+tRetard+'</b><span>Tâches en retard</span></div></div>'+
+  '<div class="grid"><div class="card stat"><b>'+ps+'</b><span>Agents</span></div><div class="card stat"><b>'+as+'</b><span>Archives</span></div><div class="card stat"><b>'+users.length+'</b><span>Comptes</span></div><div class="card stat"><b style="color:var(--warn)">'+pend.length+'</b><span>Demandes en attente</span></div></div>'+
+  '<div class="sg-band"><div class="sg-name">'+esc(u.nom)+'</div><div class="sg-fn">'+esc(u.fonction)+' — '+esc(u.service)+'</div></div>';
+  h+='<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="new-account">+ Créer un compte</button><button class="btn alt" data-act="roles-view">Rôles et droits</button><button class="btn alt" data-act="audit-view">📋 Journal d’audit</button><button class="btn alt" data-act="backup">💾 Sauvegarder</button><button class="btn alt" data-act="restore">📁 Restaurer</button><button class="btn alt" data-act="settings-view">⚙️ Paramètres</button></p>';
+  h+='<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" data-act="export-all-csv">📤 Exporter tout en CSV</button><button class="btn bad" data-act="cloture-mois">🗓️ Clôturer le mois</button></p>';
+  h+='<h2>Menus d’intervention</h2><div class="menu-grid">'+
+  '<button class="card" data-act="courrier-list"><h3>📨 Courrier</h3><p>Gérer le courrier</p></button>'+
+  '<button class="card" data-act="tache-list"><h3>✅ Tâches</h3><p>Suivre les tâches</p></button>'+
+  '<button class="card" data-act="personnel-list"><h3>👥 Personnel</h3><p>Gérer les agents</p></button>'+
+  '<button class="card" data-act="archive-list"><h3>🗄️ Archives</h3><p>Documents classés</p></button>'+
+  '<button class="card" data-act="plan-list"><h3>📅 Plan d’action du mois</h3><p>Définir les activités prévues</p></button>'+
+  '<button class="card" data-act="act-list"><h3>📆 Activités journalières</h3><p>Rapports réalisés</p></button>'+
+  '<button class="card" data-act="calendrier-view"><h3>🗓️ Calendrier du mois</h3><p>Suivi des échéances</p></button>'+
+  '<button class="card" data-act="att-list"><h3>🎯 Activités attendues</h3><p>Définir par service</p></button>'+
+  '<button class="card" data-act="appr-list"><h3>🏆 Appréciation mensuelle</h3><p>Calcul automatique</p></button>'+
+  '<button class="card" data-act="chrono-list"><h3>📜 Chronologie administrative</h3><p>Toutes zones / services</p></button>'+
+  '<button class="card" data-act="annu-list"><h3>📇 Annuaire des contacts</h3><p>Agenda des responsables</p></button>'+
+  '<button class="card" data-act="bib-list"><h3>📚 Bibliothèque</h3><p>Vue panoramique</p></button>'+
+  '<button class="card" data-act="hist-list"><h3>📖 Notre histoire</h3><p>Mémoire de Guéckédou</p></button>'+
+  '<button class="card" data-act="proj-list"><h3>🏗️ Projets de gouvernance</h3><p>Projets et chantiers</p></button>'+
+  '<button class="card" data-act="inv-list"><h3>📦 Inventaire du matériel</h3><p>Équipements</p></button>'+
+  '<button class="card" data-act="poste-list"><h3>📋 Description des postes</h3><p>Fiches de poste</p></button>'+
+  '</div>';
+  if(pend.length){
+    h+='<div id="pending-zone"><h2>Demandes d’inscription à valider ('+pend.length+')</h2><div class="grid">';
+    pend.forEach(function(x){
+      var restant=Math.max(0,72-Math.floor((Date.now()-x.at)/3600000));
+      var svcOk=getServices().indexOf(x.service)>-1;
+      h+='<div class="card"><h3>'+esc(x.nom)+'</h3>'+(x.photo?'<img src="'+x.photo+'" style="height:80px;border-radius:8px;margin:6px 0">':"")+
+      '<p>'+esc(x.fonction)+' · '+esc(x.service)+'<br><span class="muted">CNI : '+esc(x.cni||"—")+' · '+restant+' h restantes</span></p>'+
+      (svcOk?'':'<div class="msg err" style="margin:6px 0">Service non disponible</div>')+
+      '<div class="acts" style="margin-top:10px"><button class="btn sm" data-act="approve-user" data-id="'+x.id+'">Valider</button><button class="btn alt sm" data-act="reject-user" data-id="'+x.id+'">'+(confirmId===x.id?"Confirmer le rejet ?":"Rejeter")+'</button></div></div>';
+    });
+    h+='</div></div>';
+  }
+  h+='<h2>Comptes utilisateurs</h2><div class="card scroll" style="padding:4px 8px"><table><tr><th>Nom</th><th>Identifiant</th><th>Service</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr>';
+  users.forEach(function(x){
+    var self=x.id===u.id;
+    h+='<tr><td><b>'+esc(x.nom)+'</b></td><td>@'+esc(x.u)+'</td><td>'+esc(x.service)+'</td><td>'+(self?ROLES[x.role]:'<select data-act="role" data-id="'+x.id+'">'+Object.keys(ROLES).map(function(r){return '<option value="'+r+'"'+(r===x.role?" selected":"")+'>'+ROLES[r]+'</option>'}).join("")+'</select>')+'</td><td>'+tag(x.status)+'</td><td>'+(self?'<span class="muted">Vous</span>':'<div class="acts"><button class="btn alt sm" data-act="account-view" data-id="'+x.id+'">Fiche</button>'+(x.status==="active"?'<button class="btn alt sm" data-act="suspend" data-id="'+x.id+'">Désactiver</button>':'<button class="btn sm" data-act="approve" data-id="'+x.id+'">Réactiver</button>')+'</div>')+'</td></tr>';
+  });
+  h+='</table></div>';
+  return h;
+}
+
+function userDashV10(u){
+  var mySvc=u.service;
+  var cs=getCourriers().filter(function(c){return c.service===mySvc});
+  var ts=getTaches().filter(function(t){return t.service===mySvc});
+  var as=getArchives().filter(function(a){return a.service===mySvc});
+  var ps=getPersonnel().filter(function(p){return p.service===mySvc});
+  return '<h2>Bonjour, '+esc(u.nom)+'</h2>'+fl()+
+  '<div class="grid"><div class="card stat"><b>'+cs.length+'</b><span>Courriers de mon service</span></div><div class="card stat"><b>'+ts.length+'</b><span>Tâches de mon service</span></div><div class="card stat"><b>'+as.length+'</b><span>Archives de mon service</span></div><div class="card stat"><b>'+ps.length+'</b><span>Agents du service</span></div></div>'+
+  '<div class="sg-band"><div class="sg-name">'+esc(u.nom)+'</div><div class="sg-fn">'+esc(u.fonction)+' — '+esc(u.service)+'</div></div>'+
+  '<h2>Mes menus de travail</h2><div class="menu-grid">'+
+  '<button class="card" data-act="courrier-list"><h3>📨 Courrier</h3><p>Mon service</p></button>'+
+  '<button class="card" data-act="tache-list"><h3>✅ Tâches</h3><p>Mon service</p></button>'+
+  '<button class="card" data-act="personnel-list"><h3>👥 Personnel</h3><p>Mon service (lecture)</p></button>'+
+  '<button class="card" data-act="archive-list"><h3>🗄️ Archives</h3><p>Mon service</p></button>'+
+  '<button class="card" data-act="plan-list"><h3>📅 Plan d’action du mois</h3><p>Lecture seule</p></button>'+
+  '<button class="card" data-act="act-list"><h3>📆 Activités journalières</h3><p>Mon service</p></button>'+
+  '<button class="card" data-act="calendrier-view"><h3>🗓️ Calendrier du mois</h3><p>Suivi des échéances</p></button>'+
+  '<button class="card" data-act="att-list"><h3>🎯 Activités attendues</h3><p>Mon service</p></button>'+
+  '<button class="card" data-act="appr-list"><h3>🏆 Mon attestation</h3><p>Mes félicitations</p></button>'+
+  '<button class="card" data-act="chrono-list"><h3>📜 Chronologie de mon service</h3><p>Responsables</p></button>'+
+  '<button class="card" data-act="annu-list"><h3>📇 Annuaire des contacts</h3><p>Mon service uniquement</p></button>'+
+  '<button class="card" data-act="bib-list"><h3>📚 Bibliothèque</h3><p>Lecture seule</p></button>'+
+  '<button class="card" data-act="hist-list"><h3>📖 Notre histoire</h3><p>Lecture seule</p></button>'+
+  '<button class="card" data-act="proj-list"><h3>🏗️ Projets de mon service</h3><p>Voir et créer</p></button>'+
+  '<button class="card" data-act="inv-list"><h3>📦 Inventaire du matériel</h3><p>Mon service</p></button>'+
+  '<button class="card" data-act="poste-list"><h3>📋 Description des postes</h3><p>Lecture seule</p></button>'+
+  '</div>';
+}
+
+/* ===================== GESTION DES COMPTES ===================== */
+function genIdentifiant(nom){
+  var n=(nom||"agent").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");
+  var base=n.slice(0,6)||"agent";
+  var max=0;
+  users.forEach(function(u){
+    var m=(u.u||"").match(new RegExp("^"+base+"(\\d+)$"));
+    if(m){var k=parseInt(m[1],10);if(k>max)max=k}
+  });
+  return base+String(max+1).padStart(2,"0");
+}
+function genTempPwd(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";var p="";for(var i=0;i<8;i++)p+=c[Math.floor(Math.random()*c.length)];return p}
+function createAccountForm(){
+  var svc=getServices();var fnc=getFonctions();
+  return '<form class="form card" data-form="createaccount"><h2 style="margin-top:0">Créer un compte agent</h2>'+fl()+
+  '<div class="msg ok">L’identifiant et le mot de passe temporaire seront générés automatiquement.</div>'+
+  '<label>Nom complet *</label><input name="nom" required>'+
+  '<label>Numéro CNI *</label><input name="cni" required>'+
+  '<label>Sexe *</label><select name="sexe" required><option value="">— Choisir —</option><option>Masculin</option><option>Féminin</option></select>'+
+  '<label>Nationalité *</label><input name="nationalite" value="Guinéenne" required>'+
+  '<label>Date de naissance *</label><input name="dateNaissance" type="date" required>'+
+  '<label>Lieu de naissance *</label><input name="lieuNaissance" required>'+
+  '<label>Nom du père</label><input name="pere"><label>Nom de la mère</label><input name="mere">'+
+  '<label>Situation familiale</label><select name="situation"><option value="">— Choisir —</option><option value="celibataire">Célibataire</option><option value="marie">Marié(e)</option><option value="veuf">Veuf/Veuve</option><option value="divorce">Divorcé(e)</option></select>'+
+  '<label>Résidence</label><input name="residence">'+
+  '<label>Service *</label><select name="service">'+svc.map(function(s){return '<option>'+esc(s)+'</option>'}).join("")+'<option value="__autre__">+ Autre service…</option></select>'+
+  '<input name="serviceAutre" placeholder="Saisir le service" style="margin-top:6px">'+
+  '<label>Fonction *</label><select name="fonction">'+fnc.map(function(f){return '<option>'+esc(f)+'</option>'}).join("")+'<option value="__autre__">+ Autre fonction…</option></select>'+
+  '<input name="fonctionAutre" placeholder="Saisir la fonction" style="margin-top:6px">'+
+  '<label>Grade</label><input name="grade">'+
+  '<label>Responsable hiérarchique direct</label><input name="responsable">'+
+  '<label>Téléphone</label><input name="tel" type="tel">'+
+  '<label>Photo</label><input id="caPhotoInput" type="file" accept="image/*">'+
+  '<input type="hidden" name="photo" id="caPhotoData"><div id="caPhotoPreview"></div>'+
+  '<label>Rôle *</label><select name="role" required>'+Object.keys(ROLES).map(function(r){return '<option value="'+r+'">'+ROLES[r]+'</option>'}).join("")+'</select>'+
+  '<p><button class="btn" style="width:100%">Créer le compte</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="back">Annuler</button></p></form>';
+}
+function accountDetail(id){
+  var x=users.find(function(z){return z.id===id});
+  if(!x)return '<p class="muted">Compte introuvable.</p>';
+  return '<h2>Fiche du compte : '+esc(x.nom)+'</h2>'+fl()+
+  '<div class="card"><p><b>Identifiant :</b> @'+esc(x.u)+'<br><b>Nom :</b> '+esc(x.nom)+'<br><b>Fonction :</b> '+esc(x.fonction)+'<br><b>Service :</b> '+esc(x.service)+'<br><b>Rôle :</b> '+ROLES[x.role]+'<br><b>Statut :</b> '+tag(x.status)+'<br><b>CNI :</b> '+esc(x.cni||"—")+'<br><b>Téléphone :</b> '+esc(x.tel||"—")+'</p>'+
+  '<div class="acts no-print"><button class="btn alt sm" data-act="resetpwd" data-id="'+x.id+'">Réinitialiser le mot de passe</button>'+(x.status==="active"?'<button class="btn alt sm" data-act="suspend" data-id="'+x.id+'">Désactiver</button>':'<button class="btn sm" data-act="approve" data-id="'+x.id+'">Réactiver</button>')+'<button class="btn bad sm" data-act="del" data-id="'+x.id+'">Supprimer</button></div></div>'+
+  '<p class="no-print"><button class="btn alt" data-act="back">Retour</button></p>';
+}
+function rolesView(){
+  var r={admin:"Accès complet : gestion des comptes, paramètres, audit, sauvegarde/restauration, validation des inscriptions, toutes les fiches et modules.",
+    prefet:"Consultation globale, instructions, validation des dossiers, impression des attestations.",
+    tech:"Technicien de gestion : accès complet à l’administration technique du logiciel.",
+    chef:"Gestion de son service : courrier imputé, tâches, activités attendues, envoi de dossiers au SG ou à un autre service.",
+    sousprefet:"Saisie et consultation limitées à sa sous-préfecture.",
+    agent:"Saisie et consultation de son service uniquement, lecture seule des modules partagés."};
+  var h='<h2>Rôles et droits</h2>'+fl()+'<p class="no-print"><button class="btn alt" data-act="back">Retour</button></p><div class="grid">';
+  Object.keys(ROLES).forEach(function(k){h+='<div class="card"><h3>'+ROLES[k]+'</h3><p>'+r[k]+'</p></div>'});
+  return h+'</div>';
+}
+function changepwdV(){
+  return '<form class="form card" data-form="changepwd"><h2 style="margin-top:0">Changement de mot de passe obligatoire</h2>'+
+  '<div class="msg warn">Pour votre sécurité, vous devez définir un nouveau mot de passe avant de continuer.</div>'+fl()+
+  '<label>Nouveau mot de passe (6 caractères minimum)</label><input name="p" type="password" minlength="6" required>'+
+  '<label>Confirmer le mot de passe</label><input name="p2" type="password" required>'+
+  '<p><button class="btn" style="width:100%">Valider</button></p></form>';
+}
+
+/* ===================== PARAMETRES CORRIGES ===================== */
+function settingsView(){
+  if(!isAdmin())return '<div class="msg err">Accès réservé à l’Administrateur général.</div>';
+  var s=getSettings();
+  return '<h2>⚙️ Paramètres de l’application</h2>'+fl()+
+  '<p class="muted">Réservé à l’Administrateur général.</p>'+
+  '<form class="form card" data-form="settings" enctype="multipart/form-data">'+
+  '<h3>En-tête des documents</h3>'+
+  '<label>République / État</label><input name="headerRep" value="'+esc(s.headerRep||"République de Guinée")+'">'+
+  '<label>Devise</label><input name="headerDevise" value="'+esc(s.headerDevise||"Travail — Justice — Solidarité")+'">'+
+  '<label>Ministère de tutelle</label><input name="headerMinist" value="'+esc(s.headerMinist||"Ministère de l’Administration du Territoire et de la Décentralisation")+'">'+
+  '<label>Préfecture</label><input name="headerPref" value="'+esc(s.headerPref||"Préfecture de Guéckédou")+'">'+
+  '<label>Secrétariat</label><input name="headerSG" value="'+esc(s.headerSG||"Secrétariat Général de l’Administration")+'">'+
+  '<label>Ou charger une image d’en-tête</label><input id="headerImgInput" type="file" accept="image/*">'+
+  '<input type="hidden" name="headerImage" id="headerImgData" value="'+esc(s.headerImage||"")+'">'+
+  (s.headerImage?'<div style="margin-top:6px"><img src="'+s.headerImage+'" style="max-height:80px"><br><button type="button" class="link" id="clearHeaderImg">Retirer l’image</button></div>':"")+
+  '<h3>Logos</h3>'+
+  '<label>Logo du Ministère</label><input id="logoMinInput" type="file" accept="image/*">'+
+  '<input type="hidden" name="logoMinistere" id="logoMinData" value="'+esc(s.logoMinistere||"")+'">'+
+  (s.logoMinistere?'<div style="margin-top:6px"><img src="'+s.logoMinistere+'" style="height:60px"><br><button type="button" class="link" id="clearLogoMin">Retirer</button></div>':"")+
+  '<label>Armoiries de la République</label><input id="logoRepInput" type="file" accept="image/*">'+
+  '<input type="hidden" name="logoRepublique" id="logoRepData" value="'+esc(s.logoRepublique||"")+'">'+
+  (s.logoRepublique?'<div style="margin-top:6px"><img src="'+s.logoRepublique+'" style="height:60px"><br><button type="button" class="link" id="clearLogoRep">Retirer</button></div>':"")+
+  '<h3>Filigrane</h3>'+
+  '<label>Texte du filigrane</label><input name="watermark" value="'+esc(s.watermark||"PRÉFECTURE DE GUÉCKÉDOU")+'">'+
+  '<h3>Pied de page</h3>'+
+  '<label>Texte du pied de page</label><input name="footerText" value="'+esc(s.footerText||"Préfecture de Guéckédou — Secrétariat Général de l’Administration — République de Guinée")+'">'+
+  '<label>Ou charger une image de pied de page</label><input id="footerImgInput" type="file" accept="image/*">'+
+  '<input type="hidden" name="footerImage" id="footerImgData" value="'+esc(s.footerImage||"")+'">'+
+  (s.footerImage?'<div style="margin-top:6px"><img src="'+s.footerImage+'" style="max-height:60px"><br><button type="button" class="link" id="clearFooterImg">Retirer</button></div>':"")+
+  '<h3>Page d’accueil</h3>'+
+  '<label>Image de fond</label><input id="heroInput" type="file" accept="image/*">'+
+  '<input type="hidden" name="heroImage" id="heroData" value="'+esc(s.heroImage||"")+'">'+
+  (s.heroImage?'<div style="margin-top:6px"><img src="'+s.heroImage+'" style="max-height:80px;border-radius:8px"><br><button type="button" class="link" id="clearHero">Retirer</button></div>':"")+
+  '<p><button class="btn" style="width:100%">Enregistrer les paramètres</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="back">Annuler</button></p></form>';
+}
+
+/* ===================== AUDIT / SAUVEGARDE ===================== */
+function auditView(){
+  var l=getLogs().slice().reverse();
+  var h='<h2>📋 Journal d’audit</h2>'+fl()+'<p class="no-print"><button class="btn alt" data-act="back">Retour</button></p>';
+  if(l.length===0)return h+'<div class="card"><p class="muted">Aucune action enregistrée.</p></div>';
+  h+='<div class="card scroll" style="padding:4px 8px"><table><tr><th>Date</th><th>Acteur</th><th>Action</th><th>Objet</th></tr>';
+  l.forEach(function(e){h+='<tr><td>'+fmtDT(e.date)+'</td><td>'+esc(e.acteur)+'</td><td>'+esc(e.action)+'</td><td>'+esc(e.objet||"—")+'</td></tr>'});
+  return h+'</table></div>';
+}
+function backupData(){
+  var data={version:11,date:new Date().toISOString(),users:ld(K)||[],pending:ld(KPEND)||[],courriers:ld(KC)||[],taches:ld(KT)||[],personnel:ld(KP)||[],archives:ld(KA)||[],audit:ld(KLOG)||[],settings:ld(KSET)||{},postes:ld(KPOST)||[],biblio:ld(KBIB)||[],histoire:ld(KHIST)||[],projets:ld(KPROJ)||[],appreciation:ld(KAPPR)||[],chrono:ld(KCHRONO)||[],plan:ld(KPLAN)||[],act:ld(KACT)||[],att:ld(KATT)||[],annuaire:ld(KANNU)||[],inventaire:ld(KINV)||[]};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download="prefectureplus-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";
+  a.click();URL.revokeObjectURL(url);
+  addLog("Sauvegarde exportée","Toutes les données");
+  flash={t:"ok",m:"Sauvegarde téléchargée."};render();
+}
+function restoreData(file){
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(!d.users){flash={t:"err",m:"Fichier invalide."};return render()}
+      sv(K,d.users);sv(KPEND,d.pending||[]);sv(KC,d.courriers||[]);sv(KT,d.taches||[]);sv(KP,d.personnel||[]);sv(KA,d.archives||[]);sv(KLOG,d.audit||[]);sv(KSET,d.settings||{});sv(KPOST,d.postes||[]);sv(KBIB,d.biblio||[]);sv(KHIST,d.histoire||[]);sv(KPROJ,d.projets||[]);sv(KAPPR,d.appreciation||[]);sv(KCHRONO,d.chrono||[]);sv(KPLAN,d.plan||[]);sv(KACT,d.act||[]);sv(KATT,d.att||[]);sv(KANNU,d.annuaire||[]);sv(KINV,d.inventaire||[]);
+      users=d.users;addLog("Restauration","Données restaurées");
+      flash={t:"ok",m:"Données restaurées."};render();
+    }catch(err){flash={t:"err",m:"Erreur de lecture."};render()}
+  };
+  reader.readAsText(file);
+}
+
+/* ===================== CLOTURE MENSUELLE ===================== */
+function clotureMois(){
+  if(!isAdmin())return;
+  var mois=new Date().toISOString().slice(0,7);
+  var data={mois:mois,date:new Date().toISOString(),courriers:ld(KC)||[],taches:ld(KT)||[],plan:ld(KPLAN)||[],act:ld(KACT)||[],att:ld(KATT)||[]};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download="cloture-"+mois+".json";
+  a.click();URL.revokeObjectURL(url);
+  sv(KC,[]);sv(KT,[]);sv(KPLAN,[]);sv(KACT,[]);sv(KATT,[]);
+  addLog("Clôture mensuelle",mois+" — données du mois archivées et vidées");
+  flash={t:"ok",m:"Mois "+mois+" clôturé. Un fichier cloture-"+mois+".json a été téléchargé. Les modules mensuels ont été vidés."};render();
+}
+
+/* ===================== EXPORT GLOBAL CSV ===================== */
+function exportAllCsv(){
+  if(!isAdmin())return;
+  var sections=[
+    {name:"Courriers",rows:[["Numéro","Type","Date","Expéditeur","Objet","Service","Urgence","Statut","Délai"]].concat((ld(KC)||[]).map(function(c){return [c.numero,LBL_TYPE[c.type],c.date,c.expediteur,c.objet,c.service||"",LBL_URGENCE[c.urgence],LBL_STATUT[c.statut],c.delai||""]}))},
+    {name:"Taches",rows:[["Titre","Service","Responsable","Échéance","Priorité","Statut"]].concat((ld(KT)||[]).map(function(t){return [t.titre,t.service||"",t.responsable,t.echeance||"",LBL_PRIO[t.priorite],LBL_TSTATUT[t.statut]]}))},
+    {name:"Personnel",rows:[["Nom","CNI","Fonction","Grade","Service","Responsable hiérarchique","Téléphone","Statut"]].concat((ld(KP)||[]).map(function(a){return [a.nom,a.cni||"",a.fonction,a.grade||"",a.service||"",a.responsable||"",a.tel||"",LBL_PSTATUT[a.statut]||a.statut]}))},
+    {name:"Archives",rows:[["Référence","Code","Titre","Type","Service","Année","Confidentialité"]].concat((ld(KA)||[]).map(function(a){return [a.reference||"",a.code||"",a.titre,a.type,a.service||"",a.annee||"",LBL_CONF[a.confidentialite]]}))}
+  ];
+  var txt="";
+  sections.forEach(function(sec){
+    txt+="=== "+sec.name+" ===\n";
+    txt+=sec.rows.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(";")}).join("\n");
+    txt+="\n\n";
+  });
+  var blob=new Blob(["\ufeff"+txt],{type:"text/csv;charset=utf-8"});var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download="prefectureplus-export-global-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(url);
+  addLog("Export CSV global","Toutes les données");
+  flash={t:"ok",m:"Export global téléchargé."};render();
+}/* ===================== RENDER ===================== */
+function render(){
+  var u=me(),a=document.getElementById("app");
+  if(u&&u.status!=="active"){sess=null;sv(S,null);u=null}
+  nav();applyWatermark();
+  if(u){
+    if(view==="app"){a.innerHTML=(u.role==="admin"||u.role==="tech"||u.role==="prefet")?adminDashV10(u):userDashV10(u);return}
+    if(view==="courrier-list"){a.innerHTML=courrierList();return}
+    if(view==="courrier-form"){a.innerHTML=courrierForm();return}
+    if(view==="courrier-edit"){var c=getCourriers().find(function(x){return x.id===_cid});a.innerHTML=courrierForm(c);return}
+    if(view==="courrier-detail"){a.innerHTML=courrierDetail(_cid);return}
+    if(view==="print-courriers"){a.innerHTML=printCourriers();return}
+    if(view==="tache-list"){a.innerHTML=tacheList();return}
+    if(view==="tache-form"){a.innerHTML=tacheForm();return}
+    if(view==="tache-edit"){var t=getTaches().find(function(x){return x.id===_tid});a.innerHTML=tacheForm(t);return}
+    if(view==="tache-detail"){a.innerHTML=tacheDetail(_tid);return}
+    if(view==="print-taches"){a.innerHTML=printTaches();return}
+    if(view==="personnel-list"){a.innerHTML=personnelList();return}
+    if(view==="agent-form"){a.innerHTML=agentForm();return}
+    if(view==="agent-edit"){var ag=getPersonnel().find(function(x){return x.id===_pid});a.innerHTML=agentForm(ag);return}
+    if(view==="agent-detail"){a.innerHTML=agentDetail(_pid);return}
+    if(view==="agent-badge"){a.innerHTML=badgeView(_pid);return}
+    if(view==="print-personnel"){a.innerHTML=printPersonnel();return}
+    if(view==="archive-list"){a.innerHTML=archiveList();return}
+    if(view==="archive-form"){a.innerHTML=archiveForm();return}
+    if(view==="archive-edit"){var ar=getArchives().find(function(x){return x.id===_aid});a.innerHTML=archiveForm(ar);return}
+    if(view==="archive-detail"){a.innerHTML=archiveDetail(_aid);return}
+    if(view==="print-archives"){a.innerHTML=printArchives();return}
+    if(view==="plan-list"){a.innerHTML=planList();return}
+    if(view==="plan-form"){a.innerHTML=planForm();return}
+    if(view==="print-plan"){a.innerHTML=printPlan();return}
+    if(view==="act-list"){a.innerHTML=actList();return}
+    if(view==="act-form"){a.innerHTML=actForm();return}
+    if(view==="act-detail"){a.innerHTML=actDetail(_actid);return}
+    if(view==="print-act"){a.innerHTML=printAct();return}
+    if(view==="calendrier"){a.innerHTML=calendrierMois();return}
+    if(view==="att-list"){a.innerHTML=attList();return}
+    if(view==="att-form"){a.innerHTML=attForm();return}
+    if(view==="att-detail"){a.innerHTML=attDetail(_attid);return}
+    if(view==="appr-list"){a.innerHTML=apprList();return}
+    if(view==="appr-form"){a.innerHTML=apprForm();return}
+    if(view==="appr-detail"){a.innerHTML=apprDetail(_phid);return}
+    if(view==="chrono-list"){a.innerHTML=chronoList();return}
+    if(view==="chrono-form"){a.innerHTML=chronoForm();return}
+    if(view==="annu-list"){a.innerHTML=annuaireList();return}
+    if(view==="annu-form"){a.innerHTML=annuForm(_annuid?getAnnuaire().find(function(x){return x.id===_annuid}):null);return}
+    if(view==="bib-list"){a.innerHTML=biblioList();return}
+    if(view==="bib-section"){a.innerHTML=biblioSection(_bibcat);return}
+    if(view==="bib-form"){a.innerHTML=bibForm(window._bibFormCat);return}
+    if(view==="bib-detail"){a.innerHTML=bibDetail(_bibcat);return}
+    if(view==="bib-send"){a.innerHTML=bibSendV(window._bibSendId);return}
+    if(view==="hist-list"){a.innerHTML=histoireList();return}
+    if(view==="hist-form"){a.innerHTML=histForm();return}
+    if(view==="hist-detail"){a.innerHTML=histDetail(_histid);return}
+    if(view==="proj-list"){a.innerHTML=projetList();return}
+    if(view==="proj-form"){a.innerHTML=projForm();return}
+    if(view==="proj-detail"){a.innerHTML=projDetail(_projid);return}
+    if(view==="inv-list"){a.innerHTML=invList();return}
+    if(view==="inv-form"){a.innerHTML=invForm(_invid?getInv().find(function(x){return x.id===_invid}):null);return}
+    if(view==="inv-detail"){a.innerHTML=invDetail(_invid);return}
+    if(view==="poste-list"){a.innerHTML=posteList();return}
+    if(view==="poste-form"){a.innerHTML=posteForm();return}
+    if(view==="poste-detail"){a.innerHTML=posteDetail(_postid);return}
+    if(view==="audit"){a.innerHTML=auditView();return}
+    if(view==="settings"){a.innerHTML=settingsView();return}
+    if(view==="sendto"){a.innerHTML=sendToV(window._stType,window._stId);return}
+    if(view==="createaccount"){a.innerHTML=createAccountForm();return}
+    if(view==="accountdetail"){a.innerHTML=accountDetail(window._accId);return}
+    if(view==="roles"){a.innerHTML=rolesView();return}
+    if(view==="changepwd"){a.innerHTML=changepwdV();return}
+    if(view==="codeconfirm"){a.innerHTML=codeConfirmV(window._pendId);return}
+  }
+  if(view==="login"){a.innerHTML=loginV();return}
+  if(view==="register"){a.innerHTML=regV();return}
+  if(view==="forgot"){a.innerHTML=forgotV();return}
+  if(view==="forgotcode"){a.innerHTML=forgotCodeV(window._resetId);return}
+  if(view==="attente"){a.innerHTML=attenteV();return}
+  a.innerHTML=home();
+}
+
+/* ===================== CLICS ===================== */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;
+  var act=b.dataset.act,id=b.dataset.id,x=users.find(function(z){return z.id===id});
+  if(act==="home")return go("home");
+  if(act==="login"||act==="register")return go(act);
+  if(act==="forgot")return go("forgot");
+  if(act==="logout"){addLog("Déconnexion",me()?me().nom:"");sess=null;sv(S,null);return go("home")}
+  if(act==="back")return go("app");
+  if(act==="print"){window.print();return}
+  if(act==="role")return;
+  if(act==="scroll-pending"){var z=document.getElementById("pending-zone");if(z)z.scrollIntoView({behavior:"smooth"});return}
+  if(act==="approve"&&x){x.status="active";save();addLog("Validation compte",x.nom);flash={t:"ok",m:"Compte activé."};confirmId=null;return render()}
+  if(act==="suspend"&&x){x.status="suspended";save();addLog("Désactivation compte",x.nom);flash={t:"ok",m:"Compte désactivé."};return render()}
+  if(act==="del"&&x){if(confirmId!==id){confirmId=id;return render()}users=users.filter(function(z){return z.id!==id});save();addLog("Suppression compte",x.nom);confirmId=null;flash={t:"ok",m:"Compte supprimé."};return render()}
+  if(act==="approve-user"){var p=ld(KPEND)||[];var d=p.find(function(z){return z.id===id});if(d){d.status="active";users.push(d);save();sv(KPEND,p.filter(function(z){return z.id!==id}));addLog("Validation inscription",d.nom);flash={t:"ok",m:"Compte validé."};return render()}}
+  if(act==="reject-user"){if(confirmId!==id){confirmId=id;return render()}var p2=ld(KPEND)||[];var d2=p2.find(function(z){return z.id===id});if(d2){sv(KPEND,p2.filter(function(z){return z.id!==id}));addLog("Rejet inscription",d2.nom);confirmId=null;flash={t:"ok",m:"Demande rejetée."};return render()}}
+  if(act==="roles-view")return go("roles");
+  if(act==="new-account")return go("createaccount");
+  if(act==="account-view"){window._accId=id;return go("accountdetail")}
+  if(act==="resetpwd"&&id){var tp=genTempPwd();x.ph="plain:"+tp;x.mustChange=true;save();addLog("Réinitialisation mot de passe",x.nom);flash={t:"warn",m:"Mot de passe temporaire pour "+x.nom+" : "+tp};return render()}
+  if(act==="audit-view")return go("audit");
+  if(act==="settings-view")return go("settings");
+  if(act==="backup")return backupData();
+  if(act==="restore"){var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(){if(inp.files[0])restoreData(inp.files[0])};inp.click();return}
+  if(act==="export-all-csv")return exportAllCsv();
+  if(act==="cloture-mois")return clotureMois();
+  if(act==="print-courriers")return go("print-courriers");
+  if(act==="print-taches")return go("print-taches");
+  if(act==="print-personnel")return go("print-personnel");
+  if(act==="print-archives")return go("print-archives");
+  if(act==="print-plan")return go("print-plan");
+  if(act==="print-act")return go("print-act");
+  if(act==="courrier-list"){_cq="";return go("courrier-list")}
+  if(act==="new-courrier")return go("courrier-form");
+  if(act==="courrier-view"){_cid=id;return go("courrier-detail")}
+  if(act==="courrier-edit"){_cid=id;return go("courrier-edit")}
+  if(act==="courrier-del"&&id){if(confirmId!==id){confirmId=id;return render()}var l=getCourriers().filter(function(z){return z.id!==id});saveCourriers(l);addLog("Suppression courrier",id);confirmId=null;flash={t:"ok",m:"Courrier supprimé."};return go("courrier-list")}
+  if(act==="courrier-statut"&&id){var list=getCourriers();var c=list.find(function(x){return x.id===id});if(c){c.statut=b.dataset.statut;c.historique=c.historique||[];c.historique.push({acteur:me().nom,action:"Statut → "+LBL_STATUT[c.statut],date:Date.now()});saveCourriers(list);addLog("Statut courrier",c.numero);flash={t:"ok",m:"Statut mis à jour."};return render()}}
+  if(act==="courrier-export"){var l2=getCourriers();var rows=[["Numéro","Type","Date","Expéditeur","Objet","Service","Urgence","Statut","Délai"]];l2.forEach(function(c){rows.push([c.numero,LBL_TYPE[c.type],c.date,c.expediteur,c.objet,c.service||"",LBL_URGENCE[c.urgence],LBL_STATUT[c.statut],c.delai||""])});exportCsv(rows,"courriers");addLog("Export CSV","Courriers");return}
+  if(act==="tache-list"){_tq="";return go("tache-list")}
+  if(act==="new-tache")return go("tache-form");
+  if(act==="tache-view"){_tid=id;return go("tache-detail")}
+  if(act==="tache-edit"){_tid=id;return go("tache-edit")}
+  if(act==="tache-del"&&id){if(confirmId!==id){confirmId=id;return render()}var tl=getTaches().filter(function(z){return z.id!==id});saveTaches(tl);addLog("Suppression tâche",id);confirmId=null;flash={t:"ok",m:"Tâche supprimée."};return go("tache-list")}
+  if(act==="tache-statut"&&id){var lt=getTaches();var t=lt.find(function(x){return x.id===id});if(t){t.statut=b.dataset.statut;saveTaches(lt);addLog("Statut tâche",t.titre);flash={t:"ok",m:"Statut mis à jour."};return render()}}
+  if(act==="tache-export"){var l3=getTaches();var r3=[["Titre","Description","Service","Responsable","Échéance","Priorité","Statut"]];l3.forEach(function(t){r3.push([t.titre,t.description||"",t.service||"",t.responsable,t.echeance||"",LBL_PRIO[t.priorite],LBL_TSTATUT[t.statut]])});exportCsv(r3,"taches");addLog("Export CSV","Tâches");return}
+  if(act==="personnel-list"){_pq="";return go("personnel-list")}
+  if(act==="new-agent"){_photoTemp=null;_cniTemp=null;return go("agent-form")}
+  if(act==="agent-view"){_pid=id;return go("agent-detail")}
+  if(act==="agent-edit"){_pid=id;_photoTemp=null;_cniTemp=null;return go("agent-edit")}
+  if(act==="agent-badge"){_pid=id;return go("agent-badge")}
+  if(act==="agent-del"&&id){if(confirmId!==id){confirmId=id;return render()}var lp=getPersonnel().filter(function(z){return z.id!==id});savePersonnel(lp);addLog("Suppression agent",id);confirmId=null;flash={t:"ok",m:"Agent supprimé."};return go("personnel-list")}
+  if(act==="personnel-export"){var l4=getPersonnel();var r4=[["Nom","CNI","Sexe","Nationalité","Date naissance","Lieu naissance","Père","Mère","Situation","Résidence","Fonction","Grade","Service","Responsable hiérarchique","Date arrivée","Date départ","Note affectation","Diplômes","Téléphone","Urgence","Statut"]];l4.forEach(function(a){r4.push([a.nom,a.cni||"",a.sexe||"",a.nationalite||"",a.dateNaissance||"",a.lieuNaissance||"",a.pere||"",a.mere||"",LBL_SITUATION[a.situation]||"",a.residence||"",a.fonction,a.grade||"",a.service||"",a.responsable||"",a.dateArrivee||"",a.dateDepart||"",a.noteAffectation||"",a.diplomes||"",a.tel||"",(a.urgenceNom||"")+" "+(a.urgenceTel||""),LBL_PSTATUT[a.statut]||a.statut])});exportCsv(r4,"personnel");addLog("Export CSV","Personnel");return}
+  if(act==="archive-list"){_aq="";return go("archive-list")}
+  if(act==="new-archive")return go("archive-form");
+  if(act==="archive-view"){_aid=id;return go("archive-detail")}
+  if(act==="archive-edit"){_aid=id;return go("archive-edit")}
+  if(act==="archive-del"&&id){if(confirmId!==id){confirmId=id;return render()}var la=getArchives().filter(function(z){return z.id!==id});saveArchives(la);addLog("Suppression archive",id);confirmId=null;flash={t:"ok",m:"Document supprimé."};return go("archive-list")}
+  if(act==="archive-export"){var l5=getArchives();var r5=[["Référence","Code","Titre","Type","Service","Année","Confidentialité"]];l5.forEach(function(a){r5.push([a.reference||"",a.code||"",a.titre,a.type,a.service||"",a.annee||"",LBL_CONF[a.confidentialite]])});exportCsv(r5,"archives");addLog("Export CSV","Archives");return}
+  if(act==="plan-list")return go("plan-list");
+  if(act==="new-plan")return go("plan-form");
+  if(act==="act-list")return go("act-list");
+  if(act==="new-act")return go("act-form");
+  if(act==="act-view"){_actid=id;return go("act-detail")}
+  if(act==="calendrier-view")return go("calendrier");
+  if(act==="att-list")return go("att-list");
+  if(act==="new-att")return go("att-form");
+  if(act==="att-view"){_attid=id;return go("att-detail")}
+  if(act==="att-livree"&&id){var la2=getAtt();var a2=la2.find(function(z){return z.id===id});if(a2){a2.statut="livree";saveAtt(la2);addLog("Activité attendue livrée",a2.intitule);flash={t:"ok",m:"Activité marquée livrée."};return render()}}
+  if(act==="appr-list")return go("appr-list");
+  if(act==="new-appr")return go("appr-form");
+  if(act==="appr-view"){_phid=id;return go("appr-detail")}
+  if(act==="chrono-list")return go("chrono-list");
+  if(act==="new-chrono")return go("chrono-form");
+  if(act==="chrono-del"&&id){var lc=getChrono().filter(function(z){return z.id!==id});saveChrono(lc);addLog("Suppression chronologie",id);flash={t:"ok",m:"Entrée supprimée."};return render()}
+  if(act==="annu-list")return go("annu-list");
+  if(act==="new-annu"){_annuid=null;return go("annu-form")}
+  if(act==="annu-toggle"&&id){var la3=getAnnuaire();var c2=la3.find(function(z){return z.id===id});if(c2){c2.horsService=!c2.horsService;saveAnnuaire(la3);addLog(c2.horsService?"Contact hors service":"Contact réactivé",c2.nom);flash={t:"ok",m:c2.horsService?"Contact marqué hors service.":"Contact réactivé."};return render()}}
+  if(act==="annu-del"&&id){var la4=getAnnuaire().filter(function(z){return z.id!==id});saveAnnuaire(la4);addLog("Suppression contact",id);flash={t:"ok",m:"Contact supprimé."};return render()}
+  if(act==="bib-list")return go("bib-list");
+  if(act==="new-bib"){window._bibFormCat="";return go("bib-form")}
+  if(act==="new-bib-cat"){window._bibFormCat=b.dataset.cat;return go("bib-form")}
+  if(act==="bib-open"){_bibcat=b.dataset.cat;return go("bib-section")}
+  if(act==="bib-view"){_bibcat=id;return go("bib-detail")}
+  if(act==="bib-send"){window._bibSendId=id;return go("bib-send")}
+  if(act==="hist-list")return go("hist-list");
+  if(act==="new-hist")return go("hist-form");
+  if(act==="hist-view"){_histid=id;return go("hist-detail")}
+  if(act==="proj-list")return go("proj-list");
+  if(act==="new-proj")return go("proj-form");
+  if(act==="proj-view"){_projid=id;return go("proj-detail")}
+  if(act==="inv-list")return go("inv-list");
+  if(act==="new-inv"){_invid=null;return go("inv-form")}
+  if(act==="inv-view"){_invid=id;return go("inv-detail")}
+  if(act==="poste-list")return go("poste-list");
+  if(act==="new-poste")return go("poste-form");
+  if(act==="poste-view"){_postid=id;return go("poste-detail")}
+  if(act==="send-to"){window._stType=b.dataset.type;window._stId=id;return go("sendto")}
+});
+
+function exportCsv(rows,name){
+  var csv=rows.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(";")}).join("\n");
+  var blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=name+"-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(url);
+}
+
+/* ===================== CHANGEMENTS / IMAGES ===================== */
+document.addEventListener("change",function(e){
+  var s=e.target;
+  if(s.dataset&&s.dataset.act==="role"){var x=users.find(function(z){return z.id===s.dataset.id});if(x){x.role=s.value;save();addLog("Changement rôle",x.nom);flash={t:"ok",m:"Rôle mis à jour."};render()}}
+  if(s.id==="regService"){var sa=document.getElementById("regServiceAutre");if(sa)sa.style.display=(s.value==="__autre__")?"block":"none"}
+  if(s.id==="regFonction"){var fa=document.getElementById("regFonctionAutre");if(fa)fa.style.display=(s.value==="__autre__")?"block":"none"}
+  if(s.id==="roleSouhaite"){var val=s.value;var msg=document.getElementById("usurpMsg");if(!msg)return;
+    if(val==="prefet"&&roleSouverainDejaPris("prefet")){msg.innerHTML='<div class="msg err"><b>⚠ ATTENTION — USURPATION DE TITRE</b><br>Vous n’êtes pas habilité à exercer les fonctions de <b>Préfet</b>. Un compte Préfet existe déjà. Le formulaire bascule sur « Autre responsable ».</div>';s.value="autre";addLog("Tentative d’usurpation de titre","Préfet")}
+    else if(val==="admin"&&roleSouverainDejaPris("admin")){msg.innerHTML='<div class="msg err"><b>⚠ ATTENTION — USURPATION DE TITRE</b><br>Vous n’êtes pas habilité à exercer les fonctions de <b>Secrétaire Général</b>. Un compte SG existe déjà. Le formulaire bascule sur « Autre responsable ».</div>';s.value="autre";addLog("Tentative d’usurpation de titre","Secrétaire Général")}
+    else if(val==="tech"&&roleSouverainDejaPris("tech")){msg.innerHTML='<div class="msg err"><b>⚠ ATTENTION — USURPATION DE TITRE</b><br>Vous n’êtes pas habilité à exercer les fonctions de <b>Technicien de gestion du logiciel</b>. Un compte Technicien existe déjà. Le formulaire bascule sur « Autre responsable ».</div>';s.value="autre";addLog("Tentative d’usurpation de titre","Technicien")}
+    else {msg.innerHTML=""}
+  }
+});
+
+function resizeImage(file,cb){
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    var img=new Image();
+    img.onload=function(){
+      var max=480;var w=img.width,h=img.height;
+      if(w>h&&w>max){h=Math.round(h*max/w);w=max}
+      else if(h>w&&h>max){w=Math.round(w*max/h);h=max}
+      var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+      canvas.getContext("2d").drawImage(img,0,0,w,h);
+      cb(canvas.toDataURL("image/jpeg",0.78));
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+document.addEventListener("change",function(e){
+  if(e.target.id==="photoInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_photoTemp=d;var pv=document.getElementById("photoPreview");if(pv)pv.innerHTML='<div style="margin-top:8px"><img src="'+d+'" style="height:96px;border:1px solid var(--bd);border-radius:8px"></div>';var pd=document.getElementById("photoData");if(pd)pd.value=d})}
+  if(e.target.id==="cniInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_cniTemp=d;var pv=document.getElementById("cniPreview");if(pv)pv.innerHTML=scanHelper(d);var cd=document.getElementById("cniPhotoData");if(cd)cd.value=d})}
+  if(e.target.id==="scanInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var pv=document.getElementById("scanPreview");if(pv)pv.innerHTML='<div style="margin-top:8px"><img src="'+d+'" style="max-width:100%;max-height:220px;border:1px solid var(--bd);border-radius:8px"></div>';var sd=document.getElementById("scanData");if(sd)sd.value=d})}
+  if(e.target.id==="regPhotoInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var pv=document.getElementById("regPhotoPreview");if(pv)pv.innerHTML='<div style="margin-top:8px"><img src="'+d+'" style="height:96px;border:1px solid var(--bd);border-radius:8px"></div>';var rd=document.getElementById("regPhotoData");if(rd)rd.value=d})}
+  if(e.target.id==="caPhotoInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var pv=document.getElementById("caPhotoPreview");if(pv)pv.innerHTML='<div style="margin-top:8px"><img src="'+d+'" style="height:96px;border:1px solid var(--bd);border-radius:8px"></div>';var pd=document.getElementById("caPhotoData");if(pd)pd.value=d})}
+  if(e.target.id==="headerImgInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var el=document.getElementById("headerImgData");if(el)el.value=d;flash={t:"ok",m:"Image d’en-tête chargée. Enregistrez les paramètres."};render()})}
+  if(e.target.id==="logoMinInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var el=document.getElementById("logoMinData");if(el)el.value=d;flash={t:"ok",m:"Logo ministère chargé."};render()})}
+  if(e.target.id==="logoRepInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var el=document.getElementById("logoRepData");if(el)el.value=d;flash={t:"ok",m:"Armoiries chargées."};render()})}
+  if(e.target.id==="heroInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var el=document.getElementById("heroData");if(el)el.value=d;flash={t:"ok",m:"Image de fond chargée."};render()})}
+  if(e.target.id==="footerImgInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var el=document.getElementById("footerImgData");if(el)el.value=d;flash={t:"ok",m:"Image de pied de page chargée."};render()})}
+  if(e.target.id==="clearHeaderImg"){var s=getSettings();s.headerImage="";saveSettings(s);render()}
+  if(e.target.id==="clearLogoMin"){var s2=getSettings();s2.logoMinistere="";saveSettings(s2);render()}
+  if(e.target.id==="clearLogoRep"){var s3=getSettings();s3.logoRepublique="";saveSettings(s3);render()}
+  if(e.target.id==="clearHero"){var s4=getSettings();s4.heroImage="";saveSettings(s4);render()}
+  if(e.target.id==="clearFooterImg"){var s5=getSettings();s5.footerImage="";saveSettings(s5);render()}
+});
+
+document.addEventListener("input",function(e){
+  if(e.target.id==="cq"){_cq=e.target.value;var p=e.target.selectionStart;render();var n=document.getElementById("cq");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}}
+  if(e.target.id==="tq"){_tq=e.target.value;var p2=e.target.selectionStart;render();var n2=document.getElementById("tq");if(n2){n2.focus();try{n2.setSelectionRange(p2,p2)}catch(_){}}}
+  if(e.target.id==="pq"){_pq=e.target.value;var p3=e.target.selectionStart;render();var n3=document.getElementById("pq");if(n3){n3.focus();try{n3.setSelectionRange(p3,p3)}catch(_){}}}
+  if(e.target.id==="aq"){_aq=e.target.value;var p4=e.target.selectionStart;render();var n4=document.getElementById("aq");if(n4){n4.focus();try{n4.setSelectionRange(p4,p4)}catch(_){}}}
+});
+
+/* ===================== SOUMISSIONS ===================== */
+document.addEventListener("submit",async function(e){
+  e.preventDefault();var f=e.target,t=f.dataset.form,d=Object.fromEntries(new FormData(f));
+  if(t==="register"){
+    d.u=d.u.trim().toLowerCase();
+    if(d.p!==d.p2){flash={t:"err",m:"Les mots de passe ne correspondent pas."};return render()}
+    if(users.some(function(z){return z.u===d.u})){flash={t:"err",m:"Cet identifiant existe déjà."};return render()}
+    var roleChoisi="agent";
+    if(d.roleSouhaite==="prefet"&&!roleSouverainDejaPris("prefet"))roleChoisi="prefet";
+    else if(d.roleSouhaite==="admin"&&!roleSouverainDejaPris("admin"))roleChoisi="admin";
+    else if(d.roleSouhaite==="tech"&&!roleSouverainDejaPris("tech"))roleChoisi="tech";
+    else if(d.roleSouhaite==="autre")roleChoisi="agent";
+    var first=users.length===0;
+    if(first)roleChoisi="admin";
+    var svc=d.service;if(svc==="__autre__"&&d.serviceAutre){svc=d.serviceAutre.trim();addService(svc)}
+    var fn=d.fonction;if(fn==="__autre__"&&d.fonctionAutre){fn=d.fonctionAutre.trim();addFonction(fn)}
+    var nu={id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:d.nom.trim(),cni:d.cni.trim(),sexe:d.sexe,nationalite:d.nationalite.trim(),dateNaissance:d.dateNaissance,lieuNaissance:d.lieuNaissance.trim(),cniEmission:d.cniEmission||"",cniExpiration:d.cniExpiration||"",pere:(d.pere||"").trim(),mere:(d.mere||"").trim(),situation:d.situation||"",residence:(d.residence||"").trim(),fonction:fn,grade:(d.grade||"").trim(),service:svc,responsable:(d.responsable||"").trim(),tel:(d.tel||"").trim(),photo:d.photo||"",u:d.u,ph:await hash(d.p),role:roleChoisi,status:first?"active":"pending",at:Date.now(),code:String(Math.floor(100000+Math.random()*900000))};
+    if(first){users.push(nu);save();addLog("Inscription premier compte",nu.nom);sess=nu.id;sv(S,sess);view="app";flash=null;return render()}
+    var pend=ld(KPEND)||[];pend.push(nu);sv(KPEND,pend);addLog("Demande d’inscription",nu.nom);
+    window._pendId=nu.id;view="codeconfirm";flash=null;return render();
+  }
+  if(t==="codeconfirm"){var id=f.dataset.id;var pend=ld(KPEND)||[];var p=pend.find(function(z){return z.id===id});if(!p){flash={t:"err",m:"Demande introuvable."};return render()}if(d.code.trim()!==p.code){flash={t:"err",m:"Code incorrect."};return render()}p.codeConfirmed=true;sv(KPEND,pend);addLog("Confirmation code",p.nom);view="attente";return render()}
+  if(t==="forgot"){var u=d.u.trim().toLowerCase();var x=users.find(function(z){return z.u===u});if(!x){flash={t:"err",m:"Identifiant introuvable."};return render()}var l=ld(KRESET)||[];var code=String(Math.floor(100000+Math.random()*900000));l.push({id:"r"+Date.now().toString(36),u:u,code:code,at:Date.now()});sv(KRESET,l);addLog("Demande récupération mot de passe",x.nom);window._resetId=l[l.length-1].id;view="forgotcode";flash=null;return render()}
+  if(t==="forgotcode"){var id=f.dataset.id;var l=ld(KRESET)||[];var r=l.find(function(z){return z.id===id});if(!r){flash={t:"err",m:"Demande introuvable."};return render()}if(d.code.trim()!==r.code){flash={t:"err",m:"Code incorrect."};return render()}if(d.p!==d.p2){flash={t:"err",m:"Les mots de passe ne correspondent pas."};return render()}var x=users.find(function(z){return z.u===r.u});if(x){x.ph=await hash(d.p);save();addLog("Réinitialisation mot de passe",x.nom)}sv(KRESET,l.filter(function(z){return z.id!==id}));flash={t:"ok",m:"Mot de passe réinitialisé. Connectez-vous."};view="login";return render()}
+  if(t==="login"){
+    var x=users.find(function(z){return z.u===d.u.trim().toLowerCase()});
+    var ok=false;
+    if(x){if(x.ph&&x.ph.indexOf("plain:")===0){ok=("plain:"+d.p)===x.ph}else{ok=x.ph===await hash(d.p)}}
+    if(!ok){flash={t:"err",m:"Identifiant ou mot de passe incorrect."};return render()}
+    if(x.status==="pending"){flash={t:"err",m:"Compte en attente de validation."};return render()}
+    if(x.status==="suspended"){flash={t:"err",m:"Compte suspendu."};return render()}
+    sess=x.id;sv(S,sess);addLog("Connexion",x.nom);
+    if(x.mustChange){view="changepwd";flash=null;return render()}
+    view="app";flash=null;render();
+  }
+  if(t==="changepwd"){
+    if(d.p!==d.p2){flash={t:"err",m:"Les mots de passe ne correspondent pas."};return render()}
+    var u=me();if(u){u.ph=await hash(d.p);u.mustChange=false;save();addLog("Changement mot de passe",u.nom)}
+    flash={t:"ok",m:"Mot de passe changé. Bienvenue."};view="app";return render();
+  }
+  if(t==="createaccount"){
+    var svc=d.service;if(svc==="__autre__"&&d.serviceAutre){svc=d.serviceAutre.trim();addService(svc)}
+    var fn=d.fonction;if(fn==="__autre__"&&d.fonctionAutre){fn=d.fonctionAutre.trim();addFonction(fn)}
+    var tp=genTempPwd();var uid=genIdentifiant(d.nom);
+    var nu={id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:d.nom.trim(),cni:d.cni.trim(),sexe:d.sexe,nationalite:(d.nationalite||"").trim(),dateNaissance:d.dateNaissance||"",lieuNaissance:(d.lieuNaissance||"").trim(),pere:(d.pere||"").trim(),mere:(d.mere||"").trim(),situation:d.situation||"",residence:(d.residence||"").trim(),fonction:fn,grade:(d.grade||"").trim(),service:svc,responsable:(d.responsable||"").trim(),tel:(d.tel||"").trim(),photo:d.photo||"",u:uid,ph:"plain:"+tp,role:d.role,status:"active",at:Date.now(),mustChange:true};
+    users.push(nu);save();addLog("Création directe compte",nu.nom);
+    flash={t:"warn",m:"Compte créé. Identifiant : @"+nu.u+" — Mot de passe temporaire : "+tp+" (changement obligatoire à la 1ère connexion)."};view="app";return render();
+  }
+  if(t==="sendto"){
+    var type=f.dataset.type,id=f.dataset.id,dest=d.dest,motif=d.motif;
+    var du=users.find(function(z){return z.id===dest});
+    if(!du){flash={t:"err",m:"Destinataire introuvable."};return render()}
+    var key=type==="courrier"?KC:type==="tache"?KT:type==="agent"?KP:KA;
+    var list=ld(key)||[];var item=list.find(function(z){return z.id===id});
+    if(item){item.historique=item.historique||[];item.historique.push({acteur:me().nom,action:"Envoyé à "+du.nom+" — "+motif,date:Date.now()});sv(key,list);addLog("Envoi dossier",type+" → "+du.nom);flash={t:"ok",m:"Dossier envoyé à "+du.nom+"."};return go("app")}
+  }
+  if(t==="courrier"){
+    var list=getCourriers();var idc=f.dataset.id;
+    if(idc){var c=list.find(function(z){return z.id===idc});if(c){c.type=d.type;c.date=d.date;c.expediteur=d.expediteur.trim();c.destinataire=(d.destinataire||"").trim();c.objet=d.objet.trim();c.nature=d.nature;c.urgence=d.urgence;c.service=d.service;c.instructions=(d.instructions||"").trim();c.delai=d.delai||"";saveCourriers(list);addLog("Modification courrier",c.numero);flash={t:"ok",m:"Courrier modifié."};_cid=c.id;view="courrier-detail";return render()}}
+    else{var nc={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),numero:prochainNumero(d.type),type:d.type,date:d.date,expediteur:d.expediteur.trim(),destinataire:(d.destinataire||"").trim(),objet:d.objet.trim(),nature:d.nature,urgence:d.urgence,service:d.service,instructions:(d.instructions||"").trim(),delai:d.delai||"",statut:"en_attente",cree_par:me().id,cree_le:Date.now(),historique:[{acteur:me().nom,action:"Création",date:Date.now()}]};list.push(nc);saveCourriers(list);addLog("Création courrier",nc.numero);flash={t:"ok",m:"Courrier "+nc.numero+" enregistré."};_cid=nc.id;view="courrier-detail";return render()}
+  }
+  if(t==="tache"){
+    var tl=getTaches();var idt=f.dataset.id;
+    if(idt){var tt=tl.find(function(z){return z.id===idt});if(tt){tt.titre=d.titre.trim();tt.description=(d.description||"").trim();tt.service=d.service||tt.service;tt.responsable=d.responsable.trim();tt.echeance=d.echeance||"";tt.priorite=d.priorite;saveTaches(tl);addLog("Modification tâche",tt.titre);flash={t:"ok",m:"Tâche modifiée."};_tid=tt.id;view="tache-detail";return render()}}
+    else{var nt={id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),titre:d.titre.trim(),description:(d.description||"").trim(),service:d.service||getServices()[0],responsable:d.responsable.trim(),echeance:d.echeance||"",priorite:d.priorite,statut:"a_faire",cree_le:Date.now()};tl.push(nt);saveTaches(tl);addLog("Création tâche",nt.titre);flash={t:"ok",m:"Tâche enregistrée."};_tid=nt.id;view="tache-detail";return render()}
+  }
+  if(t==="agent"){
+    var pl=getPersonnel();var idp=f.dataset.id;
+    var svcA=d.service;if(svcA==="__autre__"&&d.serviceAutre){svcA=d.serviceAutre.trim();addService(svcA)}
+    var obj={nom:d.nom.trim(),cni:d.cni.trim(),sexe:d.sexe,nationalite:(d.nationalite||"").trim(),dateNaissance:d.dateNaissance||"",lieuNaissance:(d.lieuNaissance||"").trim(),cniEmission:d.cniEmission||"",cniExpiration:d.cniExpiration||"",matricule:(d.matricule||"").trim(),pere:(d.pere||"").trim(),mere:(d.mere||"").trim(),situation:d.situation||"",residence:(d.residence||"").trim(),fonction:d.fonction.trim(),grade:(d.grade||"").trim(),service:svcA,responsable:(d.responsable||"").trim(),dateArrivee:d.dateArrivee||"",dateDepart:d.dateDepart||"",noteAffectation:(d.noteAffectation||"").trim(),diplomes:(d.diplomes||"").trim(),tel:(d.tel||"").trim(),urgenceNom:(d.urgenceNom||"").trim(),urgenceTel:(d.urgenceTel||"").trim(),photo:d.photo||_photoTemp||"",cniPhoto:d.cniPhoto||_cniTemp||"",statut:d.statut};
+    if(idp){var ag=pl.find(function(z){return z.id===idp});if(ag){Object.assign(ag,obj);savePersonnel(pl);addLog("Modification agent",ag.nom);flash={t:"ok",m:"Agent modifié."};_pid=ag.id;view="agent-detail";return render()}}
+    else{obj.id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);obj.cree_le=Date.now();pl.push(obj);savePersonnel(pl);addLog("Création agent",obj.nom);flash={t:"ok",m:"Agent enregistré."};_pid=obj.id;view="agent-detail";return render()}
+  }
+  if(t==="archive"){
+    var al=getArchives();var ida=f.dataset.id;
+    var ao={reference:d.reference.trim(),code:(d.code||"").trim(),titre:d.titre.trim(),type:d.type,service:d.service,annee:d.annee,confidentialite:d.confidentialite,scan:d.scan||""};
+    if(ida){var ar=al.find(function(z){return z.id===ida});if(ar){Object.assign(ar,ao);saveArchives(al);addLog("Modification archive",ar.titre);flash={t:"ok",m:"Document modifié."};_aid=ar.id;view="archive-detail";return render()}}
+    else{ao.id="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);ao.cree_le=Date.now();al.push(ao);saveArchives(al);addLog("Création archive",ao.titre);flash={t:"ok",m:"Document archivé."};_aid=ao.id;view="archive-detail";return render()}
+  }
+  if(t==="plan"){var lp2=getPlan();lp2.push({id:"pl"+Date.now().toString(36),date:d.date,intitule:d.intitule.trim(),description:(d.description||"").trim(),service:d.service,responsable:(d.responsable||"").trim(),statut:"prevu"});savePlan(lp2);addLog("Plan d’action",d.intitule);flash={t:"ok",m:"Activité planifiée."};view="plan-list";return render()}
+  if(t==="act"){var la=getAct();la.push({id:"ac"+Date.now().toString(36),date:d.date,type:d.type,intitule:d.intitule.trim(),service:d.service,participants:(d.participants||"").trim(),compte:(d.compte||"").trim()});saveAct(la);addLog("Activité journalière",d.intitule);flash={t:"ok",m:"Activité rapportée."};view="act-list";return render()}
+  if(t==="att"){var l=getAtt();l.push({id:"at"+Date.now().toString(36),service:d.service,intitule:d.intitule.trim(),description:(d.description||"").trim(),delai:d.delai||"",ponderation:d.ponderation||10,statut:"en_attente"});saveAtt(l);addLog("Activité attendue",d.intitule);flash={t:"ok",m:"Activité attendue définie."};view="att-list";return render()}
+  if(t==="appr"){
+    var mois=d.mois;var agents=getPersonnel();var bases={};
+    agents.forEach(function(a,i){var v=parseFloat(d["base_"+i]);if(!isNaN(v))bases[a.id]=v});
+    var results=apprCompute(mois,bases);var top=results.slice(0,3);
+    var l=getAppr();var rec={id:"ap"+Date.now().toString(36),mois:mois,top:top,date:Date.now()};l.push(rec);saveAppr(l);addLog("Appréciation mensuelle",mois);flash={t:"ok",m:"Appréciation calculée."};_phid=rec.id;view="appr-detail";return render();
+  }
+  if(t==="chrono"){var lc=getChrono();lc.push({id:"ch"+Date.now().toString(36),service:d.service,nom:d.nom.trim(),fonction:d.fonction.trim(),dateDebut:d.dateDebut||"",dateFin:d.dateFin||"",note:(d.note||"").trim()});saveChrono(lc);addLog("Chronologie",d.nom);flash={t:"ok",m:"Entrée ajoutée."};view="chrono-list";return render()}
+  if(t==="annu"){
+    var svcN=d.service;if(svcN==="__autre__"&&d.serviceAutre){svcN=d.serviceAutre.trim();addService(svcN)}
+    var la=getAnnuaire();var rec={id:"an"+Date.now().toString(36),service:svcN,nom:d.nom.trim(),fonction:(d.fonction||"").trim(),tel:(d.tel||"").trim(),email:(d.email||"").trim(),adresse:(d.adresse||"").trim(),horsService:false};
+    if(_annuid){var c=la.find(function(z){return z.id===_annuid});if(c){Object.assign(c,rec);saveAnnuaire(la);addLog("Modification contact",c.nom);flash={t:"ok",m:"Contact modifié."};_annuid=null;view="annu-list";return render()}}
+    la.push(rec);saveAnnuaire(la);addLog("Ajout contact",rec.nom);flash={t:"ok",m:"Contact ajouté."};view="annu-list";return render();
+  }
+  if(t==="bib"){var l=getBiblio();var catKey=f.dataset.cat||window._bibFormCat||"rapport";l.push({id:"bi"+Date.now().toString(36),categorie:catKey,titre:d.titre.trim(),description:d.description.trim(),contact:(d.contact||"").trim()});saveBiblio(l);addLog("Bibliothèque",d.titre);flash={t:"ok",m:"Document ajouté."};view="bib-list";return render()}
+  if(t==="bibsend"){var id=f.dataset.id;var b=getBiblio().find(function(x){return x.id===id});var dest=d.dest;var du=users.find(function(z){return z.id===dest});if(b&&du){addLog("Envoi bibliothèque",b.titre+" → "+du.nom);flash={t:"ok",m:"Document envoyé à "+du.nom+"."};view="bib-list";return render()}}
+  if(t==="hist"){var l=getHistoire();l.push({id:"hi"+Date.now().toString(36),categorie:d.categorie,titre:d.titre.trim(),contenu:d.contenu.trim()});saveHistoire(l);addLog("Notre histoire",d.titre);flash={t:"ok",m:"Article ajouté."};view="hist-list";return render()}
+  if(t==="proj"){
+    var u=me();var l=getProjets();
+    var dup=l.some(function(p){return (p.intitule||"").trim().toLowerCase()===(d.intitule||"").trim().toLowerCase()&&(p.localisation||"").trim().toLowerCase()===(d.localisation||"").trim().toLowerCase()});
+    if(dup){flash={t:"err",m:"Doublon détecté : un projet identique existe déjà. Création rejetée."};return render()}
+    l.push({id:"pr"+Date.now().toString(36),intitule:d.intitule.trim(),service:d.service||(u&&u.service)||"",bailleur:(d.bailleur||"").trim(),localisation:(d.localisation||"").trim(),montant:(d.montant||"").trim(),statut:d.statut,date:d.date||"",description:(d.description||"").trim(),creePar:u?u.nom:"—"});saveProjets(l);addLog("Projet",d.intitule);flash={t:"ok",m:"Projet enregistré."};view="proj-list";return render();
+  }
+  if(t==="inv"){
+    var l=getInv();var idv=f.dataset.id;
+    var obj={designation:d.designation.trim(),categorie:(d.categorie||"").trim(),numeroSerie:(d.numeroSerie||"").trim(),etat:d.etat,localisation:d.localisation,dateAcquisition:d.dateAcquisition||"",responsable:(d.responsable||"").trim(),description:(d.description||"").trim()};
+    if(idv){var m=l.find(function(z){return z.id===idv});if(m){Object.assign(m,obj);saveInv(l);addLog("Modification matériel",m.designation);flash={t:"ok",m:"Matériel modifié."};_invid=m.id;view="inv-detail";return render()}}
+    else{obj.id="iv"+Date.now().toString(36);l.push(obj);saveInv(l);addLog("Ajout matériel",obj.designation);flash={t:"ok",m:"Matériel enregistré."};_invid=obj.id;view="inv-detail";return render()}
+  }
+  if(t==="poste"){var l=getPostes();l.push({id:"po"+Date.now().toString(36),poste:d.poste.trim(),description:d.description.trim(),cahier:d.cahier.trim()});savePostes(l);addLog("Poste",d.poste);flash={t:"ok",m:"Poste ajouté."};view="poste-list";return render()}
+  if(t==="settings"){
+    var st=getSettings();
+    st.headerRep=d.headerRep;st.headerDevise=d.headerDevise;st.headerMinist=d.headerMinist;st.headerPref=d.headerPref;st.headerSG=d.headerSG;
+    st.headerImage=d.headerImage||"";st.logoMinistere=d.logoMinistere||"";st.logoRepublique=d.logoRepublique||"";st.watermark=d.watermark;st.footerText=d.footerText;st.footerImage=d.footerImage||"";st.heroImage=d.heroImage||"";
+    saveSettings(st);addLog("Paramètres","Mise à jour");flash={t:"ok",m:"Paramètres enregistrés."};view="app";return render();
+  }
+});
+
+render();
+})();
+</script>
+</body>
+</html>
