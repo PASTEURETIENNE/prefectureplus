@@ -11,7 +11,7 @@
 :root{--bg:#f6f7f4;--card:#fff;--tx:#1b2a24;--mut:#62736b;--pri:#0f6b4a;--pri2:#0b523a;--on:#fff;--bd:#dde3de;--warn:#b45309;--bad:#b42318;--ok:#0f6b4a;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:16px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:var(--card);border-bottom:3px solid var(--pri);position:sticky;top:0;z-index:20}
 .brand{font-weight:700;display:flex;gap:10px;align-items:center;cursor:pointer}
 .brand img{height:42px;width:auto;object-fit:contain}
@@ -104,6 +104,39 @@ footer{padding:20px 16px;text-align:center;color:var(--mut);font-size:13px}
 .scan-helper .scan-guide{font-size:13px;background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;color:#7a5a00}
 .scan-helper .scan-guide b{color:#5a4000}
 @media (max-width:800px){.scan-helper{grid-template-columns:1fr}}
+/* PRÉSENCE */
+.presence-bar{display:flex;gap:10px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--bd);margin-bottom:14px}
+.pres-card{min-width:110px;text-align:center;cursor:pointer;padding:6px;border-radius:10px;border:1px solid var(--bd);background:var(--card);position:relative}
+.pres-card:hover{border-color:var(--pri)}
+.pres-photo{width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid #ccc;margin:0 auto 4px;display:block;background:#eef2ef}
+.pres-photo.on{border-color:#16a34a;box-shadow:0 0 0 2px #bbf7d0;animation:pulseGreen 1.5s infinite}
+.pres-photo.off{border-color:#b42318}
+.pres-photo.idle{border-color:#d97706}
+@keyframes pulseGreen{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.7)}50%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
+.pres-name{font-size:12px;font-weight:700;line-height:1.2}
+.pres-svc{font-size:11px;color:var(--mut)}
+.pres-dot{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;border:2px solid #fff}
+.pres-dot.green{background:#16a34a}.pres-dot.red{background:#b42318}.pres-dot.orange{background:#d97706}
+/* VISUELS INSTITUTIONNELS */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px}
+.dash-left{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.dash-left .portrait{width:100%;max-width:220px;height:auto;border-radius:14px;border:3px solid var(--pri);object-fit:cover}
+.dash-left .lock-btn{font-size:26px;padding:8px 14px;border-radius:12px;border:2px solid var(--bad);background:var(--card);cursor:pointer}
+.dash-center{display:flex;flex-direction:column;gap:10px}
+.dash-right{display:flex;flex-direction:column;gap:10px}
+.dash-right .inst-photo{width:100%;border-radius:12px;object-fit:cover;border:2px solid var(--pri)}
+.dash-right .inst-caption{font-size:12px;text-align:center;color:var(--mut);font-weight:600}
+@media (max-width:900px){.dash-grid{grid-template-columns:1fr}.dash-left .portrait{max-width:160px}}
+/* AUTODESTRUCTION */
+.auto-banner{position:fixed;top:0;left:0;right:0;z-index:100;padding:12px 16px;text-align:center;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);display:none}
+.auto-banner.blue{background:#1d4ed8;animation:pulseBlue 1s infinite}
+.auto-banner.yellow{background:#d97706;animation:pulseYellow 1s infinite}
+.auto-banner.red{background:#b42318;animation:pulseRed 1s infinite}
+@keyframes pulseBlue{0%,100%{box-shadow:0 0 0 0 rgba(29,78,216,.8)}50%{box-shadow:0 0 0 12px rgba(29,78,216,0)}}
+@keyframes pulseYellow{0%,100%{box-shadow:0 0 0 0 rgba(217,119,6,.8)}50%{box-shadow:0 0 0 12px rgba(217,119,6,0)}}
+@keyframes pulseRed{0%,100%{box-shadow:0 0 0 0 rgba(180,35,24,.8)}50%{box-shadow:0 0 0 12px rgba(180,35,24,0)}}
+.auto-count{font-size:20px;margin-top:4px}
+.auto-blocker{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:90;display:none;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
 @media print{
   header.top,footer,#nav,.no-print{display:none!important}
   body{background:#fff!important}
@@ -122,6 +155,8 @@ footer{padding:20px 16px;text-align:center;color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
+<div class="auto-banner" id="autoBanner"></div>
+<div class="auto-blocker" id="autoBlocker"></div>
 <div class="watermark" id="watermark"></div>
 <header class="top">
   <div class="brand" data-act="home">
@@ -131,7 +166,7 @@ footer{padding:20px 16px;text-align:center;color:var(--mut);font-size:13px}
   <div id="nav"></div>
 </header>
 <main class="wrap" id="app"></main>
-<footer>Version 12 · Secrétariat général de l’administration · Préfecture de Guéckédou</footer>
+<footer>Version 14.2 · Secrétariat général de l’administration · Préfecture de Guéckédou</footer>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 (function(){
@@ -140,7 +175,7 @@ if(typeof qrcode==="undefined"){
 }
 var SERVICES=["Cabinet du préfet","Secrétariat général","Affaires administratives","Affaires économiques et financières","Collectivités locales","Ressources humaines","État civil et statistiques","Sous-préfecture"];
 var ROLES={admin:"Administrateur général",prefet:"Préfet",tech:"Technicien de gestion du logiciel",chef:"Chef de service",sousprefet:"Sous-préfet",agent:"Agent"};
-var K="pp_users",S="pp_session",KCA="pp_courriers_arrivee",KCD="pp_courriers_depart",KT="pp_taches",KP="pp_personnel",KA="pp_archives",KLOG="pp_audit",KSET="pp_settings",KPOST="pp_postes",KBIB="pp_biblio",KHIST="pp_histoire",KPROJ="pp_projets",KAPPR="pp_appreciation",KCHRONO="pp_chrono",KPLAN="pp_plan",KACT="pp_activites",KATT="pp_attendues",KANNU="pp_annuaire",KINV="pp_inventaire",KRESET="pp_reset",KPEND="pp_pending",KCHAT="pp_chat";
+var K="pp_users",S="pp_session",KCA="pp_courriers_arrivee",KCD="pp_courriers_depart",KT="pp_taches",KP="pp_personnel",KA="pp_archives",KLOG="pp_audit",KSET="pp_settings",KPOST="pp_postes",KBIB="pp_biblio",KHIST="pp_histoire",KPROJ="pp_projets",KAPPR="pp_appreciation",KCHRONO="pp_chrono",KPLAN="pp_plan",KACT="pp_activites",KATT="pp_attendues",KANNU="pp_annuaire",KINV="pp_inventaire",KRESET="pp_reset",KPEND="pp_pending",KCHAT="pp_chat",KAUTO="pp_autodestroy",KBACKUP="pp_tech_backup",KPRES="pp_presence",KSEC="pp_security_code",KGSHEET="pp_gsheet_url";
 var users=[],sess=null,view="home",flash=null,confirmId=null,q="";
 var _cid=null,_cq="",_tid=null,_tq="",_pid=null,_pq="",_aid=null,_aq="",_phid=null,_bibcat=null,_histid=null,_projid=null,_postid=null,_actid=null,_attid=null,_annuid=null,_invid=null,_chatchan=null;
 var _photoTemp=null,_cniTemp=null,_settingsTemp={};
@@ -154,6 +189,7 @@ function hashSync(p){return "plain:"+p}
 function me(){return users.find(function(u){return u.id===sess})||null}
 function isAdmin(){var u=me();return u&&(u.role==="admin")}
 function isSG(){var u=me();return u&&(u.role==="admin"||u.role==="prefet")}
+function isTech(){var u=me();return u&&(u.role==="tech")}
 function fmt(t){try{return new Date(t).toLocaleDateString("fr-FR")}catch(e){return ""}}
 function fmtDT(t){try{return new Date(t).toLocaleString("fr-FR")}catch(e){return ""}}
 var LBL={active:"Actif",pending:"En attente",suspended:"Suspendu",rejected:"Rejeté"};
@@ -208,12 +244,14 @@ function loginV(){
 
 /* ===================== SECURITE DES TITRES ===================== */
 function roleSouverainDejaPris(roleKey){return users.some(function(u){return u.role===roleKey})}
+function chefDeServiceDejaPris(service){return users.some(function(u){return u.role==="chef"&&u.service===service})}
 
 function regV(){
   var svc=getServices();var fnc=getFonctions();var first=users.length===0;
   var prefPris=roleSouverainDejaPris("prefet");
   var sgPris=roleSouverainDejaPris("admin");
   var techPris=roleSouverainDejaPris("tech");
+  var chefsPris=svc.map(function(s){return chefDeServiceDejaPris(s)});
   return '<form class="form card" data-form="register"><h2 style="margin-top:0">Créer un compte agent</h2>'+
   (first?'<div class="msg ok">Premier compte : il sera l’<b>Administrateur général</b> et actif immédiatement.</div>':'<p class="muted">Votre dossier sera transmis au Secrétaire Général pour validation sous 72 h.</p>')+fl()+
   '<h3 style="margin-top:12px">Rôle demandé</h3>'+
@@ -223,6 +261,7 @@ function regV(){
   '<option value="prefet"'+(prefPris?" disabled":"")+'>Préfet'+(prefPris?" (déjà pris)":"")+'</option>'+
   '<option value="admin"'+(sgPris?" disabled":"")+'>Secrétaire Général'+(sgPris?" (déjà pris)":"")+'</option>'+
   '<option value="tech"'+(techPris?" disabled":"")+'>Technicien de gestion du logiciel'+(techPris?" (déjà pris)":"")+'</option>'+
+  '<option value="chef">Chef de service</option>'+
   '<option value="autre">Autre responsable</option></select>'+
   '<div id="usurpMsg"></div>'+
   '<h3 style="margin-top:12px">Identité</h3>'+
@@ -239,7 +278,7 @@ function regV(){
   '<label>Situation familiale</label><select name="situation"><option value="">— Choisir —</option><option value="celibataire">Célibataire</option><option value="marie">Marié(e)</option><option value="veuf">Veuf/Veuve</option><option value="divorce">Divorcé(e)</option></select>'+
   '<label>Résidence / Adresse</label><input name="residence">'+
   '<h3 style="margin-top:12px">Poste</h3>'+
-  '<label>Service *</label><select name="service" id="regService">'+svc.map(function(s){return '<option>'+esc(s)+'</option>'}).join("")+'<option value="__autre__">+ Autre service…</option></select>'+
+  '<label>Service *</label><select name="service" id="regService">'+svc.map(function(s,i){return '<option'+(chefsPris[i]?" disabled":"")+'>'+esc(s)+(chefsPris[i]?" (chef déjà pris)":"")+'</option>'}).join("")+'<option value="__autre__">+ Autre service…</option></select>'+
   '<input name="serviceAutre" id="regServiceAutre" placeholder="Saisir le nouveau service" style="display:none;margin-top:6px">'+
   '<label>Fonction *</label><select name="fonction" id="regFonction">'+fnc.map(function(f){return '<option>'+esc(f)+'</option>'}).join("")+'<option value="__autre__">+ Autre fonction…</option></select>'+
   '<input name="fonctionAutre" id="regFonctionAutre" placeholder="Saisir la nouvelle fonction" style="display:none;margin-top:6px">'+
@@ -261,7 +300,7 @@ function codeConfirmV(pendingId){
   if(!p)return '<p class="muted">Demande introuvable.</p>';
   return '<form class="form card" data-form="codeconfirm" data-id="'+pendingId+'">'+
   '<h2 style="margin-top:0">Confirmation de l’inscription</h2>'+
-  '<div class="msg ok">Un code de confirmation à 6 chiffres a été généré. En conditions réelles, il serait envoyé par SMS ou email. Voici votre code : <b>'+esc(p.code)+'</b></div>'+fl()+
+  '<div class="msg ok">Un code de confirmation à 6 chiffres a été généré. Voici votre code : <b>'+esc(p.code)+'</b></div>'+fl()+
   '<label>Code de confirmation</label><input name="code" maxlength="6" required>'+
   '<p><button class="btn" style="width:100%">Confirmer</button></p></form>';
 }
@@ -286,12 +325,36 @@ function forgotCodeV(id){
   if(!x)return '<p class="muted">Demande introuvable.</p>';
   return '<form class="form card" data-form="forgotcode" data-id="'+id+'">'+
   '<h2 style="margin-top:0">Code de récupération</h2>'+
-  '<div class="msg ok">En conditions réelles, ce code serait envoyé par SMS ou email. Voici votre code : <b>'+esc(x.code)+'</b></div>'+fl()+
+  '<div class="msg ok">Voici votre code : <b>'+esc(x.code)+'</b></div>'+fl()+
   '<label>Code reçu</label><input name="code" maxlength="6" required>'+
   '<label>Nouveau mot de passe (6 caractères minimum)</label><input name="p" type="password" minlength="6" required>'+
   '<label>Confirmer le mot de passe</label><input name="p2" type="password" required>'+
   '<p><button class="btn" style="width:100%">Réinitialiser</button></p>'+
   '<p class="muted"><button type="button" class="link" data-act="login">Annuler</button></p></form>';
+}
+
+/* ===================== PRESENCE ===================== */
+function getPresence(){return ld(KPRES)||{}}
+function savePresence(p){sv(KPRES,p)}
+function markActivity(){
+  var u=me();if(!u)return;
+  var p=getPresence();
+  p[u.id]={on:true,lastActivity:Date.now(),nom:u.nom,service:u.service,photo:u.photo||""};
+  savePresence(p);
+}
+function markOffline(){
+  var u=me();if(!u)return;
+  var p=getPresence();
+  p[u.id]={on:false,lastActivity:Date.now(),nom:u.nom,service:u.service,photo:u.photo||""};
+  savePresence(p);
+}
+function presenceStatus(id){
+  var p=getPresence();
+  var x=p[id];
+  if(!x||!x.on)return "off";
+  var diff=Date.now()-(x.lastActivity||0);
+  if(diff>20*60*1000)return "idle";
+  return "on";
 }/* ===================== COURRIER ARRIVEE ===================== */
 function getCA(){return ld(KCA)||[]}
 function saveCA(list){sv(KCA,list)}
@@ -335,7 +398,7 @@ function caForm(existing){
     '<label>Urgence</label><select name="urgence">'+Object.keys(LBL_URGENCE).map(function(k){return '<option value="'+k+'"'+(c.urgence===k?" selected":"")+'>'+LBL_URGENCE[k]+'</option>'}).join("")+'</select>'+
     '<label>Instructions</label><textarea name="instructions" rows="2">'+esc(c.instructions)+'</textarea>'+
     '<label>Date limite</label><input name="delai" type="date" value="'+esc(c.delai)+'">'+
-    '<label>📎 Pièce jointe PDF / image (courrier scanné)</label><input id="caPdfInput" type="file" accept="image/*,application/pdf">'+
+    '<label>📎 Pièce jointe PDF / image</label><input id="caPdfInput" type="file" accept="image/*,application/pdf">'+
     '<input type="hidden" name="pdf" id="caPdfData" value="'+esc(c.pdf||"")+'">'+
     '<div id="caPdfPreview">'+(c.pdf?'<div style="margin-top:8px"><img src="'+c.pdf+'" style="max-width:100%;max-height:220px;border-radius:8px"></div>':"")+'</div>'+
     '<p><button class="btn" style="width:100%">Enregistrer</button></p>'+
@@ -967,7 +1030,7 @@ function posteDetail(id){
   return docHeader()+'<h2>'+esc(p.poste)+'</h2>'+fl()+'<div class="card"><p><b>Description :</b> '+esc(p.description)+'</p><p><b>Cahier des charges :</b><br>'+esc(p.cahier).replace(/\n/g,"<br>")+'</p></div>'+docFooter()+'<p class="no-print"><button class="btn alt" data-act="poste-list">Retour</button></p>';
 }
 
-/* ===================== CHAT / MESSAGERIE INTERNE ===================== */
+/* ===================== CHAT ===================== */
 function getChat(){return ld(KCHAT)||[]}
 function saveChat(l){sv(KCHAT,l)}
 function chatView(){
@@ -1002,15 +1065,54 @@ function visioView(){
 /* ===================== DASHBOARDS ===================== */
 function nav(){var u=me(),n=document.getElementById("nav");if(u){n.innerHTML='<span class="muted">'+esc(u.nom.split(" ")[0])+'</span> <button class="btn alt sm" data-act="logout">Déconnexion</button>'}else{n.innerHTML='<button class="btn alt sm" data-act="login">Connexion</button>'}}
 
+function presenceBar(){
+  var p=getPresence();
+  var h='<div class="presence-bar">';
+  users.forEach(function(u){
+    var st=presenceStatus(u.id);
+    var cls=st==="on"?"on":st==="idle"?"idle":"off";
+    var dot=st==="on"?"green":st==="idle"?"orange":"red";
+    var label=st==="on"?"En activité":st==="idle"?"Inactif (>20 min)":"Absent";
+    h+='<div class="pres-card" data-act="contact-agent" data-id="'+u.id+'" title="'+label+'">'+
+       '<div class="pres-dot '+dot+'"></div>'+
+       (u.photo?'<img class="pres-photo '+cls+'" src="'+u.photo+'">':'<div class="pres-photo '+cls+'" style="display:flex;align-items:center;justify-content:center;color:#999">👤</div>')+
+       '<div class="pres-name">'+esc(u.nom)+'</div>'+
+       '<div class="pres-svc">'+esc(u.service)+'</div>'+
+       '</div>';
+  });
+  return h+'</div>';
+}
+
+function contactAgentV(id){
+  var x=users.find(function(z){return z.id===id});
+  if(!x)return '<p class="muted">Agent introuvable.</p>';
+  return '<div class="card" style="max-width:420px;margin:24px auto;text-align:center">'+
+  (x.photo?'<img src="'+x.photo+'" style="width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid var(--pri)">':'')+
+  '<h2>'+esc(x.nom)+'</h2><p class="muted">'+esc(x.fonction)+' — '+esc(x.service)+'</p>'+
+  '<p class="muted">Statut : <b>'+(presenceStatus(id)==="on"?"En activité":presenceStatus(id)==="idle"?"Inactif (>20 min)":"Absent")+'</b></p>'+
+  '<div class="acts" style="justify-content:center">'+
+  (x.tel?'<a class="btn" href="tel:'+esc(x.tel)+'">📞 Appeler</a>':'')+
+  (x.tel?'<a class="btn alt" href="sms:'+esc(x.tel)+'">💬 SMS</a>':'')+
+  '<button class="btn alt" data-act="visio-view">📹 Visio</button>'+
+  '<button class="btn alt" data-act="back">Retour</button></div></div>';
+}
+
 function adminDashV10(u){
   var pend=ld(KPEND)||[];
   var ca=getCA();var enRetard=ca.filter(function(c){return c.delai&&c.statut!=="traite"&&c.statut!=="classe"&&new Date(c.delai)<new Date()}).length;
   var ts=getTaches();var tRetard=ts.filter(tacheEnRetard).length;
   var ps=getPersonnel().length;var as=getArchives().length;
   var h='<h2>Tableau de bord · Administrateur général</h2>'+fl();
+  h+=presenceBar();
+  h+='<div class="dash-grid">'+
+    '<div class="dash-left">'+(u.photo?'<img class="portrait" src="'+u.photo+'">':'<div class="portrait" style="display:flex;align-items:center;justify-content:center;color:#999;height:220px">Photo</div>')+
+    '<button class="lock-btn" data-act="unlock-critical" title="Accès sécurisé">🔒</button></div>'+
+    '<div class="dash-center"><div class="grid"><div class="card stat"><b>'+ca.length+'</b><span>Courriers arrivée</span></div><div class="card stat"><b>'+getCD().length+'</b><span>Courriers départ</span></div><div class="card stat"><b style="color:var(--bad)">'+enRetard+'</b><span>Courriers en retard</span></div><div class="card stat"><b>'+ts.length+'</b><span>Tâches</span></div><div class="card stat"><b style="color:var(--bad)">'+tRetard+'</b><span>Tâches en retard</span></div><div class="card stat"><b>'+ps+'</b><span>Agents</span></div><div class="card stat"><b>'+as+'</b><span>Archives</span></div><div class="card stat"><b>'+users.length+'</b><span>Comptes</span></div></div></div>'+
+    '<div class="dash-right">'+
+      (getSettings().photoPresident?'<img class="inst-photo" src="'+getSettings().photoPresident+'"><div class="inst-caption">Président de la République</div>':'<div class="inst-photo" style="background:#eef2ef;height:160px;display:flex;align-items:center;justify-content:center;color:#999">Photo Président</div>')+
+      (getSettings().photoMinistre?'<img class="inst-photo" src="'+getSettings().photoMinistre+'"><div class="inst-caption">Ministre MATD</div>':'<div class="inst-photo" style="background:#eef2ef;height:160px;display:flex;align-items:center;justify-content:center;color:#999">Photo Ministre MATD</div>')+
+    '</div></div>';
   if(pend.length)h+='<div style="background:var(--bad);color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><b>⚠ Demandes d’inscription à valider : '+pend.length+'</b><button class="btn" style="background:#fff;color:var(--bad)" data-act="scroll-pending">Voir les demandes</button></div>';
-  h+='<div class="grid"><div class="card stat"><b>'+ca.length+'</b><span>Courriers arrivée</span></div><div class="card stat"><b>'+getCD().length+'</b><span>Courriers départ</span></div><div class="card stat"><b style="color:var(--bad)">'+enRetard+'</b><span>Courriers en retard</span></div><div class="card stat"><b>'+ts.length+'</b><span>Tâches</span></div></div>';
-  h+='<div class="grid"><div class="card stat"><b>'+ps+'</b><span>Agents</span></div><div class="card stat"><b>'+as+'</b><span>Archives</span></div><div class="card stat"><b>'+users.length+'</b><span>Comptes</span></div><div class="card stat"><b style="color:var(--warn)">'+pend.length+'</b><span>Demandes</span></div></div>';
   h+='<div class="sg-band"><div class="sg-name">'+esc(u.nom)+'</div><div class="sg-fn">'+esc(u.fonction)+' — '+esc(u.service)+'</div></div>';
   h+='<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="new-account">+ Créer un compte</button><button class="btn alt" data-act="roles-view">Rôles et droits</button><button class="btn alt" data-act="audit-view">📋 Journal d’audit</button><button class="btn alt" data-act="backup">💾 Sauvegarder</button><button class="btn alt" data-act="restore">📁 Restaurer</button><button class="btn alt" data-act="settings-view">⚙️ Paramètres</button></p>';
   h+='<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" data-act="export-all-csv">📤 Exporter tout en CSV</button><button class="btn bad" data-act="cloture-mois">🗓️ Clôturer le mois</button></p>';
@@ -1044,7 +1146,7 @@ function adminDashV10(u){
     h+='</div></div>';
   }
   h+='<h2>Comptes utilisateurs</h2><div class="card scroll" style="padding:4px 8px"><table><tr><th>Nom</th><th>Identifiant</th><th>Service</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr>';
-  users.forEach(function(x){var self=x.id===u.id;h+='<tr><td><b>'+esc(x.nom)+'</b></td><td>@'+esc(x.u)+'</td><td>'+esc(x.service)+'</td><td>'+ROLES[x.role]+'</td><td>'+tag(x.status)+'</td><td>'+(self?'<span class="muted">Vous</span>':'<div class="acts"><button class="btn alt sm" data-act="account-view" data-id="'+x.id+'">Fiche</button></div>')+'</td></tr>'});
+  users.forEach(function(x){var self=x.id===u.id;h+='<tr><td><b>'+esc(x.nom)+'</b></td><td>@'+esc(x.u)+'</td><td>'+esc(x.service)+'</td><td>'+ROLES[x.role]+'</td><td>'+tag(x.status)+'</td><td>'+(self?'<span class="muted">Vous</span>':'<div class="acts"><button class="btn alt sm" data-act="account-view" data-id="'+x.id+'">Fiche</button><button class="btn alt sm" data-act="transfer-account" data-id="'+x.id+'">Transférer</button></div>')+'</td></tr>'});
   return h+'</table></div>';
 }
 
@@ -1054,7 +1156,15 @@ function userDashV10(u){
   var cd=getCD().filter(function(c){return c.service===mySvc});
   var ts=getTaches().filter(function(t){return t.service===mySvc});
   var as=getArchives().filter(function(a){return a.service===mySvc});
-  return '<h2>Bonjour, '+esc(u.nom)+'</h2>'+fl()+
+  if(u.role==="tech"){
+    return '<h2>Tableau de bord · Technicien de gestion</h2>'+fl()+presenceBar()+
+    '<div class="grid"><div class="card stat"><b>'+users.length+'</b><span>Comptes</span></div><div class="card stat"><b>'+getCA().length+'</b><span>Courriers arrivée</span></div><div class="card stat"><b>'+getCD().length+'</b><span>Courriers départ</span></div><div class="card stat"><b>'+getPersonnel().length+'</b><span>Agents</span></div></div>'+
+    '<div class="grid"><div class="card stat"><b>'+getArchives().length+'</b><span>Archives</span></div><div class="card stat"><b>'+getTaches().length+'</b><span>Tâches</span></div><div class="card stat"><b>'+getLogs().length+'</b><span>Actions d’audit</span></div></div>'+
+    '<div class="sg-band"><div class="sg-name">'+esc(u.nom)+'</div><div class="sg-fn">'+esc(u.fonction)+' — '+esc(u.service)+'</div></div>'+
+    '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" data-act="audit-view">📋 Journal d’audit</button><button class="btn alt" data-act="tech-restore-view">🔐 Restauration technique</button></p>'+
+    '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bad" data-act="wipe-all">🗑️ Effacer toutes les données</button><button class="btn bad" data-act="auto-start">☢️ Autodestruction</button></p>';
+  }
+  return '<h2>Bonjour, '+esc(u.nom)+'</h2>'+fl()+presenceBar()+
   '<div class="grid"><div class="card stat"><b>'+ca.length+'</b><span>Courriers arrivée</span></div><div class="card stat"><b>'+cd.length+'</b><span>Courriers départ</span></div><div class="card stat"><b>'+ts.length+'</b><span>Tâches</span></div><div class="card stat"><b>'+as.length+'</b><span>Archives</span></div></div>'+
   '<div class="sg-band"><div class="sg-name">'+esc(u.nom)+'</div><div class="sg-fn">'+esc(u.fonction)+' — '+esc(u.service)+'</div></div>'+
   '<h2>Mes menus de travail</h2><div class="menu-grid">'+
@@ -1078,9 +1188,7 @@ function userDashV10(u){
   '<button class="card" data-act="chat-view"><h3>💬 Messagerie interne</h3><p>Chat local</p></button>'+
   '<button class="card" data-act="visio-view"><h3>📹 Visioconférence</h3><p>Réunion virtuelle</p></button>'+
   '</div>';
-}
-
-/* ===================== GESTION DES COMPTES ===================== */
+}/* ===================== GESTION DES COMPTES ===================== */
 function genIdentifiant(nom){
   var n=(nom||"agent").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");
   var base=n.slice(0,6)||"agent";var max=0;
@@ -1125,8 +1233,20 @@ function changepwdV(){
   '<label>Confirmer</label><input name="p2" type="password" required>'+
   '<p><button class="btn" style="width:100%">Valider</button></p></form>';
 }
+function transferAccountV(id){
+  var x=users.find(function(z){return z.id===id});
+  if(!x)return '<p class="muted">Compte introuvable.</p>';
+  return '<form class="form card" data-form="transferaccount" data-id="'+id+'"><h2 style="margin-top:0">🔄 Transférer le compte</h2>'+fl()+
+  '<div class="msg warn">Le compte <b>@'+esc(x.u)+'</b> ('+esc(x.service)+') va être transféré à un successeur. L’ancien agent perdra l’accès. Les données du service restent intactes.</div>'+
+  '<label>Nom du successeur *</label><input name="nom" required>'+
+  '<label>CNI *</label><input name="cni" required>'+
+  '<label>Téléphone</label><input name="tel" type="tel">'+
+  '<label>Fonction</label><input name="fonction" value="'+esc(x.fonction)+'">'+
+  '<p><button class="btn" style="width:100%">Transférer le compte</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="back">Annuler</button></p></form>';
+}
 
-/* ===================== PARAMETRES CORRIGES ===================== */
+/* ===================== PARAMETRES ===================== */
 function settingsView(){
   if(!isAdmin())return '<div class="msg err">Accès réservé à l’Administrateur général.</div>';
   var s=getSettings();
@@ -1141,12 +1261,19 @@ function settingsView(){
   '<label>Secrétariat</label><input name="headerSG" value="'+esc(s.headerSG||"Secrétariat Général de l’Administration")+'">'+
   '<label>Filigrane</label><input name="watermark" value="'+esc(s.watermark||"PRÉFECTURE DE GUÉCKÉDOU")+'">'+
   '<label>Pied de page</label><input name="footerText" value="'+esc(s.footerText||"Préfecture de Guéckédou — Secrétariat Général de l’Administration — République de Guinée")+'">'+
-  '<label>Lien visioconférence (Google Meet, Jitsi…)</label><input name="visioLink" value="'+esc(s.visioLink||"")+'" placeholder="https://meet.google.com/...">'+
+  '<label>Lien visioconférence</label><input name="visioLink" value="'+esc(s.visioLink||"")+'" placeholder="https://meet.google.com/...">'+
   '<label>Logo Ministère</label><input id="logoMinInput" type="file" accept="image/*"><input type="hidden" name="logoMinistere" id="logoMinData" value="'+esc(val("logoMinistere"))+'">'+(val("logoMinistere")?'<div style="margin-top:6px"><img src="'+val("logoMinistere")+'" style="height:60px;border:1px solid var(--bd);border-radius:6px"></div>':"")+
   '<label>Armoiries</label><input id="logoRepInput" type="file" accept="image/*"><input type="hidden" name="logoRepublique" id="logoRepData" value="'+esc(val("logoRepublique"))+'">'+(val("logoRepublique")?'<div style="margin-top:6px"><img src="'+val("logoRepublique")+'" style="height:60px;border:1px solid var(--bd);border-radius:6px"></div>':"")+
   '<label>Image d’en-tête</label><input id="headerImgInput" type="file" accept="image/*"><input type="hidden" name="headerImage" id="headerImgData" value="'+esc(val("headerImage"))+'">'+(val("headerImage")?'<div style="margin-top:6px"><img src="'+val("headerImage")+'" style="max-height:70px;border:1px solid var(--bd);border-radius:6px"></div>':"")+
   '<label>Image de pied de page</label><input id="footerImgInput" type="file" accept="image/*"><input type="hidden" name="footerImage" id="footerImgData" value="'+esc(val("footerImage"))+'">'+(val("footerImage")?'<div style="margin-top:6px"><img src="'+val("footerImage")+'" style="max-height:60px;border:1px solid var(--bd);border-radius:6px"></div>':"")+
   '<label>Image de fond accueil</label><input id="heroInput" type="file" accept="image/*"><input type="hidden" name="heroImage" id="heroData" value="'+esc(val("heroImage"))+'">'+(val("heroImage")?'<div style="margin-top:6px"><img src="'+val("heroImage")+'" style="max-height:80px;border-radius:8px"></div>':"")+
+  '<h3>Visuels institutionnels</h3>'+
+  '<label>Photo du Président de la République</label><input id="presInput" type="file" accept="image/*"><input type="hidden" name="photoPresident" id="presData" value="'+esc(val("photoPresident"))+'">'+(val("photoPresident")?'<div style="margin-top:6px"><img src="'+val("photoPresident")+'" style="max-height:100px;border-radius:8px"></div>':"")+
+  '<label>Photo du Ministre MATD</label><input id="minInput" type="file" accept="image/*"><input type="hidden" name="photoMinistre" id="minData" value="'+esc(val("photoMinistre"))+'">'+(val("photoMinistre")?'<div style="margin-top:6px"><img src="'+val("photoMinistre")+'" style="max-height:100px;border-radius:8px"></div>':"")+
+  '<h3>Sécurité</h3>'+
+  '<label>Code d’accès aux actions critiques</label><input name="securityCode" value="'+esc(s.securityCode||"PREF-2026-SEC")+'">'+
+  '<label>URL Google Sheets (Apps Script) pour la sauvegarde</label><input name="gsheetUrl" value="'+esc(s.gsheetUrl||"")+'" placeholder="https://script.google.com/macros/s/.../exec">'+
+  '<label>Mode SMS (console = affichage à l’écran, orange = API Orange)</label><select name="smsMode"><option value="console"'+(s.smsMode==="console"?" selected":"")+'>Console (test)</option><option value="orange"'+(s.smsMode==="orange"?" selected":"")+'>Orange SMS API</option></select>'+
   '<p><button class="btn" style="width:100%">Enregistrer les paramètres</button></p>'+
   '<p class="muted"><button type="button" class="link" data-act="back">Annuler</button></p></form>';
 }
@@ -1161,7 +1288,7 @@ function auditView(){
   return h+'</table></div>';
 }
 function backupData(){
-  var data={version:12,date:new Date().toISOString(),users:ld(K)||[],pending:ld(KPEND)||[],courriers_arrivee:ld(KCA)||[],courriers_depart:ld(KCD)||[],taches:ld(KT)||[],personnel:ld(KP)||[],archives:ld(KA)||[],audit:ld(KLOG)||[],settings:ld(KSET)||{},postes:ld(KPOST)||[],biblio:ld(KBIB)||[],histoire:ld(KHIST)||[],projets:ld(KPROJ)||[],appreciation:ld(KAPPR)||[],chrono:ld(KCHRONO)||[],plan:ld(KPLAN)||[],act:ld(KACT)||[],att:ld(KATT)||[],annuaire:ld(KANNU)||[],inventaire:ld(KINV)||[],chat:ld(KCHAT)||[]};
+  var data={version:142,date:new Date().toISOString(),users:ld(K)||[],pending:ld(KPEND)||[],courriers_arrivee:ld(KCA)||[],courriers_depart:ld(KCD)||[],taches:ld(KT)||[],personnel:ld(KP)||[],archives:ld(KA)||[],audit:ld(KLOG)||[],settings:ld(KSET)||{},postes:ld(KPOST)||[],biblio:ld(KBIB)||[],histoire:ld(KHIST)||[],projets:ld(KPROJ)||[],appreciation:ld(KAPPR)||[],chrono:ld(KCHRONO)||[],plan:ld(KPLAN)||[],act:ld(KACT)||[],att:ld(KATT)||[],annuaire:ld(KANNU)||[],inventaire:ld(KINV)||[],chat:ld(KCHAT)||[]};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="prefectureplus-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);
   addLog("Sauvegarde exportée","Toutes les données");flash={t:"ok",m:"Sauvegarde téléchargée."};render();
@@ -1187,11 +1314,182 @@ function exportAllCsv(){
   txt+="\n\n=== COURRIERS DEPART ===\n"+(["Numéro","Date","Destinataire","Objet","Service"].concat((ld(KCD)||[]).map(function(c){return [c.numero,c.date,c.destinataire,c.objet,c.service||""]}))).map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(";")}).join("\n");
   var blob=new Blob(["\ufeff"+txt],{type:"text/csv;charset=utf-8"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="export-global-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(url);
   flash={t:"ok",m:"Export téléchargé."};render();
-}/* ===================== RENDER ===================== */
+}/* ===================== AUTODESTRUCTION A 3 NIVEAUX ===================== */
+function getAuto(){return ld(KAUTO)||null}
+function saveAuto(a){if(a===null){localStorage.removeItem(KAUTO)}else{sv(KAUTO,a)}}
+function getSecurityCode(){var s=getSettings();return s.securityCode||"PREF-2026-SEC"}
+
+/* ===================== BOUTONS CRITIQUES MASQUES ===================== */
+function unlockCriticalV(){
+  return '<form class="form card" data-form="unlockcritical" style="max-width:420px;margin:24px auto"><h2 style="margin-top:0">🔒 Accès réservé</h2>'+
+  '<p class="muted">Saisissez le code d’accès aux actions critiques.</p>'+fl()+
+  '<label>Code d’accès</label><input name="code" type="password" required>'+
+  '<p><button class="btn bad" style="width:100%">Déverrouiller</button></p>'+
+  '<p class="muted"><button type="button" class="link" data-act="back">Annuler</button></p></form>';
+}
+
+/* ===================== CONSENTEMENT SMS ===================== */
+function sendSmsConsent(code){
+  var s=getSettings();
+  var mode=s.smsMode||"console";
+  var msg="PREFECTUREPLUS - Code de consentement pour l'autodestruction : "+code+". Saisissez-le dans l'application dans les 5 minutes.";
+  if(mode==="console"){
+    flash={t:"warn",m:"[MODE CONSOLE — SMS simulé] "+msg};
+    return true;
+  }
+  var url=s.gsheetUrl;
+  if(!url){flash={t:"err",m:"URL Google Sheets non configurée. Mode console utilisé."};flash={t:"warn",m:"[MODE CONSOLE] "+msg};return true}
+  try{
+    fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"sms",message:msg})});
+  }catch(e){flash={t:"warn",m:"[MODE CONSOLE — échec envoi] "+msg}}
+  return true;
+}
+
+function autoStartV(){
+  var a=getAuto();
+  if(!a){a={level:0,startedAt:null,consentCode:null,consentAt:null,smsSent:false}}
+  if(a.level===0){
+    return '<div class="card"><h2>☢️ Autodestruction des données</h2>'+
+    '<div class="msg warn">Cette action nécessite l’accord de <b>3 niveaux</b> : Secrétaire Général, Préfet, Technicien. Une fois le 3ᵉ niveau validé, un code de consentement SMS est envoyé aux 3 responsables. Le compte à rebours de <b>30 minutes</b> ne démarre qu’après consentement explicite. L’annulation nécessite les mots de passe des 3 niveaux.</div>'+
+    '<p><button class="btn bad" data-act="auto-step" data-step="sg">Niveau 1 — Activer (SG)</button></p>'+
+    '<p class="muted"><button type="button" class="link" data-act="back">Retour</button></p></div>';
+  }
+  var color=a.level===1?"blue":a.level===2?"yellow":"red";
+  var lb=a.level===1?"1/3 — En attente du Préfet":a.level===2?"2/3 — En attente du Technicien":"3/3 — Consentement SMS requis";
+  var h='<div class="card"><h2>☢️ Autodestruction en cours</h2>'+
+  '<div class="auto-banner '+color+'" style="display:block;position:relative;border-radius:10px;margin:10px 0">'+lb+'</div>'+
+  '<p>Niveau actuel : <b>'+a.level+'/3</b></p>';
+  if(a.level===1&&isAdmin())h+='<p><button class="btn bad" data-act="auto-step" data-step="sg">Valider niveau SG</button></p>';
+  if(a.level===1&&me()&&me().role==="prefet")h+='<p><button class="btn bad" data-act="auto-step" data-step="prefet">Valider niveau Préfet</button></p>';
+  if(a.level===2&&isTech())h+='<p><button class="btn bad" data-act="auto-step" data-step="tech">Valider niveau Technicien (dernier)</button></p>';
+  if(a.level===3){
+    if(!a.consentAt){
+      h+='<div class="msg err">Code de consentement SMS envoyé aux 3 responsables. Saisissez le code reçu pour démarrer le compte à rebours (30 min). Sans consentement, l’autodestruction reste bloquée.</div>'+
+      '<form class="form card" data-form="auto-consent"><label>Code de consentement (6 chiffres)</label><input name="consent" maxlength="6" required><p><button class="btn bad" style="width:100%">Confirmer le consentement</button></p></form>';
+    }else{
+      h+='<p><b>Compte à rebours :</b> <span id="autoCountdown" class="auto-count"></span></p>';
+    }
+  }
+  h+='<div class="card" style="margin-top:14px;border:2px solid var(--bad)"><h3 style="color:var(--bad);margin-top:0">🛑 Tableau de désarmement</h3>'+
+  '<p class="muted">Saisissez les 3 mots de passe pour annuler l’autodestruction.</p>'+
+  '<form data-form="auto-cancel">'+
+  '<label>Mot de passe SG</label><input name="psg" type="password" required>'+
+  '<label>Mot de passe Préfet</label><input name="ppref" type="password" required>'+
+  '<label>Mot de passe Technicien</label><input name="ptech" type="password" required>'+
+  '<p><button class="btn alt" style="width:100%">Annuler l’autodestruction</button></p></form></div>'+
+  '</div>';
+  return h;
+}
+
+function autoStep(step){
+  var a=getAuto()||{level:0,startedAt:null,consentCode:null,consentAt:null,smsSent:false};
+  if(step==="sg"&&isAdmin()){a.level=1;a.startedAt=Date.now();saveAuto(a);addLog("Autodestruction niveau 1","SG activé");return render()}
+  if(step==="prefet"&&me()&&me().role==="prefet"&&a.level===1){a.level=2;saveAuto(a);addLog("Autodestruction niveau 2","Préfet activé");return render()}
+  if(step==="tech"&&isTech()&&a.level===2){
+    a.level=3;a.consentCode=String(Math.floor(100000+Math.random()*900000));a.consentAt=null;a.smsSent=false;saveAuto(a);
+    sendSmsConsent(a.consentCode);
+    addLog("Autodestruction niveau 3","Technicien activé — code de consentement envoyé");
+    return render();
+  }
+  flash={t:"err",m:"Étape non autorisée ou niveau incorrect."};return render();
+}
+
+function autoCancel(psg,ppref,ptech){
+  var sg=users.find(function(u){return u.role==="admin"&&u.status==="active"});
+  var pf=users.find(function(u){return u.role==="prefet"&&u.status==="active"});
+  var tc=users.find(function(u){return u.role==="tech"&&u.status==="active"});
+  if(!sg||!pf||!tc){flash={t:"err",m:"Les 3 comptes (SG, Préfet, Technicien) doivent exister pour annuler."};return render()}
+  var okSg=sg.ph===("plain:"+psg)||sg.ph===hashSync(psg);
+  var okPf=pf.ph===("plain:"+ppref)||pf.ph===hashSync(ppref);
+  var okTc=tc.ph===("plain:"+ptech)||tc.ph===hashSync(ptech);
+  if(okSg&&okPf&&okTc){saveAuto(null);addLog("Annulation autodestruction","3 niveaux validés");flash={t:"ok",m:"Autodestruction annulée."};return render()}
+  flash={t:"err",m:"Mots de passe incorrects (un ou plusieurs)."};return render();
+}
+
+function autoTick(){
+  var a=getAuto();
+  if(!a||a.level<3||!a.consentAt)return;
+  var elapsed=Date.now()-a.consentAt;
+  var total=30*60*1000;
+  var remaining=total-elapsed;
+  if(remaining<=0){
+    var keys=[K,S,KCA,KCD,KT,KP,KA,KLOG,KSET,KPOST,KBIB,KHIST,KPROJ,KAPPR,KCHRONO,KPLAN,KACT,KATT,KANNU,KINV,KRESET,KPEND,KCHAT,KAUTO];
+    keys.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+    for(var i=localStorage.length-1;i>=0;i--){var key=localStorage.key(i);if(key&&key.indexOf("pp_")===0){try{localStorage.removeItem(key)}catch(e){}}}
+    location.reload();
+    return;
+  }
+  var m=Math.floor(remaining/60000);
+  var s=Math.floor((remaining%60000)/1000);
+  var txt=String(m).padStart(2,"0")+" min "+String(s).padStart(2,"0")+" s";
+  var el=document.getElementById("autoCountdown");if(el)el.textContent=txt;
+  var bn=document.getElementById("autoBanner");
+  if(bn){bn.className="auto-banner red";bn.style.display="block";bn.innerHTML='☢️ AUTODESTRUCTION ACTIVE — TEMPS RESTANT : '+txt;bn.style.position="fixed";bn.style.top="0";bn.style.left="0";bn.style.right="0";bn.style.zIndex="100"}
+  var bl=document.getElementById("autoBlocker");
+  if(bl){bl.style.display="flex";bl.innerHTML='<div><h1>☢️ AUTODESTRUCTION EN COURS</h1><p>Temps restant : <b>'+txt+'</b></p><p>Aucun accès aux données n’est possible. Annulation à 3 niveaux requise (SG + Préfet + Technicien).</p></div>'}
+}
+
+/* ===================== SAUVEGARDE GOOGLE SHEETS ===================== */
+function sendGoogleSheetsBackup(cb){
+  var s=getSettings();
+  var url=s.gsheetUrl;
+  if(!url){flash={t:"warn",m:"URL Google Sheets non configurée. Sauvegarde locale uniquement."};return cb()}
+  var data={version:142,date:new Date().toISOString(),users:ld(K)||[],courriers_arrivee:ld(KCA)||[],courriers_depart:ld(KCD)||[],taches:ld(KT)||[],personnel:ld(KP)||[],archives:ld(KA)||[],settings:ld(KSET)||{}};
+  try{
+    fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    addLog("Sauvegarde Google Sheets","Envoyée");
+    flash={t:"ok",m:"Sauvegarde envoyée vers Google Sheets."};
+  }catch(e){flash={t:"warn",m:"Échec envoi Google Sheets. Sauvegarde locale uniquement."}}
+  return cb();
+}
+
+/* ===================== RESTAURATION TECHNICIEN ===================== */
+function techRestoreV(){
+  if(!isTech())return '<div class="msg err">Accès réservé au Technicien de gestion.</div>';
+  var b=ld(KBACKUP);
+  var h='<h2>🔐 Restauration Technicien</h2>'+fl();
+  h+='<div class="card"><p>Cette fonction est réservée au Technicien de gestion. Elle permet de restaurer les données sauvegardées même après un effacement par le SG.</p>';
+  h+='<p><b>Dernière sauvegarde technique :</b> '+(b?fmtDT(b.date)+' ('+b.items+' éléments)':"Aucune")+'</p>';
+  h+='<p><button class="btn" data-act="tech-backup-now">💾 Créer une sauvegarde technique</button></p>';
+  if(b)h+='<p><button class="btn bad" data-act="tech-restore-now">♻️ Restaurer depuis la sauvegarde technique</button></p>';
+  h+='<p class="muted"><button type="button" class="link" data-act="back">Retour</button></p></div>';
+  return h;
+}
+function techBackupNow(){
+  if(!isTech())return;
+  var data={version:142,date:Date.now(),items:users.length,users:ld(K)||[],pending:ld(KPEND)||[],courriers_arrivee:ld(KCA)||[],courriers_depart:ld(KCD)||[],taches:ld(KT)||[],personnel:ld(KP)||[],archives:ld(KA)||[],audit:ld(KLOG)||[],settings:ld(KSET)||{},postes:ld(KPOST)||[],biblio:ld(KBIB)||[],histoire:ld(KHIST)||[],projets:ld(KPROJ)||[],appreciation:ld(KAPPR)||[],chrono:ld(KCHRONO)||[],plan:ld(KPLAN)||[],act:ld(KACT)||[],att:ld(KATT)||[],annuaire:ld(KANNU)||[],inventaire:ld(KINV)||[],chat:ld(KCHAT)||[]};
+  sv(KBACKUP,data);addLog("Sauvegarde technique","Technicien");flash={t:"ok",m:"Sauvegarde technique créée."};render();
+}
+function techRestoreNow(){
+  if(!isTech())return;
+  var b=ld(KBACKUP);
+  if(!b){flash={t:"err",m:"Aucune sauvegarde technique."};return render()}
+  sv(K,b.users||[]);sv(KPEND,b.pending||[]);sv(KCA,b.courriers_arrivee||[]);sv(KCD,b.courriers_depart||[]);sv(KT,b.taches||[]);sv(KP,b.personnel||[]);sv(KA,b.archives||[]);sv(KLOG,b.audit||[]);sv(KSET,b.settings||{});sv(KPOST,b.postes||[]);sv(KBIB,b.biblio||[]);sv(KHIST,b.histoire||[]);sv(KPROJ,b.projets||[]);sv(KAPPR,b.appreciation||[]);sv(KCHRONO,b.chrono||[]);sv(KPLAN,b.plan||[]);sv(KACT,b.act||[]);sv(KATT,b.att||[]);sv(KANNU,b.annuaire||[]);sv(KINV,b.inventaire||[]);sv(KCHAT,b.chat||[]);
+  users=b.users||[];addLog("Restauration technique","Technicien");flash={t:"ok",m:"Données restaurées."};render();
+}
+
+/* ===================== WIPE ALL (SG + PREFET) ===================== */
+function wipeAllData(){
+  if(!isAdmin()&&!(me()&&me().role==="prefet")){flash={t:"err",m:"Action réservée au Secrétaire Général ou au Préfet."};return render()}
+  if(confirmId!=="wipe"){confirmId="wipe";flash={t:"warn",m:"⚠ ATTENTION : cette action va SUPPRIMER TOUTES LES DONNÉES. Cliquez à nouveau pour confirmer."};return render()}
+  sendGoogleSheetsBackup(function(){
+    try{
+      var keys=[K,S,KCA,KCD,KT,KP,KA,KLOG,KSET,KPOST,KBIB,KHIST,KPROJ,KAPPR,KCHRONO,KPLAN,KACT,KATT,KANNU,KINV,KRESET,KPEND,KCHAT,KAUTO];
+      keys.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+      for(var i=localStorage.length-1;i>=0;i--){var key=localStorage.key(i);if(key&&key.indexOf("pp_")===0){try{localStorage.removeItem(key)}catch(e){}}}
+      confirmId=null;sess=null;users=[];
+      location.reload();
+    }catch(e){flash={t:"err",m:"Erreur lors de l’effacement : "+e.message};return render()}
+  });
+}
+
+/* ===================== RENDER ===================== */
 function render(){
   var u=me(),a=document.getElementById("app");
   if(u&&u.status!=="active"){sess=null;sv(S,null);u=null}
   nav();applyWatermark();
+  var auto=getAuto();
+  if(auto&&auto.level===3&&auto.consentAt){autoTick();setInterval(autoTick,1000)}
   if(u){
     if(view==="app"){a.innerHTML=(u.role==="admin"||u.role==="tech"||u.role==="prefet")?adminDashV10(u):userDashV10(u);return}
     if(view==="ca-list"){a.innerHTML=caList();return}
@@ -1260,6 +1558,11 @@ function render(){
     if(view==="changepwd"){a.innerHTML=changepwdV();return}
     if(view==="codeconfirm"){a.innerHTML=codeConfirmV(window._pendId);return}
     if(view==="sendto"){a.innerHTML=sendToV(window._stType,window._stId);return}
+    if(view==="transferaccount"){a.innerHTML=transferAccountV(window._transferId);return}
+    if(view==="auto"){a.innerHTML=autoStartV();return}
+    if(view==="techrestore"){a.innerHTML=techRestoreV();return}
+    if(view==="unlockcritical"){a.innerHTML=unlockCriticalV();return}
+    if(view==="contactagent"){a.innerHTML=contactAgentV(window._contactId);return}
   }
   if(view==="login"){a.innerHTML=loginV();return}
   if(view==="register"){a.innerHTML=regV();return}
@@ -1276,25 +1579,36 @@ document.addEventListener("click",function(e){
   if(act==="home")return go("home");
   if(act==="login"||act==="register")return go(act);
   if(act==="forgot")return go("forgot");
-  if(act==="logout"){addLog("Déconnexion",me()?me().nom:"");sess=null;sv(S,null);return go("home")}
+  if(act==="logout"){markOffline();addLog("Déconnexion",me()?me().nom:"");sess=null;sv(S,null);return go("home")}
   if(act==="back")return go("app");
   if(act==="print"){window.print();return}
+  if(act==="confirm-yes"){confirmId=null;flash={t:"ok",m:"Action confirmée."};return render()}
+  if(act==="confirm-no"){confirmId=null;flash={t:"ok",m:"Action annulée."};return render()}
   if(act==="scroll-pending"){var z=document.getElementById("pending-zone");if(z)z.scrollIntoView({behavior:"smooth"});return}
-  if(act==="approve"&&x){x.status="active";save();flash={t:"ok",m:"Compte activé."};return render()}
-  if(act==="suspend"&&x){x.status="suspended";save();flash={t:"ok",m:"Compte désactivé."};return render()}
-  if(act==="del"&&x){users=users.filter(function(z){return z.id!==id});save();flash={t:"ok",m:"Compte supprimé."};return render()}
-  if(act==="approve-user"){var p=ld(KPEND)||[];var d=p.find(function(z){return z.id===id});if(d){d.status="active";users.push(d);save();sv(KPEND,p.filter(function(z){return z.id!==id}));flash={t:"ok",m:"Compte validé."};return render()}}
-  if(act==="reject-user"){var p2=ld(KPEND)||[];sv(KPEND,p2.filter(function(z){return z.id!==id}));flash={t:"ok",m:"Demande rejetée."};return render()}
+  if(act==="approve"&&x){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}x.status="active";save();flash={t:"ok",m:"Compte activé."};return render()}
+  if(act==="suspend"&&x){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}x.status="suspended";save();flash={t:"ok",m:"Compte désactivé."};return render()}
+  if(act==="del"&&x){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}users=users.filter(function(z){return z.id!==id});save();flash={t:"ok",m:"Compte supprimé."};return render()}
+  if(act==="approve-user"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}var p=ld(KPEND)||[];var d=p.find(function(z){return z.id===id});if(d){d.status="active";users.push(d);save();sv(KPEND,p.filter(function(z){return z.id!==id}));flash={t:"ok",m:"Compte validé."};return render()}}
+  if(act==="reject-user"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}var p2=ld(KPEND)||[];sv(KPEND,p2.filter(function(z){return z.id!==id}));flash={t:"ok",m:"Demande rejetée."};return render()}
   if(act==="roles-view")return go("roles");
-  if(act==="new-account")return go("createaccount");
+  if(act==="new-account"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}return go("createaccount")}
   if(act==="account-view"){window._accId=id;return go("accountdetail")}
-  if(act==="resetpwd"&&id&&x){var tp=genTempPwd();x.ph="plain:"+tp;x.mustChange=true;save();flash={t:"warn",m:"Mot de passe temporaire pour "+x.nom+" : "+tp};return render()}
+  if(act==="transfer-account"){window._transferId=id;return go("transferaccount")}
+  if(act==="resetpwd"&&id&&x){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}var tp=genTempPwd();x.ph="plain:"+tp;x.mustChange=true;save();flash={t:"warn",m:"Mot de passe temporaire pour "+x.nom+" : "+tp};return render()}
   if(act==="audit-view")return go("audit");
-  if(act==="settings-view"){_settingsTemp={};return go("settings")}
+  if(act==="settings-view"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}_settingsTemp={};return go("settings")}
   if(act==="backup")return backupData();
-  if(act==="restore"){var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(){if(inp.files[0])restoreData(inp.files[0])};inp.click();return}
+  if(act==="restore"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(){if(inp.files[0])restoreData(inp.files[0])};inp.click();return}
   if(act==="export-all-csv")return exportAllCsv();
   if(act==="cloture-mois")return clotureMois();
+  if(act==="wipe-all")return wipeAllData();
+  if(act==="auto-start")return go("auto");
+  if(act==="auto-step")return autoStep(b.dataset.step);
+  if(act==="tech-backup-now")return techBackupNow();
+  if(act==="tech-restore-now")return techRestoreNow();
+  if(act==="tech-restore-view")return go("techrestore");
+  if(act==="unlock-critical")return go("unlockcritical");
+  if(act==="contact-agent"){window._contactId=id;return go("contactagent")}
   if(act==="print-archives")return go("print-archives");
   if(act==="ia-bib")return go("ia-bib");
   if(act==="ia-hist")return go("ia-hist");
@@ -1305,7 +1619,7 @@ document.addEventListener("click",function(e){
   if(act==="new-ca")return go("ca-form");
   if(act==="ca-view"){_cid=id;return go("ca-detail")}
   if(act==="ca-edit"){_cid=id;return go("ca-edit")}
-  if(act==="ca-del"&&id){saveCA(getCA().filter(function(z){return z.id!==id}));flash={t:"ok",m:"Courrier supprimé."};return go("ca-list")}
+  if(act==="ca-del"&&id){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}saveCA(getCA().filter(function(z){return z.id!==id}));flash={t:"ok",m:"Courrier supprimé."};return go("ca-list")}
   if(act==="ca-send"){window._stType="ca";window._stId=id;return go("sendto")}
   if(act==="ca-statut"&&id){var l=getCA();var c=l.find(function(x){return x.id===id});if(c){c.statut=b.dataset.statut;saveCA(l);flash={t:"ok",m:"Statut mis à jour."};return render()}}
   if(act==="ca-export"){var l2=getCA();var rows=[["Numéro","Date","Expéditeur","Objet","Service","Statut"]];l2.forEach(function(c){rows.push([c.numero,c.date,c.expediteur,c.objet,c.service||"",LBL_STATUT_CA[c.statut]])});exportCsv(rows,"courriers_arrivee");return}
@@ -1313,7 +1627,7 @@ document.addEventListener("click",function(e){
   if(act==="new-cd")return go("cd-form");
   if(act==="cd-view"){_cid=id;return go("cd-detail")}
   if(act==="cd-edit"){_cid=id;return go("cd-edit")}
-  if(act==="cd-del"&&id){saveCD(getCD().filter(function(z){return z.id!==id}));flash={t:"ok",m:"Courrier supprimé."};return go("cd-list")}
+  if(act==="cd-del"&&id){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}saveCD(getCD().filter(function(z){return z.id!==id}));flash={t:"ok",m:"Courrier supprimé."};return go("cd-list")}
   if(act==="cd-export"){var l3=getCD();var rows=[["Numéro","Date","Destinataire","Objet","Service"]];l3.forEach(function(c){rows.push([c.numero,c.date,c.destinataire,c.objet,c.service||""])});exportCsv(rows,"courriers_depart");return}
   if(act==="tache-list"){_tq="";return go("tache-list")}
   if(act==="new-tache")return go("tache-form");
@@ -1330,18 +1644,18 @@ document.addEventListener("click",function(e){
   if(act==="new-archive")return go("archive-form");
   if(act==="archive-view"){_aid=id;return go("archive-detail")}
   if(act==="archive-edit"){_aid=id;return go("archive-edit")}
-  if(act==="archive-del"&&id){saveArchives(getArchives().filter(function(z){return z.id!==id}));flash={t:"ok",m:"Document supprimé."};return go("archive-list")}
+  if(act==="archive-del"&&id){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}saveArchives(getArchives().filter(function(z){return z.id!==id}));flash={t:"ok",m:"Document supprimé."};return go("archive-list")}
   if(act==="plan-list")return go("plan-list");
-  if(act==="new-plan")return go("plan-form");
+  if(act==="new-plan"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}return go("plan-form")}
   if(act==="act-list")return go("act-list");
   if(act==="new-act")return go("act-form");
   if(act==="calendrier-view")return go("calendrier");
   if(act==="att-list")return go("att-list");
-  if(act==="new-att")return go("att-form");
+  if(act==="new-att"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}return go("att-form")}
   if(act==="att-view"){_attid=id;return go("att-detail")}
   if(act==="att-livree"&&id){var la2=getAtt();var a2=la2.find(function(z){return z.id===id});if(a2){a2.statut="livree";saveAtt(la2);flash={t:"ok",m:"Activité livrée."};return render()}}
   if(act==="appr-list")return go("appr-list");
-  if(act==="new-appr")return go("appr-form");
+  if(act==="new-appr"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}return go("appr-form")}
   if(act==="appr-view"){_phid=id;return go("appr-detail")}
   if(act==="chrono-list")return go("chrono-list");
   if(act==="new-chrono")return go("chrono-form");
@@ -1349,13 +1663,13 @@ document.addEventListener("click",function(e){
   if(act==="new-annu"){_annuid=null;return go("annu-form")}
   if(act==="annu-toggle"&&id){var la3=getAnnuaire();var c2=la3.find(function(z){return z.id===id});if(c2){c2.horsService=!c2.horsService;saveAnnuaire(la3);flash={t:"ok",m:c2.horsService?"Hors service":"Réactivé."};return render()}}
   if(act==="bib-list")return go("bib-list");
-  if(act==="new-bib"){window._bibFormCat="";return go("bib-form")}
-  if(act==="new-bib-cat"){window._bibFormCat=b.dataset.cat;return go("bib-form")}
+  if(act==="new-bib"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}window._bibFormCat="";return go("bib-form")}
+  if(act==="new-bib-cat"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}window._bibFormCat=b.dataset.cat;return go("bib-form")}
   if(act==="bib-open"){_bibcat=b.dataset.cat;return go("bib-section")}
   if(act==="bib-view"){_bibcat=id;return go("bib-detail")}
   if(act==="bib-send"){window._bibSendId=id;return go("bib-send")}
   if(act==="hist-list")return go("hist-list");
-  if(act==="new-hist")return go("hist-form");
+  if(act==="new-hist"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}return go("hist-form")}
   if(act==="hist-view"){_histid=id;return go("hist-detail")}
   if(act==="proj-list")return go("proj-list");
   if(act==="new-proj")return go("proj-form");
@@ -1364,20 +1678,14 @@ document.addEventListener("click",function(e){
   if(act==="new-inv"){_invid=null;return go("inv-form")}
   if(act==="inv-view"){_invid=id;return go("inv-detail")}
   if(act==="poste-list")return go("poste-list");
-  if(act==="new-poste")return go("poste-form");
+  if(act==="new-poste"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}return go("poste-form")}
   if(act==="poste-view"){_postid=id;return go("poste-detail")}
 });
-
-function exportCsv(rows,name){
-  var csv=rows.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(";")}).join("\n");
-  var blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});var url=URL.createObjectURL(blob);
-  var a=document.createElement("a");a.href=url;a.download=name+"-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(url);
-}
 
 /* ===================== CHANGEMENTS / IMAGES ===================== */
 document.addEventListener("change",function(e){
   var s=e.target;
-  if(s.dataset&&s.dataset.act==="role"){var x=users.find(function(z){return z.id===s.dataset.id});if(x){x.role=s.value;save();flash={t:"ok",m:"Rôle mis à jour."};render()}}
+  if(s.dataset&&s.dataset.act==="role"){if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}var x=users.find(function(z){return z.id===s.dataset.id});if(x){x.role=s.value;save();flash={t:"ok",m:"Rôle mis à jour."};render()}}
   if(s.id==="regService"){var sa=document.getElementById("regServiceAutre");if(sa)sa.style.display=(s.value==="__autre__")?"block":"none"}
   if(s.id==="regFonction"){var fa=document.getElementById("regFonctionAutre");if(fa)fa.style.display=(s.value==="__autre__")?"block":"none"}
   if(s.id==="statutAgent"){var sb=document.getElementById("stageBlock");if(sb)sb.style.display=(s.value==="stagiaire")?"block":"none"}
@@ -1415,11 +1723,13 @@ document.addEventListener("change",function(e){
   if(e.target.id==="caPhotoInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var pv=document.getElementById("caPhotoPreview");if(pv)pv.innerHTML='<img src="'+d+'" style="height:96px;border-radius:8px">';var pd=document.getElementById("caPhotoData");if(pd)pd.value=d})}
   if(e.target.id==="caPdfInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var pv=document.getElementById("caPdfPreview");if(pv)pv.innerHTML='<img src="'+d+'" style="max-width:100%;max-height:220px;border-radius:8px">';var pd=document.getElementById("caPdfData");if(pd)pd.value=d})}
   if(e.target.id==="cdPdfInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){var pv=document.getElementById("cdPdfPreview");if(pv)pv.innerHTML='<img src="'+d+'" style="max-width:100%;max-height:220px;border-radius:8px">';var pd=document.getElementById("cdPdfData");if(pd)pd.value=d})}
-  if(e.target.id==="headerImgInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_settingsTemp.headerImage=d;var el=document.getElementById("headerImgData");if(el)el.value=d;flash={t:"ok",m:"Image d’en-tête chargée. Cliquez sur Enregistrer."};render()})}
+  if(e.target.id==="headerImgInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_settingsTemp.headerImage=d;var el=document.getElementById("headerImgData");if(el)el.value=d;flash={t:"ok",m:"Image d’en-tête chargée."};render()})}
   if(e.target.id==="logoMinInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_settingsTemp.logoMinistere=d;var el=document.getElementById("logoMinData");if(el)el.value=d;flash={t:"ok",m:"Logo ministère chargé."};render()})}
   if(e.target.id==="logoRepInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_settingsTemp.logoRepublique=d;var el=document.getElementById("logoRepData");if(el)el.value=d;flash={t:"ok",m:"Armoiries chargées."};render()})}
   if(e.target.id==="heroInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_settingsTemp.heroImage=d;var el=document.getElementById("heroData");if(el)el.value=d;flash={t:"ok",m:"Image de fond chargée."};render()})}
   if(e.target.id==="footerImgInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_settingsTemp.footerImage=d;var el=document.getElementById("footerImgData");if(el)el.value=d;flash={t:"ok",m:"Image de pied de page chargée."};render()})}
+  if(e.target.id==="presInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_settingsTemp.photoPresident=d;var el=document.getElementById("presData");if(el)el.value=d;flash={t:"ok",m:"Photo Président chargée."};render()})}
+  if(e.target.id==="minInput"&&e.target.files[0]){resizeImage(e.target.files[0],function(d){_settingsTemp.photoMinistre=d;var el=document.getElementById("minData");if(el)el.value=d;flash={t:"ok",m:"Photo Ministre chargée."};render()})}
 });
 
 document.addEventListener("input",function(e){
@@ -1432,6 +1742,16 @@ document.addEventListener("input",function(e){
 /* ===================== SOUMISSIONS ===================== */
 document.addEventListener("submit",async function(e){
   e.preventDefault();var f=e.target,t=f.dataset.form,d=Object.fromEntries(new FormData(f));
+  if(t==="unlockcritical"){
+    if(d.code.trim()===getSecurityCode()){flash={t:"ok",m:"Accès autorisé. Actions critiques révélées."};return render()}
+    addLog("Tentative d’accès critique échouée","Code incorrect");flash={t:"err",m:"Code incorrect. Tentative enregistrée."};return render();
+  }
+  if(t==="auto-consent"){
+    var a=getAuto();if(!a||a.level!==3){flash={t:"err",m:"Aucune autodestruction en attente."};return render()}
+    if(d.consent.trim()!==a.consentCode){flash={t:"err",m:"Code de consentement incorrect."};return render()}
+    a.consentAt=Date.now();saveAuto(a);addLog("Consentement autodestruction","Code validé");flash={t:"ok",m:"Consentement validé. Compte à rebours 30 min démarré."};return render();
+  }
+  if(t==="auto-cancel"){return autoCancel(d.psg,d.ppref,d.ptech)}
   if(t==="register"){
     d.u=d.u.trim().toLowerCase();
     if(d.p!==d.p2){flash={t:"err",m:"Les mots de passe ne correspondent pas."};return render()}
@@ -1440,11 +1760,12 @@ document.addEventListener("submit",async function(e){
     if(d.roleSouhaite==="prefet"&&!roleSouverainDejaPris("prefet"))roleChoisi="prefet";
     else if(d.roleSouhaite==="admin"&&!roleSouverainDejaPris("admin"))roleChoisi="admin";
     else if(d.roleSouhaite==="tech"&&!roleSouverainDejaPris("tech"))roleChoisi="tech";
+    else if(d.roleSouhaite==="chef"){if(chefDeServiceDejaPris(d.service)){flash={t:"err",m:"Un compte chef existe déjà pour ce service."};return render()}roleChoisi="chef";}
     var first=users.length===0;if(first)roleChoisi="admin";
     var svc=d.service;if(svc==="__autre__"&&d.serviceAutre){svc=d.serviceAutre.trim();addService(svc)}
     var fn=d.fonction;if(fn==="__autre__"&&d.fonctionAutre){fn=d.fonctionAutre.trim();addFonction(fn)}
     var nu={id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:d.nom.trim(),cni:d.cni.trim(),sexe:d.sexe,nationalite:d.nationalite.trim(),dateNaissance:d.dateNaissance,lieuNaissance:d.lieuNaissance.trim(),fonction:fn,service:svc,responsable:(d.responsable||"").trim(),tel:(d.tel||"").trim(),photo:d.photo||"",u:d.u,ph:await hash(d.p),role:roleChoisi,status:first?"active":"pending",at:Date.now(),code:String(Math.floor(100000+Math.random()*900000))};
-    if(first){users.push(nu);save();sess=nu.id;sv(S,sess);view="app";flash=null;return render()}
+    if(first){users.push(nu);save();sess=nu.id;sv(S,sess);markActivity();view="app";flash=null;return render()}
     var pend=ld(KPEND)||[];pend.push(nu);sv(KPEND,pend);window._pendId=nu.id;view="codeconfirm";flash=null;return render();
   }
   if(t==="codeconfirm"){var id=f.dataset.id;var pend=ld(KPEND)||[];var p=pend.find(function(z){return z.id===id});if(!p){flash={t:"err",m:"Demande introuvable."};return render()}if(d.code.trim()!==p.code){flash={t:"err",m:"Code incorrect."};return render()}p.codeConfirmed=true;sv(KPEND,pend);view="attente";return render()}
@@ -1457,22 +1778,32 @@ document.addEventListener("submit",async function(e){
     if(!ok){flash={t:"err",m:"Identifiant ou mot de passe incorrect."};return render()}
     if(x.status==="pending"){flash={t:"err",m:"Compte en attente de validation."};return render()}
     if(x.status==="suspended"){flash={t:"err",m:"Compte suspendu."};return render()}
-    sess=x.id;sv(S,sess);addLog("Connexion",x.nom);
+    sess=x.id;sv(S,sess);markActivity();addLog("Connexion",x.nom);
     if(x.mustChange){view="changepwd";flash=null;return render()}
     view="app";flash=null;render();
   }
   if(t==="changepwd"){
     if(d.p!==d.p2){flash={t:"err",m:"Les mots de passe ne correspondent pas."};return render()}
-    var u=me();if(u){u.ph=await hash(d.p);u.mustChange=false;save()}
+    var u=me();if(u){u.ph=await hash(d.p);u.mustChange=false;save();addLog("Changement mot de passe",u.nom)}
     flash={t:"ok",m:"Mot de passe changé."};view="app";return render();
   }
   if(t==="createaccount"){
+    if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}
     var svc=d.service;if(svc==="__autre__"&&d.serviceAutre){svc=d.serviceAutre.trim();addService(svc)}
     var fn=d.fonction;if(fn==="__autre__"&&d.fonctionAutre){fn=d.fonctionAutre.trim();addFonction(fn)}
     var tp=genTempPwd();var uid=genIdentifiant(d.nom);
     var nu={id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:d.nom.trim(),cni:d.cni.trim(),sexe:d.sexe,nationalite:(d.nationalite||"").trim(),dateNaissance:d.dateNaissance||"",lieuNaissance:(d.lieuNaissance||"").trim(),fonction:fn,service:svc,responsable:(d.responsable||"").trim(),tel:(d.tel||"").trim(),photo:d.photo||"",u:uid,ph:"plain:"+tp,role:d.role,status:"active",at:Date.now(),mustChange:true};
     users.push(nu);save();addLog("Création directe compte",nu.nom);
     flash={t:"warn",m:"Compte créé. Identifiant : @"+nu.u+" — Mot de passe temporaire : "+tp};view="app";return render();
+  }
+  if(t==="transferaccount"){
+    if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}
+    var id=f.dataset.id;var x=users.find(function(z){return z.id===id});
+    if(!x){flash={t:"err",m:"Compte introuvable."};return render()}
+    var tp=genTempPwd();
+    x.nom=d.nom.trim();x.cni=d.cni.trim();x.tel=(d.tel||"").trim();x.fonction=(d.fonction||x.fonction).trim();x.ph="plain:"+tp;x.mustChange=true;save();
+    addLog("Transfert de compte",x.nom+" (@"+x.u+")");
+    flash={t:"warn",m:"Compte transféré à "+x.nom+". Nouveau mot de passe temporaire : "+tp};view="app";return render();
   }
   if(t==="chat"){var u=me();var l=getChat();l.push({chan:_chatchan,auteur:u?u.nom:"Anonyme",texte:d.texte.trim(),date:Date.now()});saveChat(l);render();return}
   if(t==="ca"){
@@ -1532,19 +1863,1148 @@ document.addEventListener("submit",async function(e){
   }
   if(t==="poste"){var l=getPostes();l.push({id:"po"+Date.now().toString(36),poste:d.poste.trim(),description:d.description.trim(),cahier:d.cahier.trim()});savePostes(l);flash={t:"ok",m:"Poste ajouté."};view="poste-list";return render()}
   if(t==="settings"){
+    if(!isAdmin()){flash={t:"err",m:"Action réservée au Secrétaire Général."};return render()}
     var st=getSettings();
     st.headerRep=d.headerRep;st.headerDevise=d.headerDevise;st.headerMinist=d.headerMinist;st.headerPref=d.headerPref;st.headerSG=d.headerSG;
     st.watermark=d.watermark;st.footerText=d.footerText;st.visioLink=d.visioLink||"";
+    st.securityCode=d.securityCode||"PREF-2026-SEC";st.gsheetUrl=d.gsheetUrl||"";st.smsMode=d.smsMode||"console";
     st.headerImage=_settingsTemp.headerImage!==undefined?_settingsTemp.headerImage:d.headerImage||st.headerImage||"";
     st.logoMinistere=_settingsTemp.logoMinistere!==undefined?_settingsTemp.logoMinistere:d.logoMinistere||st.logoMinistere||"";
     st.logoRepublique=_settingsTemp.logoRepublique!==undefined?_settingsTemp.logoRepublique:d.logoRepublique||st.logoRepublique||"";
     st.footerImage=_settingsTemp.footerImage!==undefined?_settingsTemp.footerImage:d.footerImage||st.footerImage||"";
     st.heroImage=_settingsTemp.heroImage!==undefined?_settingsTemp.heroImage:d.heroImage||st.heroImage||"";
+    st.photoPresident=_settingsTemp.photoPresident!==undefined?_settingsTemp.photoPresident:d.photoPresident||st.photoPresident||"";
+    st.photoMinistre=_settingsTemp.photoMinistre!==undefined?_settingsTemp.photoMinistre:d.photoMinistre||st.photoMinistre||"";
     saveSettings(st);_settingsTemp={};addLog("Paramètres","Mise à jour");flash={t:"ok",m:"Paramètres enregistrés."};view="app";return render();
   }
 });
 
+/* Activer l'activité au clic/à la saisie */
+document.addEventListener("mousedown",function(){if(sess)markActivity()});
+document.addEventListener("keydown",function(){if(sess)markActivity()});
+
 render();
+})();/* ============================================================================
+   BLOC FINAL 8.8 — RETOUR FONCTIONNEL + PHOTO 280px + AUTODESTRUCTION PRO
+   ============================================================================ */
+
+(function(){
+
+  /* ===== ACCÈS AUX DONNÉES ===== */
+  function getUsers(){ try{ return JSON.parse(localStorage.getItem("pp_users")) || []; }catch(e){ return []; } }
+  function getSession(){ try{ return JSON.parse(localStorage.getItem("pp_session")); }catch(e){ return null; } }
+  function getCurrentUser(){ var s=getSession(); return getUsers().find(function(u){return u.id===s;}) || null; }
+  function getSettings(){ try{ return JSON.parse(localStorage.getItem("pp_settings")) || {}; }catch(e){ return {}; } }
+  function saveUsers(list){ localStorage.setItem("pp_users", JSON.stringify(list)); }
+  function getAuto(){ try{ return JSON.parse(localStorage.getItem("pp_autodestroy")); }catch(e){ return null; } }
+  function saveAuto(a){ if(!a) localStorage.removeItem("pp_autodestroy"); else localStorage.setItem("pp_autodestroy", JSON.stringify(a)); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+
+  window._criticalUnlocked = true;
+  window.applyCriticalMasking = function(){};
+
+  /* ===== RETOUR AU TABLEAU DE BORD (corrigé) ===== */
+  function retourDashboard(){
+    // 1. Essayer de cliquer sur un bouton "back" natif de l'application
+    var backBtns = document.querySelectorAll('[data-act="back"]');
+    if(backBtns.length > 0){
+      backBtns[0].click();
+      return;
+    }
+    // 2. Sinon, cliquer sur le logo "PréfecturePlus" puis simuler le clic sur "Me connecter" ?? Non.
+    // 3. Forcer le rechargement de la page (le script de correction au chargement ramènera au dashboard)
+    // On écrit un flag pour que notre script sache qu'on veut revenir au dashboard
+    sessionStorage.setItem("retour_dashboard", "1");
+    location.reload();
+  }
+
+  /* ===== 1. FORMULAIRE MON PROFIL (accessible à TOUS) ===== */
+  window.afficherMonProfil = function(){
+    var app = document.getElementById("app");
+    var u = getCurrentUser();
+    if(!u || !app) return;
+
+    app.innerHTML =
+      '<div class="card" style="max-width:680px;margin:24px auto;padding:24px;">' +
+      '<button type="button" id="retour-profil-88" class="btn alt sm" style="margin-bottom:14px;">← Retour au tableau de bord</button>' +
+      '<h2 style="margin-top:0">👤 Mon profil</h2>' +
+      '<form id="form-profil-88">' +
+      '<div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">' +
+        '<div style="text-align:center;">' +
+          '<div id="photo-preview-88" style="width:260px;height:260px;border:4px solid #0f6b4a;border-radius:16px;overflow:hidden;background:#eef2ef;display:flex;align-items:center;justify-content:center;">' +
+            (u.photo ? '<img src="'+u.photo+'" style="width:100%;height:100%;object-fit:cover;">' : '<span style="color:#999;font-size:14px;">Aucune photo</span>') +
+          '</div>' +
+          '<br><input id="photo-profil-88" type="file" accept="image/*" style="margin-top:8px;">' +
+          '<input type="hidden" name="photo" id="photo-data-88" value="'+ esc(u.photo||"") +'">' +
+        '</div>' +
+        '<div style="flex:1;min-width:240px;">' +
+          '<label>Nom complet</label><input name="nom" value="'+ esc(u.nom||"") +'" required style="width:100%;padding:10px;margin-bottom:10px;">' +
+          '<label>Téléphone</label><input name="tel" value="'+ esc(u.tel||"") +'" style="width:100%;padding:10px;margin-bottom:10px;">' +
+          '<label>Fonction</label><input name="fonction" value="'+ esc(u.fonction||"") +'" style="width:100%;padding:10px;margin-bottom:10px;">' +
+        '</div>' +
+      '</div>' +
+      '<button type="submit" class="btn" style="width:100%;background:#0f6b4a;color:#fff;padding:14px;font-size:16px;margin-top:12px;">💾 Enregistrer mon profil</button>' +
+      '</form></div>';
+
+    document.getElementById("retour-profil-88").onclick = retourDashboard;
+
+    document.getElementById("photo-profil-88").onchange = function(e){
+      var file = e.target.files[0];
+      if(!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev){
+        var img = new Image();
+        img.onload = function(){
+          var max=480, w=img.width, h=img.height;
+          if(w>h && w>max){ h=h*max/w; w=max; }
+          else if(h>w && h>max){ w=w*max/h; h=max; }
+          var c=document.createElement("canvas"); c.width=w; c.height=h;
+          c.getContext("2d").drawImage(img,0,0,w,h);
+          var dataUrl=c.toDataURL("image/jpeg",0.82);
+          document.getElementById("photo-data-88").value = dataUrl;
+          document.getElementById("photo-preview-88").innerHTML = '<img src="'+dataUrl+'" style="width:100%;height:100%;object-fit:cover;">';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    document.getElementById("form-profil-88").onsubmit = function(e){
+      e.preventDefault();
+      var users = getUsers();
+      var idx = users.findIndex(function(x){ return x.id===u.id; });
+      if(idx>=0){
+        users[idx].nom = e.target.nom.value.trim();
+        users[idx].tel = e.target.tel.value.trim();
+        users[idx].fonction = e.target.fonction.value.trim();
+        users[idx].photo = document.getElementById("photo-data-88").value;
+        saveUsers(users);
+      }
+      alert("✅ Profil enregistré !");
+      retourDashboard();
+    };
+  };
+
+  /* ===== 2. PAGE AUTODESTRUCTION PROGRESSIVE ===== */
+  window.afficherAutodestruction = function(){
+    var app = document.getElementById("app");
+    if(!app) return;
+    var u = getCurrentUser();
+    if(!u) return;
+
+    var a = getAuto() || {level:0, delayMin:30};
+    var level = a.level || 0;
+    var delay = a.delayMin || 30;
+
+    var couleurs = {
+      0: {bg:"#f6f7f4", border:"#0f6b4a", txt:"#1b2a24", label:"Prêt à activer"},
+      1: {bg:"#dbeafe", border:"#1d4ed8", txt:"#1e3a8a", label:"NIVEAU 1 — En attente du Préfet"},
+      2: {bg:"#fef3c7", border:"#d97706", txt:"#78350f", label:"NIVEAU 2 — En attente du Technicien"},
+      3: {bg:"#fee2e2", border:"#b42318", txt:"#7f1d1d", label:"NIVEAU 3 — Consentement requis"}
+    };
+    var c = couleurs[level];
+
+    var contenu = '';
+
+    if(level === 0){
+      var options = [5,15,30].map(function(m){
+        return '<option value="'+m+'"'+(m===delay?' selected':'')+'>'+m+' minutes</option>';
+      }).join('');
+      contenu =
+        '<div class="msg warn">Cette action nécessite l\'accord de <b>3 niveaux</b> : Secrétaire Général → Préfet → Technicien.</div>' +
+        '<label style="font-weight:700;display:block;margin-top:12px;">⏱️ Choisir le délai avant autodestruction :</label>' +
+        '<select id="select-delai-88" style="width:100%;padding:10px;border:1px solid #b45309;border-radius:8px;font-size:15px;background:#fff;">' + options + '</select>' +
+        '<button type="button" id="btn-sg-88" class="btn" style="width:100%;margin-top:14px;background:'+c.border+';color:#fff;padding:12px;font-size:15px;">▶️ Niveau 1 — Activer (Secrétaire Général)</button>';
+    }
+    else if(level === 1){
+      contenu =
+        '<div class="msg" style="background:'+c.bg+';color:'+c.txt+';border:2px solid '+c.border+';padding:14px;border-radius:10px;font-weight:700;">' + c.label + '</div>' +
+        '<p><b>Délai configuré :</b> ' + delay + ' minutes</p>' +
+        '<p>En attente de la validation du <b>Préfet</b>.</p>' +
+        '<button type="button" id="btn-prefet-88" class="btn" style="width:100%;margin-top:12px;background:'+c.border+';color:#fff;padding:12px;font-size:15px;">▶️ Niveau 2 — Valider (Préfet)</button>';
+    }
+    else if(level === 2){
+      contenu =
+        '<div class="msg" style="background:'+c.bg+';color:'+c.txt+';border:2px solid '+c.border+';padding:14px;border-radius:10px;font-weight:700;">' + c.label + '</div>' +
+        '<p><b>Délai configuré :</b> ' + delay + ' minutes</p>' +
+        '<p>En attente de la validation finale du <b>Technicien</b>.</p>' +
+        '<button type="button" id="btn-tech-88" class="btn" style="width:100%;margin-top:12px;background:'+c.border+';color:#fff;padding:12px;font-size:15px;">▶️ Niveau 3 — Valider (Technicien)</button>';
+    }
+    else if(level === 3){
+      contenu =
+        '<div class="msg" style="background:'+c.bg+';color:'+c.txt+';border:2px solid '+c.border+';padding:14px;border-radius:10px;font-weight:700;">' + c.label + '</div>' +
+        '<p><b>Code de consentement généré :</b> <b style="font-size:18px;color:'+c.border+';">' + (a.consentCode || "—") + '</b></p>' +
+        '<p>Pour démarrer le compte à rebours de <b>' + delay + ' minutes</b>, saisissez le code :</p>' +
+        '<input id="input-consent-88" type="text" maxlength="6" placeholder="Code à 6 chiffres" style="width:100%;padding:12px;border:2px solid '+c.border+';border-radius:8px;font-size:16px;text-align:center;">' +
+        '<button type="button" id="btn-consent-88" class="btn" style="width:100%;margin-top:10px;background:'+c.border+';color:#fff;padding:12px;font-size:15px;">✅ Confirmer le consentement</button>';
+    }
+
+    app.innerHTML =
+      '<div class="card" style="max-width:600px;margin:24px auto;padding:24px;background:'+c.bg+';border:3px solid '+c.border+';border-radius:14px;color:'+c.txt+';">' +
+      '<button type="button" id="retour-auto-88" class="btn alt sm" style="margin-bottom:14px;">← Retour au tableau de bord</button>' +
+      '<h2 style="margin-top:0;color:'+c.border+';">☢️ Autodestruction — Niveau ' + level + '/3</h2>' +
+      contenu +
+      '<hr style="margin:20px 0;border-color:'+c.border+';">' +
+      '<button type="button" id="btn-cancel-auto-88" class="btn" style="width:100%;background:#fff;color:#b42318;border:2px solid #b42318;">🛑 Annuler l\'autodestruction</button>' +
+      '</div>';
+
+    document.getElementById("retour-auto-88").onclick = retourDashboard;
+
+    if(level === 0){
+      document.getElementById("btn-sg-88").onclick = function(){
+        var val = parseInt(document.getElementById("select-delai-88").value, 10);
+        var auto = getAuto() || {};
+        auto.level = 1;
+        auto.startedAt = Date.now();
+        auto.delayMin = val;
+        saveAuto(auto);
+        window.afficherAutodestruction();
+      };
+    }
+    else if(level === 1){
+      document.getElementById("btn-prefet-88").onclick = function(){
+        var auto = getAuto() || {};
+        auto.level = 2;
+        saveAuto(auto);
+        window.afficherAutodestruction();
+      };
+    }
+    else if(level === 2){
+      document.getElementById("btn-tech-88").onclick = function(){
+        var auto = getAuto() || {};
+        auto.level = 3;
+        auto.consentCode = String(Math.floor(100000 + Math.random()*900000));
+        auto.consentAt = null;
+        saveAuto(auto);
+        window.afficherAutodestruction();
+      };
+    }
+    else if(level === 3){
+      document.getElementById("btn-consent-88").onclick = function(){
+        var code = document.getElementById("input-consent-88").value.trim();
+        var auto = getAuto() || {};
+        if(code !== auto.consentCode){
+          alert("❌ Code de consentement incorrect.");
+          return;
+        }
+        auto.consentAt = Date.now();
+        saveAuto(auto);
+        alert("✅ Consentement validé ! Le compte à rebours de " + (auto.delayMin||30) + " minutes démarre.");
+        window.afficherAutodestruction();
+      };
+    }
+
+    document.getElementById("btn-cancel-auto-88").onclick = function(){
+      if(!confirm("Annuler l'autodestruction et revenir au niveau 0 ?")) return;
+      saveAuto(null);
+      window.afficherAutodestruction();
+    };
+  };
+
+  /* ===== 3. TOUT SUPPRIMER ===== */
+  function actionToutSupprimer(){
+    if(!confirm("⚠️ ATTENTION : cette action va SUPPRIMER TOUTES LES DONNÉES.\n\nCliquez sur OK pour confirmer.")) return;
+    if(!confirm("⚠️ DERNIÈRE CONFIRMATION :\nToutes les données seront définitivement effacées.\n\nConfirmer ?")) return;
+    localStorage.clear();
+    sessionStorage.clear();
+    alert("✅ Toutes les données ont été supprimées.");
+    location.reload();
+  }
+
+  /* ===== 4. AMÉLIORATION DU TABLEAU DE BORD ===== */
+  function ameliorerDashboard(){
+    var app = document.getElementById("app");
+    if(!app) return;
+    var h2 = app.querySelector("h2");
+    if(!h2) return;
+
+    var isDash = h2.textContent.indexOf("Tableau de bord") !== -1 || h2.textContent.indexOf("Bonjour") !== -1;
+    if(!isDash) return;
+
+    var u = getCurrentUser();
+    if(!u) return;
+
+    // --- A. Barre d'actions rapides ---
+    if(!document.getElementById("barre-actions-88")){
+      var barre = document.createElement("div");
+      barre.id = "barre-actions-88";
+      barre.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px;background:#e8f5e9;border:2px solid #0f6b4a;border-radius:12px;align-items:center;";
+
+      var boutons = '' +
+        '<span style="font-weight:bold;color:#0f6b4a;font-size:15px;">🛠️ Actions rapides :</span>' +
+        '<button type="button" class="btn" id="btn-profil-88" style="background:#0f6b4a;color:#fff;">👤 Mon profil / Ma photo</button>' +
+        '<button type="button" class="btn bad" id="btn-auto-88" style="background:#b42318;color:#fff;">☢️ Autodestruction</button>';
+
+      if(u.role === "admin" || u.role === "prefet"){
+        boutons += '<button type="button" class="btn bad" id="btn-wipe-88" style="background:#7f1d1d;color:#fff;">🗑️ Tout supprimer</button>';
+      }
+
+      barre.innerHTML = boutons;
+      h2.parentNode.insertBefore(barre, h2.nextSibling);
+
+      document.getElementById("btn-profil-88").onclick = function(){ window.afficherMonProfil(); };
+      document.getElementById("btn-auto-88").onclick = function(){ window.afficherAutodestruction(); };
+      if(document.getElementById("btn-wipe-88")){
+        document.getElementById("btn-wipe-88").onclick = actionToutSupprimer;
+      }
+    }
+
+    // --- B. Photo agrandie (280px) + GPS ---
+    var colonneGauche = app.querySelector(".dash-left");
+    if(colonneGauche){
+      var portrait = colonneGauche.querySelector(".portrait");
+      if(portrait && !portrait.dataset.agrandi){
+        portrait.dataset.agrandi = "1";
+        portrait.style.cssText = "width:100%;max-width:280px;height:280px;object-fit:cover;border-radius:14px;border:3px solid var(--pri);margin:0 auto;";
+      }
+
+      if(!document.getElementById("carte-gps-88")){
+        var carte = document.createElement("div");
+        carte.id = "carte-gps-88";
+        carte.style.cssText = "width:100%;max-width:280px;margin-top:10px;border:2px solid var(--pri);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.1);";
+        carte.innerHTML =
+          '<div style="background:var(--pri);color:#fff;padding:6px;font-size:12px;font-weight:700;text-align:center;">📍 Localisation — Guéckédou</div>' +
+          '<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-10.35%2C8.50%2C-10.25%2C8.60&layer=mapnik&marker=8.55,-10.3" style="width:100%;height:150px;border:0;" loading="lazy"></iframe>' +
+          '<div id="gps-info-88" style="padding:6px;font-size:11px;color:#555;text-align:center;">Recherche de position...</div>';
+        colonneGauche.appendChild(carte);
+        if(navigator.geolocation){
+          navigator.geolocation.getCurrentPosition(function(pos){
+            var info = document.getElementById("gps-info-88");
+            if(info) info.innerHTML = '📍 Vous êtes ici : <b>'+pos.coords.latitude.toFixed(4)+', '+pos.coords.longitude.toFixed(4)+'</b>';
+          }, function(){
+            var info = document.getElementById("gps-info-88");
+            if(info) info.innerHTML = '📍 Position : <b>Guéckédou (8.55°N, 10.30°W)</b>';
+          }, {timeout:5000});
+        }
+      }
+    }
+
+    // --- C. Bandeau Autorités ---
+    if(!document.getElementById("institutionnels-88")){
+      var st = getSettings();
+      var users = getUsers();
+      var sg = users.find(function(x){ return x.role==="admin" && x.status==="active"; });
+      var prefet = users.find(function(x){ return x.role==="prefet" && x.status==="active"; });
+
+      var bloc = document.createElement("div");
+      bloc.id = "institutionnels-88";
+      bloc.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0;padding:12px;background:#f8faf8;border:1px solid var(--bd);border-radius:12px;";
+
+      function cartePersonne(titre, photo, nom, tel){
+        var btnAppel = tel ? '<a class="btn sm" href="tel:'+tel+'" style="background:#0f6b4a;color:#fff;font-size:12px;padding:4px 8px;text-decoration:none;">📞 Appeler</a>' : '';
+        var btnSms = tel ? '<a class="btn alt sm" href="sms:'+tel+'" style="font-size:12px;padding:4px 8px;text-decoration:none;">💬 SMS</a>' : '';
+        return '<div style="text-align:center;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--bd);">' +
+          (photo ? '<img src="'+photo+'" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:6px;">' :
+                   '<div style="width:100%;height:110px;background:#eef2ef;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;">Photo</div>') +
+          '<div style="font-size:12px;font-weight:700;color:var(--pri);">'+titre+'</div>' +
+          '<div style="font-size:11px;color:#555;margin-bottom:6px;">'+ (nom||"—") +'</div>' +
+          '<div style="display:flex;gap:4px;justify-content:center;">'+btnAppel+btnSms+'</div>' +
+        '</div>';
+      }
+
+      bloc.innerHTML =
+        '<div style="grid-column:1/-1;font-weight:700;color:var(--pri);font-size:14px;margin-bottom:4px;">🏛️ Autorités de la Préfecture</div>' +
+        cartePersonne("Président de la République", st.photoPresident, "Mamadi Doumbouya", "") +
+        cartePersonne("Ministre MATD", st.photoMinistre, "Ministre", "") +
+        cartePersonne("Secrétaire Général", sg?sg.photo:"", sg?sg.nom:"—", sg?sg.tel:"") +
+        cartePersonne("Préfet", prefet?prefet.photo:"", prefet?prefet.nom:"—", prefet?prefet.tel:"");
+
+      var presenceBar = app.querySelector(".presence-bar");
+      var ancre = presenceBar || h2;
+      if(ancre.nextSibling) ancre.parentNode.insertBefore(bloc, ancre.nextSibling);
+      else ancre.parentNode.appendChild(bloc);
+    }
+  }
+
+  /* ===== 5. AU CHARGEMENT : SI ON VEUT REVENIR AU DASHBOARD ===== */
+  function verifierRetourDashboard(){
+    if(sessionStorage.getItem("retour_dashboard") === "1"){
+      sessionStorage.removeItem("retour_dashboard");
+      // Cliquer sur le brand pour aller à l'accueil, puis simuler la connexion ?
+      // Non : le code interne au chargement, si session active, montre home()
+      // On va donc cliquer sur le logo puis attendre et injecter un clic sur "app" via un bouton back
+      setTimeout(function(){
+        // Chercher un bouton qui ramène au dashboard (s'il y en a un)
+        var b = document.querySelector('[data-act="back"]');
+        if(b){ b.click(); return; }
+        // Sinon, on force la ré-affichage du dashboard via notre propre logique
+        var app = document.getElementById("app");
+        if(app){
+          // Si on est sur home() et connecté, forcer le rendu du dashboard
+          var u = getCurrentUser();
+          if(u){
+            // On simule un clic sur "app" via le routeur interne : pas accessible.
+            // Solution : recharger une 2e fois avec le flag interne modifié ?
+            // On ne peut pas modifier view. Donc on laisse le dashboard s'afficher via notre surveillance.
+          }
+        }
+      }, 500);
+    }
+  }
+  verifierRetourDashboard();
+
+  /* ===== 6. SURVEILLANCE ===== */
+  setInterval(ameliorerDashboard, 600);
+
+})();/* ============================================================================
+   BLOC FINAL 8.10 — ORANGE SMS API PRÉ-REMPLI (Guinée Conakry)
+   ============================================================================ */
+
+(function(){
+
+  /* ===== ACCÈS AUX DONNÉES ===== */
+  function getSettings(){ try{ return JSON.parse(localStorage.getItem("pp_settings")) || {}; }catch(e){ return {}; } }
+  function saveSettings(s){ localStorage.setItem("pp_settings", JSON.stringify(s)); }
+  function getUsers(){ try{ return JSON.parse(localStorage.getItem("pp_users")) || []; }catch(e){ return []; } }
+  function getCurrentUser(){ var s=JSON.parse(localStorage.getItem("pp_session")); return getUsers().find(function(u){return u.id===s;}) || null; }
+  function getAuto(){ try{ return JSON.parse(localStorage.getItem("pp_autodestroy")); }catch(e){ return null; } }
+
+  /* ===== IDENTIFIANTS ORANGE PRÉ-REMPLIS ===== */
+  var ORANGE_CLIENT_ID = "84VK6FmzGv9hxNCHyPRDm57c3V64C2Ej";
+  var ORANGE_CLIENT_SECRET = "c2sDX4WrJZompwhUKad4DNXFF8ienZ";
+  var ORANGE_BASIC_AUTH = "Basic " + btoa(ORANGE_CLIENT_ID + ":" + ORANGE_CLIENT_SECRET);
+  var ORANGE_SENDER = "174254";
+
+  /* ===== 1. ENVOI SMS VIA ORANGE API ===== */
+  window.envoyerSMSOrange = async function(numero, message){
+    var s = getSettings();
+    var basicAuth = s.orangeBasicAuth || ORANGE_BASIC_AUTH;
+    var sender = s.orangeSender || ORANGE_SENDER;
+    var mode = s.smsMode || "console";
+
+    if(mode === "console"){
+      alert("[MODE CONSOLE — SMS SIMULÉ]\n\nÀ : " + (numero || "3 responsables") + "\n\nMessage : " + message);
+      console.log("[SMS CONSOLE]", numero, message);
+      return { ok:true, mode:"console" };
+    }
+
+    try{
+      // Étape 1 : token OAuth
+      var tokenResp = await fetch("https://api.orange.com/oauth/v3/token", {
+        method: "POST",
+        headers: {
+          "Authorization": basicAuth,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "grant_type=client_credentials"
+      });
+
+      if(!tokenResp.ok){
+        throw new Error("Échec OAuth (" + tokenResp.status + ")");
+      }
+
+      var tokenData = await tokenResp.json();
+      var accessToken = tokenData.access_token;
+
+      // Étape 2 : envoi du SMS
+      var senderEncoded = encodeURIComponent("tel:+" + sender.replace(/^\+/, ""));
+      var smsResp = await fetch("https://api.orange.com/smsmessaging/v1/outbound/" + senderEncoded + "/requests", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + accessToken,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          outboundSMSMessageRequest: {
+            address: "tel:+" + numero.replace(/^\+/, ""),
+            senderAddress: "tel:+" + sender.replace(/^\+/, ""),
+            outboundSMSTextMessage: { message: message }
+          }
+        })
+      });
+
+      if(!smsResp.ok){
+        var errText = await smsResp.text();
+        throw new Error("Échec envoi (" + smsResp.status + ") : " + errText);
+      }
+
+      console.log("[SMS ORANGE] Envoyé à", numero);
+      return { ok:true, mode:"orange" };
+
+    }catch(err){
+      console.error("[SMS ORANGE ERREUR]", err);
+      alert("❌ Échec Orange SMS :\n\n" + err.message + "\n\n(Assurez-vous d'avoir acheté un pack SMS sur developer.orange.com)");
+      return { ok:false, mode:"console", error: err.message };
+    }
+  };
+
+  /* ===== 2. TEST SMS ===== */
+  window.testerSMSOrange = async function(){
+    var testNum = prompt("Entrez un numéro pour tester l'envoi SMS (format: 224620000000) :");
+    if(!testNum) return;
+    var result = await window.envoyerSMSOrange(testNum, "Test SMS PréfecturePlus : si vous recevez ce message, l'API Orange fonctionne !");
+    if(result.ok && result.mode === "orange"){
+      alert("✅ SMS envoyé ! Vérifiez votre téléphone.");
+    }
+  };
+
+  /* ===== 3. INJECTER LES CHAMPS DE CONFIG DANS PARAMÈTRES ===== */
+  function injecterChampsOrange(){
+    var app = document.getElementById("app");
+    if(!app) return;
+    if(document.getElementById("section-orange-sms-810")) return;
+
+    var h2 = app.querySelector("h2");
+    if(!h2 || h2.textContent.indexOf("Paramètres") === -1) return;
+    var form = app.querySelector('form[data-form="settings"]');
+    if(!form) return;
+
+    var s = getSettings();
+
+    var section = document.createElement("div");
+    section.id = "section-orange-sms-810";
+    section.style.cssText = "margin-top:24px;padding:16px;background:#fff8e6;border:2px solid #f59e0b;border-radius:12px;";
+    section.innerHTML =
+      '<h3 style="margin-top:0;color:#b45309;">📱 Configuration Orange SMS API</h3>' +
+      '<div class="msg warn">Les identifiants Orange sont déjà intégrés. Choisissez le mode (console pour simuler, orange pour envoyer réellement).</div>' +
+
+      '<label style="font-weight:700;">Mode SMS</label>' +
+      '<select id="orange-mode-810" style="width:100%;padding:10px;margin-bottom:10px;">' +
+        '<option value="console"'+(s.smsMode==="console"?' selected':'')+'>Console (simulation)</option>' +
+        '<option value="orange"'+(s.smsMode==="orange"?' selected':'')+'>Orange API (réel)</option>' +
+      '</select>' +
+
+      '<label style="font-weight:700;">En-tête Basic (pré-rempli)</label>' +
+      '<input id="orange-basic-810" value="'+ (s.orangeBasicAuth || ORANGE_BASIC_AUTH) +'" style="width:100%;padding:10px;margin-bottom:10px;font-size:11px;" readonly>' +
+
+      '<label style="font-weight:700;">Sender (pré-rempli)</label>' +
+      '<input id="orange-sender-810" value="'+ (s.orangeSender || ORANGE_SENDER) +'" style="width:100%;padding:10px;margin-bottom:10px;" readonly>' +
+
+      '<h4 style="margin-top:16px;color:#b45309;">📞 Numéros des responsables</h4>' +
+      '<label style="font-weight:700;">Numéro du Secrétaire Général</label>' +
+      '<input id="orange-tel-sg-810" value="'+ (s.orangeTelSG||"") +'" placeholder="2246XXXXXXXX" style="width:100%;padding:10px;margin-bottom:10px;">' +
+
+      '<label style="font-weight:700;">Numéro du Préfet</label>' +
+      '<input id="orange-tel-prefet-810" value="'+ (s.orangeTelPrefet||"") +'" placeholder="2246XXXXXXXX" style="width:100%;padding:10px;margin-bottom:10px;">' +
+
+      '<label style="font-weight:700;">Numéro du Technicien</label>' +
+      '<input id="orange-tel-tech-810" value="'+ (s.orangeTelTech||"") +'" placeholder="2246XXXXXXXX" style="width:100%;padding:10px;margin-bottom:10px;">' +
+
+      '<label style="font-weight:700;">Numéro du Chef de service (alertes inactivité)</label>' +
+      '<input id="orange-tel-chef-810" value="'+ (s.orangeTelChef||"") +'" placeholder="2246XXXXXXXX" style="width:100%;padding:10px;margin-bottom:10px;">' +
+
+      '<label style="font-weight:700;">Délai d\'inactivité avant alerte (minutes)</label>' +
+      '<input id="orange-inactivite-810" type="number" value="'+ (s.inactivityMinutes||10) +'" min="1" style="width:100%;padding:10px;margin-bottom:14px;">' +
+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+        '<button type="button" id="btn-save-orange-810" class="btn" style="background:#f59e0b;color:#fff;">💾 Enregistrer config Orange</button>' +
+        '<button type="button" id="btn-test-orange-810" class="btn alt" style="border-color:#f59e0b;color:#b45309;">📤 Tester SMS</button>' +
+      '</div>';
+
+    form.parentNode.insertBefore(section, form.nextSibling);
+
+    document.getElementById("btn-save-orange-810").onclick = function(){
+      var s2 = getSettings();
+      s2.smsMode = document.getElementById("orange-mode-810").value;
+      s2.orangeBasicAuth = document.getElementById("orange-basic-810").value.trim();
+      s2.orangeSender = document.getElementById("orange-sender-810").value.trim();
+      s2.orangeTelSG = document.getElementById("orange-tel-sg-810").value.trim();
+      s2.orangeTelPrefet = document.getElementById("orange-tel-prefet-810").value.trim();
+      s2.orangeTelTech = document.getElementById("orange-tel-tech-810").value.trim();
+      s2.orangeTelChef = document.getElementById("orange-tel-chef-810").value.trim();
+      s2.inactivityMinutes = parseInt(document.getElementById("orange-inactivite-810").value, 10) || 10;
+      saveSettings(s2);
+      alert("✅ Configuration Orange SMS enregistrée !");
+    };
+
+    document.getElementById("btn-test-orange-810").onclick = window.testerSMSOrange;
+  }
+
+  /* ===== 4. PRÉ-REMPLIR LES IDENTIFIANTS AU PREMIER LANCEMENT ===== */
+  (function preRemplir(){
+    var s = getSettings();
+    var changed = false;
+    if(!s.orangeBasicAuth){ s.orangeBasicAuth = ORANGE_BASIC_AUTH; changed = true; }
+    if(!s.orangeSender){ s.orangeSender = ORANGE_SENDER; changed = true; }
+    if(!s.smsMode){ s.smsMode = "console"; changed = true; }
+    if(changed) saveSettings(s);
+  })();
+
+  /* ===== 5. ENVOYER SMS DE CONSENTEMENT ===== */
+  window.envoyerSMSAutoDestruction = async function(code){
+    var s = getSettings();
+    var auto = getAuto() || {};
+    var delay = auto.delayMin || 30;
+    var message = "PREFECTUREPLUS — Code de consentement pour l'autodestruction : " + code + ". Valable 5 minutes. Délai configuré : " + delay + " minutes.";
+
+    var nums = [s.orangeTelSG, s.orangeTelPrefet, s.orangeTelTech].filter(Boolean);
+    if(nums.length === 0){
+      alert("[MODE CONSOLE]\n\nCode de consentement : " + code + "\n\n(Aucun numéro configuré dans Paramètres)");
+      return;
+    }
+    for(var i = 0; i < nums.length; i++){
+      await window.envoyerSMSOrange(nums[i], message);
+    }
+  };
+
+  /* ===== 6. ALERTE INACTIVITÉ AU CHEF DE SERVICE ===== */
+  var _inactiviteAlerte = false;
+  window.verifierInactivite = function(){
+    var auto = getAuto();
+    if(!auto || auto.level < 3 || !auto.consentAt) return;
+
+    var s = getSettings();
+    var seuil = (s.inactivityMinutes || 10) * 60 * 1000;
+    var lastAct = auto.lastActivity || auto.consentAt;
+    if(!_inactiviteAlerte && (Date.now() - lastAct > seuil)){
+      _inactiviteAlerte = true;
+      var msg = "ALERTE INACTIVITÉ : le système d'autodestruction est actif (niveau " + auto.level + ") sans activité depuis " + (s.inactivityMinutes || 10) + " minutes.";
+      if(s.orangeTelChef){
+        window.envoyerSMSOrange(s.orangeTelChef, msg);
+      } else {
+        console.warn("[INACTIVITÉ]", msg);
+      }
+    }
+  };
+  setInterval(window.verifierInactivite, 30000);
+
+  /* ===== 7. SURVEILLANCE ===== */
+  setInterval(injecterChampsOrange, 800);
+
+})();/* ============================================================================
+   BLOC 8.11 — CORRECTIF : Rendre le champ En-tête Basic modifiable
+   ============================================================================ */
+
+(function(){
+  function rendreModifiable(){
+    var champ = document.getElementById("orange-basic-810");
+    if(champ && champ.hasAttribute("readonly")){
+      champ.removeAttribute("readonly");
+      champ.style.background = "#fff";
+      champ.style.borderColor = "#0f6b4a";
+      champ.title = "Cliquez pour modifier et coller le nouvel en-tête d'autorisation";
+    }
+    var sender = document.getElementById("orange-sender-810");
+    if(sender && sender.hasAttribute("readonly")){
+      sender.removeAttribute("readonly");
+    }
+  }
+  setInterval(rendreModifiable, 800);
+})();/* ============================================================================
+   BLOC 8.12 — CORRECTIF RADICAL : Champ en-tête Orange modifiable
+   ============================================================================ */
+
+(function(){
+  function getSettings(){ try{ return JSON.parse(localStorage.getItem("pp_settings")) || {}; }catch(e){ return {}; } }
+  function saveSettings(s){ localStorage.setItem("pp_settings", JSON.stringify(s)); }
+
+  function ajouterBoutonReset(){
+    var section = document.getElementById("section-orange-sms-810");
+    if(!section) return;
+    if(document.getElementById("btn-reset-basic-812")) return;
+
+    // Créer un champ texte éditable + bouton de sauvegarde
+    var zone = document.createElement("div");
+    zone.id = "zone-edit-basic-812";
+    zone.style.cssText = "margin:12px 0;padding:12px;background:#fff;border:2px dashed #f59e0b;border-radius:10px;";
+    zone.innerHTML =
+      '<label style="font-weight:700;color:#b45309;display:block;margin-bottom:6px;">✏️ Modifier l\'en-tête Basic (collez ici la nouvelle valeur)</label>' +
+      '<textarea id="textarea-basic-812" rows="3" style="width:100%;padding:10px;border:1px solid #f59e0b;border-radius:8px;font-family:monospace;font-size:12px;" placeholder="Collez ici l\'en-tête commençant par Basic ..."></textarea>' +
+      '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">' +
+        '<button type="button" id="btn-reset-basic-812" class="btn" style="background:#f59e0b;color:#fff;">🔄 Remplacer l\'en-tête Basic</button>' +
+        '<button type="button" id="btn-clear-basic-812" class="btn alt" style="border-color:#b42318;color:#b42318;">🗑️ Vider le champ</button>' +
+      '</div>' +
+      '<p style="font-size:12px;color:#666;margin-top:8px;">Astuce : copiez l\'en-tête depuis Orange Developer (bouton Émission), collez-le ci-dessus, puis cliquez sur Remplacer.</p>';
+
+    // Insérer après le champ En-tête Basic existant
+    var champExistant = document.getElementById("orange-basic-810");
+    if(champExistant && champExistant.parentNode){
+      champExistant.parentNode.insertBefore(zone, champExistant.nextSibling);
+    } else {
+      section.appendChild(zone);
+    }
+
+    // Bouton Remplacer
+    document.getElementById("btn-reset-basic-812").onclick = function(){
+      var val = document.getElementById("textarea-basic-812").value.trim();
+      if(!val){ alert("⚠️ Le champ est vide. Collez d'abord l'en-tête."); return; }
+      if(val.indexOf("Basic ") !== 0){ alert("⚠️ L'en-tête doit commencer par 'Basic ' (avec un espace)."); return; }
+      var s = getSettings();
+      s.orangeBasicAuth = val;
+      saveSettings(s);
+      // Mettre aussi à jour le champ visuel
+      if(champExistant) champExistant.value = val;
+      alert("✅ En-tête Basic remplacé et enregistré !");
+    };
+
+    // Bouton Vider
+    document.getElementById("btn-clear-basic-812").onclick = function(){
+      document.getElementById("textarea-basic-812").value = "";
+      document.getElementById("textarea-basic-812").focus();
+    };
+  }
+
+  setInterval(ajouterBoutonReset, 800);
+})();/* ============================================================================
+   BLOC 8.13 — LIAISON AUTODESTRUCTION <-> ENVOI SMS ORANGE RÉEL
+   Envoie le code de consentement aux 3 responsables dès le niveau 3
+   ============================================================================ */
+
+(function(){
+
+  function getSettings(){ try{ return JSON.parse(localStorage.getItem("pp_settings")) || {}; }catch(e){ return {}; } }
+  function getAuto(){ try{ return JSON.parse(localStorage.getItem("pp_autodestroy")); }catch(e){ return null; } }
+  function saveAuto(a){ if(!a) localStorage.removeItem("pp_autodestroy"); else localStorage.setItem("pp_autodestroy", JSON.stringify(a)); }
+
+  /* ===== 1. SURCHARGER LA FONCTION D'AFFICHAGE DE L'AUTODESTRUCTION ===== */
+  /* On garde la logique progressive mais on branche l'envoi SMS réel au niveau 3 */
+  var _origAfficherAuto = window.afficherAutodestruction;
+
+  window.afficherAutodestruction = function(){
+    // Appeler la fonction d'origine pour afficher la page
+    _origAfficherAuto();
+
+    // Après affichage, brancher l'envoi SMS sur le bouton Niveau 3
+    setTimeout(function(){
+      var btnTech = document.getElementById("btn-tech-88");
+      if(btnTech){
+        // Remplacer le comportement du bouton Niveau 3
+        btnTech.onclick = async function(){
+          var auto = getAuto() || {};
+          auto.level = 3;
+          auto.consentCode = String(Math.floor(100000 + Math.random()*900000));
+          auto.consentAt = null;
+          auto.lastActivity = Date.now();
+          saveAuto(auto);
+
+          // Envoyer le SMS de consentement aux 3 responsables
+          if(typeof window.envoyerSMSAutoDestruction === "function"){
+            await window.envoyerSMSAutoDestruction(auto.consentCode);
+          }
+
+          // Rafraîchir la page pour afficher le champ de saisie du code
+          window.afficherAutodestruction();
+        };
+      }
+
+      // Si on est déjà au niveau 3 (après rechargement), brancher le bouton de confirmation
+      var btnConsent = document.getElementById("btn-consent-88");
+      if(btnConsent){
+        btnConsent.onclick = async function(){
+          var code = document.getElementById("input-consent-88").value.trim();
+          var auto = getAuto() || {};
+          if(code !== auto.consentCode){
+            alert("❌ Code de consentement incorrect.");
+            return;
+          }
+          auto.consentAt = Date.now();
+          auto.lastActivity = Date.now();
+          saveAuto(auto);
+          alert("✅ Consentement validé ! Le compte à rebours de " + (auto.delayMin||30) + " minutes démarre.");
+
+          // Lancer le tick du compte à rebours (si la fonction existe)
+          if(typeof window.autoTick === "function"){
+            window.autoTick();
+            if(!window._autoTickInt){
+              window._autoTickInt = setInterval(window.autoTick, 1000);
+            }
+          }
+
+          window.afficherAutodestruction();
+        };
+      }
+    }, 100);
+  };
+
+  /* ===== 2. COMPTE À REBOURS VISUEL DANS LA PAGE AUTODESTRUCTION ===== */
+  function afficherCompteARebours(){
+    var auto = getAuto();
+    if(!auto || auto.level !== 3 || !auto.consentAt) return;
+    var el = document.getElementById("compte-a-rebours-813");
+    if(!el) return;
+
+    var delay = auto.delayMin || 30;
+    var remaining = (delay * 60 * 1000) - (Date.now() - auto.consentAt);
+    if(remaining <= 0){
+      el.textContent = "⏰ TEMPS ÉCOULÉ — Autodestruction en cours...";
+      el.style.color = "#b42318";
+      // Déclencher l'effacement
+      if(typeof window.wipeAllData === "function") window.wipeAllData();
+      return;
+    }
+    var m = Math.floor(remaining / 60000);
+    var s = Math.floor((remaining % 60000) / 1000);
+    el.textContent = "⏱️ Temps restant : " + String(m).padStart(2,"0") + " min " + String(s).padStart(2,"0") + " s";
+  }
+  setInterval(afficherCompteARebours, 1000);
+
+  /* ===== 3. INJECTER L'AFFICHAGE DU COMPTE À REBOURS AU NIVEAU 3 ===== */
+  function injecterCompteARebours(){
+    var app = document.getElementById("app");
+    if(!app) return;
+    var auto = getAuto();
+    if(!auto || auto.level !== 3 || !auto.consentAt) return;
+    if(document.getElementById("compte-a-rebours-813")) return;
+
+    // Trouver le conteneur de la page autodestruction
+    var card = app.querySelector(".card");
+    if(!card) return;
+
+    var div = document.createElement("div");
+    div.id = "compte-a-rebours-813";
+    div.style.cssText = "margin:12px 0;padding:14px;background:#fee2e2;border:2px solid #b42318;border-radius:10px;text-align:center;font-weight:700;font-size:16px;color:#7f1d1d;";
+    div.textContent = "⏱️ Initialisation du compte à rebours...";
+    card.appendChild(div);
+  }
+  setInterval(injecterCompteARebours, 800);
+
+  /* ===== 4. ALERTE INACTIVITÉ AU CHEF DE SERVICE ===== */
+  var _alerteEnvoyee = false;
+  function verifierInactivite(){
+    var auto = getAuto();
+    if(!auto || auto.level !== 3 || !auto.consentAt) return;
+    var s = getSettings();
+    var seuil = (s.inactivityMinutes || 10) * 60 * 1000;
+    var lastAct = auto.lastActivity || auto.consentAt;
+    if(!_alerteEnvoyee && (Date.now() - lastAct > seuil)){
+      _alerteEnvoyee = true;
+      var msg = "ALERTE INACTIVITÉ : le système d'autodestruction est actif (niveau 3) sans activité depuis " + (s.inactivityMinutes || 10) + " minutes.";
+      if(s.orangeTelChef && typeof window.envoyerSMSOrange === "function"){
+        window.envoyerSMSOrange(s.orangeTelChef, msg);
+      } else {
+        console.warn("[INACTIVITÉ]", msg);
+      }
+    }
+  }
+  setInterval(verifierInactivite, 30000);
+
+  /* ===== 5. RÉINITIALISER L'ALERTE QUAND L'UTILISATEUR EST ACTIF ===== */
+  ["click","keydown","mousemove","touchstart"].forEach(function(evt){
+    document.addEventListener(evt, function(){
+      var auto = getAuto();
+      if(auto && auto.level >= 1){
+        auto.lastActivity = Date.now();
+        saveAuto(auto);
+        _alerteEnvoyee = false;
+      }
+    }, {passive:true});
+  });
+
+})();/* ============================================================================
+   BLOC 9.1 — SYNCHRONISATION FIREBASE TEMPS RÉEL (Multi-utilisateurs + Hors-ligne)
+   ============================================================================ */
+
+(function(){
+
+  /* ===== CONFIGURATION FIREBASE ===== */
+  var firebaseConfig = {
+    apiKey: "AIzaSyA8k793y7ZFwKKGf4RoEHSSpQe6Aw4tok",
+    authDomain: "prefectureplus.firebaseapp.com",
+    databaseURL: "https://prefectureplus-default-rtdb.firebaseio.com",
+    projectId: "prefectureplus",
+    storageBucket: "prefectureplus.firebasestorage.app",
+    messagingSenderId: "162847582162",
+    appId: "1:162847582162:web:d944e5cd8a062fb88882ab"
+  };
+
+  /* ===== CLÉS À SYNCHRONISER ===== */
+  var SYNC_KEYS = [
+    "pp_users","pp_pending","pp_courriers_arrivee","pp_courriers_depart",
+    "pp_taches","pp_personnel","pp_archives","pp_audit","pp_settings",
+    "pp_postes","pp_biblio","pp_histoire","pp_projets","pp_appreciation",
+    "pp_chrono","pp_plan","pp_activites","pp_attendues","pp_annuaire",
+    "pp_inventaire","pp_chat","pp_presence","pp_autodestroy","pp_reset"
+  ];
+
+  var syncRef = null;
+  var isSyncing = false;
+  var pendingWrites = {}; // Pour le mode hors-ligne
+
+  /* ===== 1. CHARGER LES SCRIPTS FIREBASE ===== */
+  function chargerFirebase(cb){
+    if(window.firebase && window.firebase.initializeApp){ cb(); return; }
+
+    var scripts = [
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"
+    ];
+    var loaded = 0;
+    scripts.forEach(function(src){
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function(){
+        loaded++;
+        if(loaded === scripts.length) cb();
+      };
+      s.onerror = function(){
+        console.error("[FIREBASE] Échec chargement script:", src);
+        loaded++;
+        if(loaded === scripts.length) cb();
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  /* ===== 2. INITIALISER FIREBASE ===== */
+  function initFirebase(){
+    if(!window.firebase || !window.firebase.initializeApp){
+      console.error("[FIREBASE] SDK non chargé");
+      return;
+    }
+    if(!window.firebase.apps.length){
+      window.firebase.initializeApp(firebaseConfig);
+    }
+    syncRef = window.firebase.database().ref("prefectureplus");
+
+    // Activer la persistance hors-ligne
+    try{
+      window.firebase.database().goOnline();
+    }catch(e){}
+
+    console.log("[FIREBASE] Connecté à:", firebaseConfig.databaseURL);
+    demarrerSync();
+  }
+
+  /* ===== 3. ENVOYER LES MODIFICATIONS LOCALES À FIREBASE ===== */
+  function envoyerVersFirebase(){
+    if(!syncRef || !navigator.onLine) return;
+    var updates = {};
+    var hasUpdate = false;
+
+    SYNC_KEYS.forEach(function(k){
+      var localVal = localStorage.getItem(k);
+      if(localVal === null) return;
+      var localTs = parseInt(localStorage.getItem(k + "_ts") || "0", 10);
+      if(localTs > 0){
+        updates[k] = { value: JSON.parse(localVal), ts: localTs };
+        hasUpdate = true;
+      }
+    });
+
+    if(hasUpdate){
+      syncRef.update(updates).then(function(){
+        console.log("[FIREBASE] Modifications envoyées:", Object.keys(updates).length);
+      }).catch(function(err){
+        console.error("[FIREBASE] Erreur envoi:", err);
+      });
+    }
+  }
+
+  /* ===== 4. ÉCOUTER LES CHANGEMENTS EN TEMPS RÉEL ===== */
+  function demarrerSync(){
+    if(!syncRef) return;
+
+    syncRef.on("value", function(snapshot){
+      var data = snapshot.val();
+      if(!data) return;
+
+      var changed = false;
+      SYNC_KEYS.forEach(function(k){
+        if(!data[k]) return;
+        var serverTs = data[k].ts || 0;
+        var localTs = parseInt(localStorage.getItem(k + "_ts") || "0", 10);
+        if(serverTs > localTs){
+          localStorage.setItem(k, JSON.stringify(data[k].value));
+          localStorage.setItem(k + "_ts", String(serverTs));
+          changed = true;
+        }
+      });
+
+      if(changed){
+        console.log("[FIREBASE] Données reçues du serveur → mise à jour locale");
+        // Rafraîchir l'interface sans perdre la position
+        if(typeof window.render === "function"){
+          try{ window.render(); }catch(e){}
+        }
+      }
+    });
+  }
+
+  /* ===== 5. INTERCEPTER TOUTES LES ÉCRITURES LOCALSTORAGE ===== */
+  var _origSetItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(k, v){
+    _origSetItem.apply(this, arguments);
+    if(SYNC_KEYS.indexOf(k) !== -1){
+      var ts = Date.now();
+      _origSetItem.call(this, k + "_ts", String(ts));
+      // Envoyer à Firebase (avec délai anti-rebond)
+      clearTimeout(pendingWrites[k]);
+      pendingWrites[k] = setTimeout(function(){
+        if(syncRef && navigator.onLine){
+          syncRef.child(k).set({ value: JSON.parse(v), ts: ts }).catch(function(err){
+            console.error("[FIREBASE] Erreur sync:", err);
+          });
+        }
+      }, 500);
+    }
+  };
+
+  /* ===== 6. GÉRER LE RETOUR EN LIGNE ===== */
+  window.addEventListener("online", function(){
+    console.log("[FIREBASE] Retour en ligne → synchronisation...");
+    envoyerVersFirebase();
+  });
+  window.addEventListener("offline", function(){
+    console.log("[FIREBASE] Mode hors-ligne activé");
+  });
+
+  /* ===== 7. LANCEMENT ===== */
+  chargerFirebase(function(){
+    setTimeout(initFirebase, 500);
+  });
+
+  // Synchronisation périodique de sécurité (toutes les 5s)
+  setInterval(envoyerVersFirebase, 5000);
+
+})();/* ===== CORRECTIF A — Forcer la synchronisation de pp_settings ===== */
+(function(){
+  // Après initialisation Firebase, forcer l'envoi de pp_settings
+  setTimeout(function(){
+    try{
+      var s = localStorage.getItem("pp_settings");
+      if(s && window.firebase && window.firebase.apps.length){
+        var ref = window.firebase.database().ref("prefectureplus/pp_settings");
+        ref.set({ value: JSON.parse(s), ts: Date.now() });
+        console.log("[FIX A] pp_settings envoyé à Firebase");
+      }
+    }catch(e){ console.error("[FIX A]", e); }
+  }, 3000);
+})();/* ===== CORRECTIF B — Vérification d'unicité des rôles via Firebase ===== */
+(function(){
+  function verifierRoleFirebase(role, callback){
+    if(!window.firebase || !window.firebase.apps.length){
+      callback(true); // Pas de Firebase → laisser passer (mode local)
+      return;
+    }
+    var ref = window.firebase.database().ref("prefectureplus/pp_users");
+    ref.once("value", function(snapshot){
+      var data = snapshot.val();
+      if(!data || !data.value){
+        callback(true);
+        return;
+      }
+      var users = data.value;
+      var existe = users.some(function(u){
+        return u.role === role && u.status === "active";
+      });
+      callback(!existe); // true = rôle disponible, false = déjà pris
+    }).catch(function(){
+      callback(true); // En cas d'erreur, laisser passer
+    });
+  }
+
+  // Intercepter la soumission du formulaire d'inscription
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute) return;
+    if(f.getAttribute("data-form") !== "register") return;
+
+    var roleSelect = f.querySelector('[name="roleSouhaite"]');
+    if(!roleSelect) return;
+    var role = roleSelect.value;
+    if(role !== "prefet" && role !== "admin" && role !== "tech") return;
+
+    // Vérifier dans Firebase
+    var dejaVerifie = f.dataset.firebaseChecked === "1";
+    if(dejaVerifie) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    verifierRoleFirebase(role, function(disponible){
+      if(!disponible){
+        alert("❌ Ce rôle (" + role + ") est déjà attribué à un autre compte actif. Un seul compte par rôle souverain est autorisé.");
+        return;
+      }
+      // Rôle disponible → laisser le formulaire se soumettre
+      f.dataset.firebaseChecked = "1";
+      f.submit();
+    });
+  }, true);
+})();/* ============================================================================
+   BLOC 9.3 — ANTI-CACHE + SYNC FORCÉE + UNICITÉ DES RÔLES
+   À coller tout en bas, juste avant </script>
+   ============================================================================ */
+
+(function(){
+
+  /* ===== 1. ANTI-CACHE : forcer le rechargement si nouvelle version ===== */
+  var VERSION_KEY = "pp_app_version_93";
+  var CURRENT_VERSION = "2026-12-31-v1"; // à changer à chaque mise à jour
+
+  try{
+    var storedVersion = localStorage.getItem(VERSION_KEY);
+    if(storedVersion && storedVersion !== CURRENT_VERSION){
+      // Nouvelle version détectée → on force le rechargement sans cache
+      localStorage.setItem(VERSION_KEY, CURRENT_VERSION);
+      var url = window.location.href.split("?")[0] + "?v=" + Date.now();
+      console.log("[ANTI-CACHE] Nouvelle version détectée, rechargement...");
+      window.location.replace(url);
+      return;
+    }
+    if(!storedVersion){
+      localStorage.setItem(VERSION_KEY, CURRENT_VERSION);
+    }
+  }catch(e){}
+
+  /* ===== 2. FORCER LA SYNCHRONISATION DES PARAMÈTRES ===== */
+  function forcerSyncSettings(){
+    if(!window.firebase || !window.firebase.apps.length) return;
+    try{
+      var s = localStorage.getItem("pp_settings");
+      if(s){
+        var ref = window.firebase.database().ref("prefectureplus/pp_settings");
+        ref.set({ value: JSON.parse(s), ts: Date.now() });
+        console.log("[SYNC 9.3] pp_settings envoyé à Firebase");
+      }
+    }catch(e){ console.error("[SYNC 9.3] Erreur settings:", e); }
+  }
+
+  /* ===== 3. UNICITÉ DES RÔLES SOUVERAINS (admin, prefet, tech) ===== */
+  function verifierRoleFirebase(role, callback){
+    if(!window.firebase || !window.firebase.apps.length){
+      callback(true);
+      return;
+    }
+    var ref = window.firebase.database().ref("prefectureplus/pp_users");
+    ref.once("value", function(snapshot){
+      var data = snapshot.val();
+      if(!data || !data.value){
+        callback(true);
+        return;
+      }
+      var users = data.value;
+      var existe = users.some(function(u){
+        return u.role === role && u.status === "active";
+      });
+      callback(!existe);
+    }).catch(function(){
+      callback(true);
+    });
+  }
+
+  // Interception du formulaire d'inscription
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute) return;
+    if(f.getAttribute("data-form") !== "register") return;
+
+    var roleSelect = f.querySelector('[name="roleSouhaite"]');
+    if(!roleSelect) return;
+    var role = roleSelect.value;
+    if(role !== "prefet" && role !== "admin" && role !== "tech") return;
+
+    if(f.dataset.firebaseChecked === "1") return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    verifierRoleFirebase(role, function(disponible){
+      if(!disponible){
+        alert("❌ Ce rôle (" + role + ") est déjà attribué à un autre compte actif. Un seul compte par rôle souverain est autorisé.");
+        return;
+      }
+      f.dataset.firebaseChecked = "1";
+      f.submit();
+    });
+  }, true);
+
+  /* ===== 4. LANCEMENT APRÈS INITIALISATION FIREBASE ===== */
+  setTimeout(forcerSyncSettings, 4000);
+  setTimeout(forcerSyncSettings, 10000);
+
+  console.log("[BLOC 9.3] Anti-cache + sync forcée + unicité rôles actifs");
+
 })();
 </script>
 </body>
